@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ExtraSkills.Server</RootNamespace>
+    <AssemblyName>extra-skills</AssemblyName>
+    <!-- Emit a portable IL-only .NET assembly so Waypoint community discovery accepts extra-skills.dll. -->
+    <Precompile>false</Precompile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <_ResolvedLocalExileRoot>$(LocalExileRoot)</_ResolvedLocalExileRoot>
+    <_ResolvedLocalExileRoot Condition="'$(_ResolvedLocalExileRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\src\GameServer.Modding\GameServer.Modding.csproj')">$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\</_ResolvedLocalExileRoot>
+    <_ExternalLocalExile Condition="'$(_ResolvedLocalExileRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(_ResolvedLocalExileRoot)'))</_ExternalLocalExile>
+    <_IsInsideLocalExile Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\..\src\GameServer.Modding\GameServer.Modding.csproj')">true</_IsInsideLocalExile>
+    <OutputPath Condition="'$(ModServerOutput)' != ''">$(ModServerOutput)</OutputPath>
+    <OutputPath Condition="'$(ModServerOutput)' == '' and '$(OutputPath)' == '' and '$(_ExternalLocalExile)' != ''">$(_ExternalLocalExile)Mods\Binaries\extra-skills\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_ExternalLocalExile)' != ''">
+    <ProjectReference Remove="$(MSBuildThisFileDirectory)..\..\..\..\src\GameServer.Modding\GameServer.Modding.csproj" />
+    <ProjectReference Remove="$(MSBuildThisFileDirectory)..\..\..\..\src\GameServer.Gateway\GameServer.Gateway.csproj" />
+    <ProjectReference Remove="$(MSBuildThisFileDirectory)..\..\..\..\src\GameServer.Core\GameServer.Core.csproj" />
+    <ProjectReference Remove="$(MSBuildThisFileDirectory)..\..\..\..\Modules\Core\Game\Game.csproj" />
+    <ProjectReference Include="$(_ExternalLocalExile)src\GameServer.Modding\GameServer.Modding.csproj" Private="false" />
+    <ProjectReference Include="$(_ExternalLocalExile)src\GameServer.Gateway\GameServer.Gateway.csproj" Private="false" />
+    <ProjectReference Include="$(_ExternalLocalExile)src\GameServer.Core\GameServer.Core.csproj" Private="false" />
+    <ProjectReference Include="$(_ExternalLocalExile)Modules\Core\Game\Game.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(_IsInsideLocalExile)' != 'true'">
+    <Compile Include="..\ExtraSkillsContract.cs" Link="Shared\ExtraSkillsContract.cs" />
+    <None Include="..\mod.json" Link="mod.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\settings.json" Link="settings.json" Condition="Exists('..\settings.json')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\icon.png" Link="icon.png" Condition="Exists('..\icon.png')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CleanTransitiveFrameworkCopies" AfterTargets="Build">
+    <Delete Files="$(OutputPath)GameServer.Data.dll;$(OutputPath)GameServer.Data.pdb;$(OutputPath)GameServer.Storage.dll;$(OutputPath)GameServer.Storage.pdb" />
+  </Target>
+</Project>

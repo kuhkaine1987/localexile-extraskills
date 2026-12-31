@@ -1,0 +1,294 @@
+using System.Globalization;
+using System.Text.Json;
+using ExtraSkills.Shared;
+using LocalExile.Client.Sdk;
+
+namespace ExtraSkills.Client;
+
+/// <summary>
+/// Pure-managed LECE client half of the dual-side Extra Skills mod (zero <c>rawAccess</c>).
+/// Synchronizes per-skill settings between the server (<c>data/mods/extra-skills.json</c>) and
+/// Pause Menu → Mods using raw dotted keys to avoid self-contained ALC System.Text.Json attribute issues
+/// and without pinning the collectible ALC with static JSON serializer caches.
+/// </summary>
+public sealed class ExtraSkillsClientMod : IClientMod
+{
+    private IClientContext? _context;
+    private ExtraSkillsSettingsSnapshot _lastSynced = ExtraSkillsSettingsSnapshot.Default;
+    private bool _synced;
+    private bool _suppressSettingsChanged;
+    private bool _unloading;
+
+    public void Load(IClientContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        _context = context;
+        _unloading = false;
+        _synced = false;
+        _lastSynced = ExtraSkillsSettingsSnapshot.Default;
+
+        context.Settings.Changed += OnSettingsChanged;
+        context.Game.Lifecycle.Disconnected += OnDisconnected;
+        context.TrackDisposable(context.Net.OnGameThread<ExtraSkillsSettingsSyncMessage>(OnServerStateSync));
+
+        context.Logger.Info("Extra Skills client plugin loaded (managed settings sync, rawAccess=false).");
+    }
+
+    public void Unload()
+    {
+        _unloading = true;
+        if (_context is { } ctx)
+        {
+            ctx.Settings.Changed -= OnSettingsChanged;
+            ctx.Game.Lifecycle.Disconnected -= OnDisconnected;
+        }
+
+        _synced = false;
+        _lastSynced = ExtraSkillsSettingsSnapshot.Default;
+        _context = null;
+    }
+
+    private void OnDisconnected(string? _)
+    {
+        _synced = false;
+        _lastSynced = ExtraSkillsSettingsSnapshot.Default;
+    }
+
+    private void OnServerStateSync(ExtraSkillsSettingsSyncMessage sync)
+    {
+        if (_unloading || _context is not { } ctx)
+            return;
+
+        ExtraSkillsSettingsSnapshot incoming = (sync.Settings ?? ExtraSkillsSettingsSnapshot.Default).Clamp();
+        _synced = true;
+        _lastSynced = incoming;
+
+        IReadOnlyDictionary<string, object?> rawValues = ctx.Settings.GetRawValues();
+        ExtraSkillsSettingsSnapshot current = ReadSettingsFromRaw(rawValues, fallback: incoming);
+
+        bool needsWrite =
+            !HasExactInt(rawValues, ExtraSkillsContract.SstBaseChainsKey, incoming.Sst.BaseChains)
+            || !HasExactInt(rawValues, ExtraSkillsContract.SstBaseTerrainBouncesKey, incoming.Sst.BaseTerrainBounces)
+            || !HasExactInt(rawValues, ExtraSkillsContract.SstBouncesPer20QualityKey, incoming.Sst.BouncesPer20Quality)
+            || current != incoming;
+
+        if (!needsWrite)
+            return;
+
+        var updated = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        foreach (var kv in rawValues)
+        {
+            // Keep unrelated raw keys while normalizing Extra Skills group values onto flat dotted keys
+            // matching LECE's ModConfigMenuService schema parser.
+            if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase))
+                continue;
+            updated[kv.Key] = kv.Value;
+        }
+
+        updated[ExtraSkillsContract.SstBaseChainsKey] = incoming.Sst.BaseChains;
+        updated[ExtraSkillsContract.SstBaseTerrainBouncesKey] = incoming.Sst.BaseTerrainBounces;
+        updated[ExtraSkillsContract.SstBouncesPer20QualityKey] = incoming.Sst.BouncesPer20Quality;
+
+        _suppressSettingsChanged = true;
+        try
+        {
+            ctx.Settings.SaveRawValues(updated);
+        }
+        finally
+        {
+            _suppressSettingsChanged = false;
+        }
+    }
+
+    private void OnSettingsChanged()
+    {
+        if (_unloading || _suppressSettingsChanged || !_synced || _context is not { } ctx)
+            return;
+
+        ExtraSkillsSettingsSnapshot parsed = ReadSettingsFromRaw(ctx.Settings.GetRawValues(), fallback: _lastSynced).Clamp();
+        if (parsed == _lastSynced)
+            return;
+
+        _lastSynced = parsed;
+        ctx.Net.Send(new UpdateExtraSkillsSettingsMessage(parsed));
+    }
+
+    /// <summary>
+    /// Reads Extra Skills settings from LECE's raw settings map, supporting both flat dotted keys
+    /// (<c>"spectralShieldThrowRicochet.baseChains"</c>) and nested dictionaries.
+    /// </summary>
+    public static ExtraSkillsSettingsSnapshot ReadSettingsFromRaw(
+        IReadOnlyDictionary<string, object?> rawValues,
+        ExtraSkillsSettingsSnapshot fallback)
+    {
+        var fb = fallback.Sst;
+        int baseChains = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.SstBaseChainsKey,
+            ExtraSkillsContract.SstGroupKey,
+            "baseChains",
+            fb.BaseChains);
+        int baseBounces = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.SstBaseTerrainBouncesKey,
+            ExtraSkillsContract.SstGroupKey,
+            "baseTerrainBounces",
+            fb.BaseTerrainBounces);
+        int bouncesPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.SstBouncesPer20QualityKey,
+            ExtraSkillsContract.SstGroupKey,
+            "bouncesPer20Quality",
+            fb.BouncesPer20Quality);
+
+        return new ExtraSkillsSettingsSnapshot(
+            new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality)).Clamp();
+    }
+
+    private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>
+        TryGetValueIgnoreCase(rawValues, dottedKey, out object? raw)
+        && TryConvertInt(raw, out int value)
+        && value == expected;
+
+    private static int ReadGroupInt(
+        IReadOnlyDictionary<string, object?> rawValues,
+        string dottedKey,
+        string groupKey,
+        string leafKey,
+        int fallback)
+    {
+        if (TryGetValueIgnoreCase(rawValues, dottedKey, out object? flatVal)
+            && TryConvertInt(flatVal, out int flatInt))
+            return flatInt;
+
+        if (TryGetValueIgnoreCase(rawValues, groupKey, out object? groupObj))
+        {
+            if (groupObj is IReadOnlyDictionary<string, object?> readOnlyDict
+                && TryGetValueIgnoreCase(readOnlyDict, leafKey, out object? nestedRo)
+                && TryConvertInt(nestedRo, out int nestedRoInt))
+                return nestedRoInt;
+
+            if (groupObj is IDictionary<string, object?> dict
+                && TryGetDictValueIgnoreCase(dict, leafKey, out object? nestedVal)
+                && TryConvertInt(nestedVal, out int nestedInt))
+                return nestedInt;
+
+            if (groupObj is System.Collections.IDictionary nonGeneric)
+            {
+                foreach (System.Collections.DictionaryEntry entry in nonGeneric)
+                {
+                    if (entry.Key is string key
+                        && string.Equals(key, leafKey, StringComparison.OrdinalIgnoreCase)
+                        && TryConvertInt(entry.Value, out int ngInt))
+                        return ngInt;
+                }
+            }
+
+            if (groupObj is JsonElement jsonObj && jsonObj.ValueKind == JsonValueKind.Object)
+            {
+                foreach (JsonProperty prop in jsonObj.EnumerateObject())
+                {
+                    if (string.Equals(prop.Name, leafKey, StringComparison.OrdinalIgnoreCase)
+                        && TryConvertInt(prop.Value, out int jsonInt))
+                        return jsonInt;
+                }
+            }
+        }
+
+        return fallback;
+    }
+
+    private static bool TryGetValueIgnoreCase(
+        IReadOnlyDictionary<string, object?> map,
+        string key,
+        out object? value)
+    {
+        if (map.TryGetValue(key, out value))
+            return true;
+
+        foreach (var kv in map)
+        {
+            if (string.Equals(kv.Key, key, StringComparison.OrdinalIgnoreCase))
+            {
+                value = kv.Value;
+                return true;
+            }
+        }
+
+        value = null;
+        return false;
+    }
+
+    private static bool TryGetDictValueIgnoreCase(
+        IDictionary<string, object?> map,
+        string key,
+        out object? value)
+    {
+        if (map.TryGetValue(key, out value))
+            return true;
+
+        foreach (var kv in map)
+        {
+            if (string.Equals(kv.Key, key, StringComparison.OrdinalIgnoreCase))
+            {
+                value = kv.Value;
+                return true;
+            }
+        }
+
+        value = null;
+        return false;
+    }
+
+    private static bool TryConvertInt(object? raw, out int result)
+    {
+        switch (raw)
+        {
+            case int i:
+                result = i;
+                return true;
+            case long l:
+                result = (int)Math.Clamp(l, int.MinValue, int.MaxValue);
+                return true;
+            case short s:
+                result = s;
+                return true;
+            case byte b:
+                result = b;
+                return true;
+            case uint ui:
+                result = (int)Math.Min(ui, int.MaxValue);
+                return true;
+            case ulong ul:
+                result = (int)Math.Min(ul, int.MaxValue);
+                return true;
+            case double d when double.IsFinite(d):
+                result = (int)Math.Clamp(Math.Round(d), int.MinValue, int.MaxValue);
+                return true;
+            case float f when float.IsFinite(f):
+                result = (int)Math.Clamp(Math.Round(f), int.MinValue, int.MaxValue);
+                return true;
+            case decimal m:
+                result = (int)Math.Clamp(Math.Round(m), int.MinValue, int.MaxValue);
+                return true;
+            case string text when int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed):
+                result = parsed;
+                return true;
+            case string text when double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsedDouble) && double.IsFinite(parsedDouble):
+                result = (int)Math.Clamp(Math.Round(parsedDouble), int.MinValue, int.MaxValue);
+                return true;
+            case JsonElement el when el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out int jInt):
+                result = jInt;
+                return true;
+            case JsonElement el when el.ValueKind == JsonValueKind.Number && el.TryGetDouble(out double jDouble) && double.IsFinite(jDouble):
+                result = (int)Math.Clamp(Math.Round(jDouble), int.MinValue, int.MaxValue);
+                return true;
+            case JsonElement el when el.ValueKind == JsonValueKind.String && int.TryParse(el.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int jStr):
+                result = jStr;
+                return true;
+            default:
+                result = 0;
+                return false;
+        }
+    }
+}

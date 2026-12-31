@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "modId": "extra-skills",
+  "allocateDeadStat": [
+    {
+      "key": "terrain_bounces",
+      "semantics": 3,
+      "isScalable": true,
+      "description": {
+        "variants": [
+          {
+            "condition": "1",
+            "text": "Projectiles Bounce off Terrain 1 time"
+          },
+          {
+            "condition": "2|#",
+            "text": "Projectiles Bounce off Terrain {0} times"
+          }
+        ]
+      }
+    },
+    {
+      "key": "ricochet_extra_projectiles_to_chains_bounces",
+      "semantics": 4,
+      "isScalable": false,
+      "description": {
+        "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
+      }
+    }
+  ],
+  "tables": {
+    "ActiveSkills": {
+      "append": [
+        {
+          "key": "spectral_shield_throw_ricochet",
+          "cloneFromId": "spectral_shield_throw",
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "DisplayedName": "Spectral Shield Throw of Ricochet",
+            "Description": "Throws a spectral copy of your shield as a single projectile which cannot pierce or return and deals off-hand damage augmented by the defences of the shield. Projectiles bounce off terrain rather than shattering into shards, and modifiers to number of projectiles instead add chains and terrain bounces.",
+            "ActionType": 604,
+            "ActiveSkillTypes": [
+              0,
+              40,
+              2,
+              56,
+              59,
+              27,
+              123
+            ],
+            "WeaponRestriction_ItemClassesKeys": [
+              26
+            ],
+            "TransfigureBase": 983
+          }
+        }
+      ]
+    },
+    "GrantedEffectStatSets": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet",
+          "cloneFromId": "SpectralShieldThrow",
+          "fields": {
+            "Id": "SpectralShieldThrowRicochet",
+            "ImplicitStats": [
+              501,
+              7799,
+              21631
+            ],
+            "ConstantStats": [
+              14506,
+              "$ref:Stats:terrain_bounces",
+              "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces"
+            ],
+            "ConstantStatsValues": [
+              3,
+              3,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "GrantedEffects": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet",
+          "cloneFromId": "SpectralShieldThrow",
+          "fields": {
+            "Id": "SpectralShieldThrowRicochet",
+            "HASH32": 2013141479,
+            "ActiveSkill": "$ref:ActiveSkills:spectral_shield_throw_ricochet",
+            "StatSet1": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet"
+          }
+        }
+      ]
+    },
+    "GrantedEffectQualityStats": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet",
+          "cloneFromRow": 481,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:SpectralShieldThrowRicochet",
+            "StatsKeys": [
+              "$ref:Stats:terrain_bounces"
+            ],
+            "StatsValuesPermille": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    "GrantedEffectsPerLevel": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet.1",
+          "cloneFromRow": 47088,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.2",
+          "cloneFromRow": 47089,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.3",
+          "cloneFromRow": 47090,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.4",
+          "cloneFromRow": 47091,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.5",
+          "cloneFromRow": 47092,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.6",
+          "cloneFromRow": 47093,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.7",
+          "cloneFromRow": 47094,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.8",
+          "cloneFromRow": 47095,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.9",
+          "cloneFromRow": 47096,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.10",
+          "cloneFromRow": 47097,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.11",
+          "cloneFromRow": 47098,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.12",
+          "cloneFromRow": 47099,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.13",
+          "cloneFromRow": 47100,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.14",
+          "cloneFromRow": 47101,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.15",
+          "cloneFromRow": 47102,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.16",
+          "cloneFromRow": 47103,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.17",
+          "cloneFromRow": 47104,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.18",
+          "cloneFromRow": 47105,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.19",
+          "cloneFromRow": 47106,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.20",
+          "cloneFromRow": 47107,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.21",
+          "cloneFromRow": 47108,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.22",
+          "cloneFromRow": 47109,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.23",
+          "cloneFromRow": 47110,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.24",
+          "cloneFromRow": 47111,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.25",
+          "cloneFromRow": 47112,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.26",
+          "cloneFromRow": 47113,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.27",
+          "cloneFromRow": 47114,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.28",
+          "cloneFromRow": 47115,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.29",
+          "cloneFromRow": 47116,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.30",
+          "cloneFromRow": 47117,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.31",
+          "cloneFromRow": 47118,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.32",
+          "cloneFromRow": 47119,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.33",
+          "cloneFromRow": 47120,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.34",
+          "cloneFromRow": 47121,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.35",
+          "cloneFromRow": 47122,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.36",
+          "cloneFromRow": 47123,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.37",
+          "cloneFromRow": 47124,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.38",
+          "cloneFromRow": 47125,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.39",
+          "cloneFromRow": 47126,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.40",
+          "cloneFromRow": 47127,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+          }
+        }
+      ]
+    },
+    "GrantedEffectStatSetsPerLevel": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet.1",
+          "cloneFromRow": 46884,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.2",
+          "cloneFromRow": 46885,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.3",
+          "cloneFromRow": 46886,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.4",
+          "cloneFromRow": 46887,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.5",
+          "cloneFromRow": 46888,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.6",
+          "cloneFromRow": 46889,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.7",
+          "cloneFromRow": 46890,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.8",
+          "cloneFromRow": 46891,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.9",
+          "cloneFromRow": 46892,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.10",
+          "cloneFromRow": 46893,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.11",
+          "cloneFromRow": 46894,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.12",
+          "cloneFromRow": 46895,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.13",
+          "cloneFromRow": 46896,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.14",
+          "cloneFromRow": 46897,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.15",
+          "cloneFromRow": 46898,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.16",
+          "cloneFromRow": 46899,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.17",
+          "cloneFromRow": 46900,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.18",
+          "cloneFromRow": 46901,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.19",
+          "cloneFromRow": 46902,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.20",
+          "cloneFromRow": 46903,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.21",
+          "cloneFromRow": 46904,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.22",
+          "cloneFromRow": 46905,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.23",
+          "cloneFromRow": 46906,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.24",
+          "cloneFromRow": 46907,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.25",
+          "cloneFromRow": 46908,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.26",
+          "cloneFromRow": 46909,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.27",
+          "cloneFromRow": 46910,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.28",
+          "cloneFromRow": 46911,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.29",
+          "cloneFromRow": 46912,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.30",
+          "cloneFromRow": 46913,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.31",
+          "cloneFromRow": 46914,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.32",
+          "cloneFromRow": 46915,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.33",
+          "cloneFromRow": 46916,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.34",
+          "cloneFromRow": 46917,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.35",
+          "cloneFromRow": 46918,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.36",
+          "cloneFromRow": 46919,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.37",
+          "cloneFromRow": 46920,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.38",
+          "cloneFromRow": 46921,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.39",
+          "cloneFromRow": 46922,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        },
+        {
+          "key": "SpectralShieldThrowRicochet.40",
+          "cloneFromRow": 46923,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralShieldThrowRicochet"
+            ],
+            "BaseMultiplier": -4000,
+            "DamageEffectiveness": -4000
+          }
+        }
+      ]
+    },
+    "GemEffects": {
+      "append": [
+        {
+          "key": "SpectralShieldThrowRicochet",
+          "cloneFromId": "SpectralShieldThrow",
+          "fields": {
+            "Id": "SpectralShieldThrowRicochet",
+            "Name": "Spectral Shield Throw of Ricochet",
+            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet",
+            "GemTags": [
+              10,
+              25,
+              13,
+              5,
+              33
+            ],
+            "ItemColor": 5
+          }
+        }
+      ]
+    },
+    "SkillGems": {
+      "modify": [
+        {
+          "rowIndex": 208,
+          "arrayOps": {
+            "GemVariants": {
+              "appendItems": [
+                "$ref:GemEffects:SpectralShieldThrowRicochet"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Projectiles": {
+      "append": [
+        {
+          "key": "Metadata/Projectiles/SpectralShieldThrowRicochet",
+          "cloneFromRow": 250,
+          "fields": {
+            "Id": "Metadata/Projectiles/SpectralShieldThrowRicochet"
+          }
+        }
+      ]
+    },
+    "ProjectilesArtVariations": {
+      "append": [
+        {
+          "key": "spectral_shield_throw_ricochet.0",
+          "cloneFromRow": 0,
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "Variant": 0,
+            "Projectiles": [
+              250
+            ],
+            "__col3": 0,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_shield_throw_ricochet.1",
+          "cloneFromRow": 0,
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "Variant": 1,
+            "Projectiles": [
+              253
+            ],
+            "__col3": 0,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_shield_throw_ricochet.2",
+          "cloneFromRow": 0,
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "Variant": 2,
+            "Projectiles": [
+              337
+            ],
+            "__col3": 0,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_shield_throw_ricochet.3",
+          "cloneFromRow": 0,
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "Variant": 3,
+            "Projectiles": [
+              255
+            ],
+            "__col3": 0,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_shield_throw_ricochet.4",
+          "cloneFromRow": 0,
+          "fields": {
+            "Id": "spectral_shield_throw_ricochet",
+            "Variant": 4,
+            "Projectiles": [
+              629
+            ],
+            "__col3": 0,
+            "Stat": null
+          }
+        }
+      ]
+    }
+  },
+  "statFilterOverrides": [
+    {
+      "skillId": "spectral_shield_throw_ricochet",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [
+        {
+          "identifier": "terrain_bounces",
+          "stats": [
+            "$ref:Stats:terrain_bounces"
+          ],
+          "description": {
+            "variants": [
+              {
+                "condition": "1",
+                "text": "Projectiles Bounce off Terrain 1 time"
+              },
+              {
+                "condition": "2|#",
+                "text": "Projectiles Bounce off Terrain {0} times"
+              }
+            ]
+          }
+        },
+        {
+          "identifier": "ricochet_extra_projectiles_to_chains_bounces",
+          "stats": [
+            "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces"
+          ],
+          "description": {
+            "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
+          }
+        }
+      ],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_projectile",
+        "attack_speed_incr",
+        "primary_projectile_chain_num",
+        "active_skill_proj_speed_final"
+      ]
+    }
+  ]
+}

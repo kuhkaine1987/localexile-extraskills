@@ -1,0 +1,400 @@
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import struct
+from typing import Any, Callable
+
+MOD_ID = "extra-skills"
+DEFAULT_DB_PATH = r"H:\LocalExileClone\LocalExile\data\client.db"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATH = os.path.join(
+    REPO_ROOT,
+    "mods",
+    MOD_ID,
+    "Client",
+    "patches",
+    f"{MOD_ID}.datpatch.json",
+)
+
+
+def murmur2(data: bytes, seed: int) -> int:
+    m = 0x5BD1E995
+    r = 24
+    mask = 0xFFFFFFFF
+    h = (seed ^ len(data)) & mask
+    i = 0
+    while i + 4 <= len(data):
+        k = struct.unpack_from("<I", data, i)[0]
+        k = (k * m) & mask
+        k ^= k >> r
+        k = (k * m) & mask
+        h = (h * m) & mask
+        h ^= k
+        i += 4
+    rem = len(data) - i
+    if rem == 3:
+        h ^= data[i + 2] << 16
+    if rem >= 2:
+        h ^= data[i + 1] << 8
+    if rem >= 1:
+        h ^= data[i]
+        h = (h * m) & mask
+    h ^= h >> 13
+    h = (h * m) & mask
+    h ^= h >> 15
+    return h
+
+
+def build_spectral_shield_throw_ricochet(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"SpectralShieldThrow", 0xC58F1A7B)
+    assert stock_hash == 2786997127, f"murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"SpectralShieldThrowRicochet", 0xC58F1A7B)
+    print(f"[SST of Ricochet] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=6274 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=6282 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "GESSPL levels mismatch"
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=208"
+    ).fetchone()
+    assert sg[0] == 1645 and sg[1] == "[366,367,368]", f"SkillGems 208 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 7799, 14506, 21631)").fetchall()
+    )
+    assert stat_check == {
+        501: "base_is_projectile",
+        7799: "cannot_pierce",
+        14506: "primary_projectile_chains_+",
+        21631: "skill_projectiles_cannot_return",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Projectiles WHERE _row IN (250, 253, 255, 337, 629)"
+        ).fetchall()
+    )
+    assert proj_check == {
+        250: "Metadata/Projectiles/ShieldThrow",
+        253: "Metadata/Projectiles/BloodwingShieldThrow",
+        255: "Metadata/Projectiles/ShieldThrowStygian",
+        337: "Metadata/Projectiles/DawnShieldThrow",
+        629: "Metadata/Projectiles/ShieldThrowBetrayalGrenn",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+    assert conn.execute(
+        "SELECT Id, Variant FROM ProjectilesArtVariations WHERE _row=0"
+    ).fetchone() == ("default_ranged", 0)
+
+    return {
+        "allocateDeadStat": [
+            {
+                "key": "terrain_bounces",
+                "semantics": 3,
+                "isScalable": True,
+                "description": {
+                    "variants": [
+                        {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                        {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                    ]
+                },
+            },
+            {
+                "key": "ricochet_extra_projectiles_to_chains_bounces",
+                "semantics": 4,
+                "isScalable": False,
+                "description": {
+                    "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
+                },
+            },
+        ],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "spectral_shield_throw_ricochet",
+                        "cloneFromId": "spectral_shield_throw",
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "DisplayedName": "Spectral Shield Throw of Ricochet",
+                            "Description": (
+                                "Throws a spectral copy of your shield as a single projectile which cannot pierce "
+                                "or return and deals off-hand damage augmented by the defences of the shield. "
+                                "Projectiles bounce off terrain rather than shattering into shards, and modifiers "
+                                "to number of projectiles instead add chains and terrain bounces."
+                            ),
+                            "ActionType": 604,
+                            "ActiveSkillTypes": [0, 40, 2, 56, 59, 27, 123],
+                            "WeaponRestriction_ItemClassesKeys": [26],
+                            "TransfigureBase": 983,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowRicochet",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowRicochet",
+                            "ImplicitStats": [501, 7799, 21631],
+                            "ConstantStats": [
+                                14506,
+                                "$ref:Stats:terrain_bounces",
+                                "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces",
+                            ],
+                            "ConstantStatsValues": [3, 3, 1],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowRicochet",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowRicochet",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:spectral_shield_throw_ricochet",
+                            "StatSet1": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowRicochet",
+                        "cloneFromRow": 481,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:SpectralShieldThrowRicochet",
+                            "StatsKeys": ["$ref:Stats:terrain_bounces"],
+                            "StatsValuesPermille": [100],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralShieldThrowRicochet.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralShieldThrowRicochet.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowRicochet",
+                            "GrantedEffects": ["$ref:GrantedEffects:SpectralShieldThrowRicochet"],
+                            "BaseMultiplier": -4000,
+                            "DamageEffectiveness": -4000,
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowRicochet",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowRicochet",
+                            "Name": "Spectral Shield Throw of Ricochet",
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowRicochet",
+                            "GemTags": [10, 25, 13, 5, 33],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 208,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:SpectralShieldThrowRicochet"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/SpectralShieldThrowRicochet",
+                        "cloneFromRow": 250,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/SpectralShieldThrowRicochet",
+                        },
+                    }
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": "spectral_shield_throw_ricochet.0",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "Variant": 0,
+                            "Projectiles": [250],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_ricochet.1",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "Variant": 1,
+                            "Projectiles": [253],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_ricochet.2",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "Variant": 2,
+                            "Projectiles": [337],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_ricochet.3",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "Variant": 3,
+                            "Projectiles": [255],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_ricochet.4",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_ricochet",
+                            "Variant": 4,
+                            "Projectiles": [629],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "spectral_shield_throw_ricochet",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [
+                    {
+                        "identifier": "terrain_bounces",
+                        "stats": ["$ref:Stats:terrain_bounces"],
+                        "description": {
+                            "variants": [
+                                {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                                {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                            ]
+                        },
+                    },
+                    {
+                        "identifier": "ricochet_extra_projectiles_to_chains_bounces",
+                        "stats": ["$ref:Stats:ricochet_extra_projectiles_to_chains_bounces"],
+                        "description": {
+                            "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
+                        },
+                    },
+                ],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_projectile",
+                    "attack_speed_incr",
+                    "primary_projectile_chain_num",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
+SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
+
+SKILL_BUILDERS: list[SkillBuilder] = [
+    build_spectral_shield_throw_ricochet,
+]
+
+
+def merge_skill_patches(conn: sqlite3.Connection, builders: list[SkillBuilder]) -> dict[str, Any]:
+    allocate_dead_stat: list[dict[str, Any]] = []
+    seen_stats: set[str] = set()
+    tables: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    stat_filter_overrides: list[dict[str, Any]] = []
+
+    for builder in builders:
+        part = builder(conn)
+        for stat in part.get("allocateDeadStat", []):
+            key = stat["key"]
+            if key in seen_stats:
+                continue
+            seen_stats.add(key)
+            allocate_dead_stat.append(stat)
+
+        for table_name, ops in part.get("tables", {}).items():
+            target = tables.setdefault(table_name, {})
+            for op_name, entries in ops.items():
+                target.setdefault(op_name, []).extend(entries)
+
+        stat_filter_overrides.extend(part.get("statFilterOverrides", []))
+
+    return {
+        "schemaVersion": 1,
+        "modId": MOD_ID,
+        "allocateDeadStat": allocate_dead_stat,
+        "tables": tables,
+        "statFilterOverrides": stat_filter_overrides,
+    }
+
+
+def main() -> None:
+    db_path = os.environ.get("LOCALEXILE_CLIENT_DB", DEFAULT_DB_PATH)
+    with sqlite3.connect(db_path) as conn:
+        doc = merge_skill_patches(conn, SKILL_BUILDERS)
+
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(doc, f, indent=2)
+        f.write("\n")
+    print(f"Wrote {OUT_PATH} ({os.path.getsize(OUT_PATH)} bytes)")
+
+
+if __name__ == "__main__":
+    main()
