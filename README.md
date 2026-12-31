@@ -13,7 +13,19 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Base Chains** (`0`–`20`, default `3`)
   - **Base Terrain Bounces** (`0`–`20`, default `3`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
-- Automatically detects native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` when running on a server with that feature (e.g. PR #2818), and falls back cleanly on unmodified stock `main`.
+
+### Spectral Shield Throw of Volley (`/sstvolley [level] [quality]`)
+- Throws multiple primary spectral shields (supports stock Spectral Shield Throw MTX variants `0`–`4`).
+- No secondary shards; shields bounce off terrain and can **pierce**, **fork**, **chain**, and **return**.
+- **Shotgunning enabled** (`ProjectileHitScope.Projectile`): multiple shields from the same throw can hit the same enemy.
+- 60% of regular Spectral Shield Throw damage and shield scaling (levels 1–40).
+- Configurable settings (under **Spectral Shield Throw of Volley**):
+  - **Base Additional Projectiles** (`0`–`20`, default `2`)
+  - **Base Chains** (`0`–`20`, default `3`)
+  - **Base Terrain Bounces** (`0`–`20`, default `3`)
+  - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
+
+Both skills automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 
 > **Note:** Adjusting settings updates **combat behavior** and the **character sheet / skill bar** live and syncs between Waypoint (`data/mods/extra-skills.json`) and the in-game **Pause Menu → Mods** screen. The **gem item hover tooltip** displays static client `.datc64` default values.
 
@@ -26,6 +38,7 @@ Both mods define the `SpectralShieldThrowRicochet` skill rows. **Uninstall `spec
 - `/extraskills` — Show current settings for all included skills.
 - `/extraskills reset` — Reset all Extra Skills settings back to their defaults.
 - `/sstricochet [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Ricochet gem.
+- `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
 
 ## Adding New Skills
 

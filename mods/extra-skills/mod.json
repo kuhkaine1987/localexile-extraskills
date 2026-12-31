@@ -1,9 +1,9 @@
 {
   "id": "extra-skills",
   "name": "Extra Skills",
-  "description": "Adds custom transfigured skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Currently includes Spectral Shield Throw of Ricochet.",
+  "description": "Adds custom transfigured skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet and Spectral Shield Throw of Volley.",
   "author": "kuhkaine1987",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
@@ -65,11 +65,36 @@
         "table": "GemEffects",
         "entryId": "SpectralShieldThrowRicochet",
         "mode": "append"
+      },
+      {
+        "table": "ActiveSkills",
+        "entryId": "spectral_shield_throw_volley",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffects",
+        "entryId": "SpectralShieldThrowVolley",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectStatSets",
+        "entryId": "SpectralShieldThrowVolley",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectQualityStats",
+        "entryId": "SpectralShieldThrowVolley",
+        "mode": "append"
+      },
+      {
+        "table": "GemEffects",
+        "entryId": "SpectralShieldThrowVolley",
+        "mode": "append"
       }
     ],
     "serverHalf": {
       "id": "extra-skills",
-      "minVersion": "1.0.0",
+      "minVersion": "1.1.0",
       "supportsGracefulFallback": false,
       "channelName": "extra-skills"
     }

@@ -346,11 +346,321 @@ def build_spectral_shield_throw_ricochet(conn: sqlite3.Connection) -> dict[str, 
     }
 
 
+def build_spectral_shield_throw_volley(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"SpectralShieldThrow", 0xC58F1A7B)
+    assert stock_hash == 2786997127, f"murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"SpectralShieldThrowVolley", 0xC58F1A7B)
+    print(f"[SST of Volley] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=6274 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=6282 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "GESSPL levels mismatch"
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=208"
+    ).fetchone()
+    assert sg[0] == 1645 and sg[1] == "[366,367,368]", f"SkillGems 208 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (175, 501, 2858, 14506)").fetchall()
+    )
+    assert stat_check == {
+        175: "number_of_additional_projectiles",
+        501: "base_is_projectile",
+        2858: "projectiles_can_shotgun",
+        14506: "primary_projectile_chains_+",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Projectiles WHERE _row IN (250, 253, 255, 337, 629)"
+        ).fetchall()
+    )
+    assert proj_check == {
+        250: "Metadata/Projectiles/ShieldThrow",
+        253: "Metadata/Projectiles/BloodwingShieldThrow",
+        255: "Metadata/Projectiles/ShieldThrowStygian",
+        337: "Metadata/Projectiles/DawnShieldThrow",
+        629: "Metadata/Projectiles/ShieldThrowBetrayalGrenn",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+
+    return {
+        "allocateDeadStat": [
+            {
+                "key": "terrain_bounces",
+                "semantics": 3,
+                "isScalable": True,
+                "description": {
+                    "variants": [
+                        {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                        {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                    ]
+                },
+            },
+        ],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "spectral_shield_throw_volley",
+                        "cloneFromId": "spectral_shield_throw",
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "DisplayedName": "Spectral Shield Throw of Volley",
+                            "Description": (
+                                "Throws multiple spectral copies of your shield which can pierce, fork, chain, "
+                                "and return, dealing off-hand damage augmented by the defences of the shield. "
+                                "Projectiles bounce off terrain rather than shattering into shards, and "
+                                "multiple shields can hit the same enemy."
+                            ),
+                            "ActionType": 604,
+                            "ActiveSkillTypes": [0, 40, 2, 56, 27],
+                            "WeaponRestriction_ItemClassesKeys": [26],
+                            "TransfigureBase": 983,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowVolley",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowVolley",
+                            "ImplicitStats": [501, 2858],
+                            "ConstantStats": [
+                                175,
+                                14506,
+                                "$ref:Stats:terrain_bounces",
+                            ],
+                            "ConstantStatsValues": [2, 3, 3],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowVolley",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowVolley",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:spectral_shield_throw_volley",
+                            "StatSet1": "$ref:GrantedEffectStatSets:SpectralShieldThrowVolley",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowVolley",
+                        "cloneFromRow": 481,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:SpectralShieldThrowVolley",
+                            "StatsKeys": ["$ref:Stats:terrain_bounces"],
+                            "StatsValuesPermille": [100],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralShieldThrowVolley.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowVolley",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralShieldThrowVolley.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:SpectralShieldThrowVolley",
+                            "GrantedEffects": ["$ref:GrantedEffects:SpectralShieldThrowVolley"],
+                            "BaseMultiplier": -4000,
+                            "DamageEffectiveness": -4000,
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "SpectralShieldThrowVolley",
+                        "cloneFromId": "SpectralShieldThrow",
+                        "fields": {
+                            "Id": "SpectralShieldThrowVolley",
+                            "Name": "Spectral Shield Throw of Volley",
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowVolley",
+                            "GemTags": [10, 25, 13, 5, 33],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 208,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:SpectralShieldThrowVolley"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/SpectralShieldThrowVolley",
+                        "cloneFromRow": 250,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/SpectralShieldThrowVolley",
+                        },
+                    }
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": "spectral_shield_throw_volley.0",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "Variant": 0,
+                            "Projectiles": [250],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_volley.1",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "Variant": 1,
+                            "Projectiles": [253],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_volley.2",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "Variant": 2,
+                            "Projectiles": [337],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_volley.3",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "Variant": 3,
+                            "Projectiles": [255],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "spectral_shield_throw_volley.4",
+                        "cloneFromRow": 0,
+                        "fields": {
+                            "Id": "spectral_shield_throw_volley",
+                            "Variant": 4,
+                            "Projectiles": [629],
+                            "__col3": 0,
+                            "Stat": None,
+                        },
+                    },
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "spectral_shield_throw_volley",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [
+                    {
+                        "identifier": "terrain_bounces",
+                        "stats": ["$ref:Stats:terrain_bounces"],
+                        "description": {
+                            "variants": [
+                                {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                                {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                            ]
+                        },
+                    },
+                ],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_projectile",
+                    "attack_speed_incr",
+                    "additional_projectiles_num",
+                    "primary_projectile_chain_num",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
 SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
 
 SKILL_BUILDERS: list[SkillBuilder] = [
     build_spectral_shield_throw_ricochet,
+    build_spectral_shield_throw_volley,
 ]
+
+
+def _merge_modify_entries(existing: list[dict[str, Any]], incoming: list[dict[str, Any]]) -> None:
+    by_row: dict[Any, dict[str, Any]] = {}
+    for entry in existing:
+        if "rowIndex" in entry:
+            by_row[entry["rowIndex"]] = entry
+
+    for entry in incoming:
+        row_idx = entry.get("rowIndex")
+        if row_idx is not None and row_idx in by_row:
+            target = by_row[row_idx]
+            target_ops = target.setdefault("arrayOps", {})
+            for col_name, col_ops in entry.get("arrayOps", {}).items():
+                dst_col_ops = target_ops.setdefault(col_name, {})
+                for op_name, items in col_ops.items():
+                    if op_name == "appendItems" and isinstance(items, list):
+                        dst_list = dst_col_ops.setdefault(op_name, [])
+                        for item in items:
+                            if item not in dst_list:
+                                dst_list.append(item)
+                    else:
+                        dst_col_ops[op_name] = items
+        else:
+            existing.append(entry)
+            if row_idx is not None:
+                by_row[row_idx] = entry
 
 
 def merge_skill_patches(conn: sqlite3.Connection, builders: list[SkillBuilder]) -> dict[str, Any]:
@@ -371,7 +681,11 @@ def merge_skill_patches(conn: sqlite3.Connection, builders: list[SkillBuilder]) 
         for table_name, ops in part.get("tables", {}).items():
             target = tables.setdefault(table_name, {})
             for op_name, entries in ops.items():
-                target.setdefault(op_name, []).extend(entries)
+                dst = target.setdefault(op_name, [])
+                if op_name == "modify":
+                    _merge_modify_entries(dst, entries)
+                else:
+                    dst.extend(entries)
 
         stat_filter_overrides.extend(part.get("statFilterOverrides", []))
 

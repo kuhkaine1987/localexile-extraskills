@@ -70,6 +70,10 @@ public sealed class ExtraSkillsClientMod : IClientMod
             !HasExactInt(rawValues, ExtraSkillsContract.SstBaseChainsKey, incoming.Sst.BaseChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.SstBaseTerrainBouncesKey, incoming.Sst.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.SstBouncesPer20QualityKey, incoming.Sst.BouncesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseAdditionalProjectilesKey, incoming.Volley.BaseAdditionalProjectiles)
+            || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseChainsKey, incoming.Volley.BaseChains)
+            || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseTerrainBouncesKey, incoming.Volley.BaseTerrainBounces)
+            || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBouncesPer20QualityKey, incoming.Volley.BouncesPer20Quality)
             || current != incoming;
 
         if (!needsWrite)
@@ -80,7 +84,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
         {
             // Keep unrelated raw keys while normalizing Extra Skills group values onto flat dotted keys
             // matching LECE's ModConfigMenuService schema parser.
-            if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
         }
@@ -88,6 +93,11 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.SstBaseChainsKey] = incoming.Sst.BaseChains;
         updated[ExtraSkillsContract.SstBaseTerrainBouncesKey] = incoming.Sst.BaseTerrainBounces;
         updated[ExtraSkillsContract.SstBouncesPer20QualityKey] = incoming.Sst.BouncesPer20Quality;
+
+        updated[ExtraSkillsContract.VolleyBaseAdditionalProjectilesKey] = incoming.Volley.BaseAdditionalProjectiles;
+        updated[ExtraSkillsContract.VolleyBaseChainsKey] = incoming.Volley.BaseChains;
+        updated[ExtraSkillsContract.VolleyBaseTerrainBouncesKey] = incoming.Volley.BaseTerrainBounces;
+        updated[ExtraSkillsContract.VolleyBouncesPer20QualityKey] = incoming.Volley.BouncesPer20Quality;
 
         _suppressSettingsChanged = true;
         try
@@ -141,8 +151,36 @@ public sealed class ExtraSkillsClientMod : IClientMod
             "bouncesPer20Quality",
             fb.BouncesPer20Quality);
 
+        var fbv = fallback.Volley;
+        int volleyAddProj = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.VolleyBaseAdditionalProjectilesKey,
+            ExtraSkillsContract.VolleyGroupKey,
+            "baseAdditionalProjectiles",
+            fbv.BaseAdditionalProjectiles);
+        int volleyChains = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.VolleyBaseChainsKey,
+            ExtraSkillsContract.VolleyGroupKey,
+            "baseChains",
+            fbv.BaseChains);
+        int volleyBounces = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.VolleyBaseTerrainBouncesKey,
+            ExtraSkillsContract.VolleyGroupKey,
+            "baseTerrainBounces",
+            fbv.BaseTerrainBounces);
+        int volleyBouncesPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.VolleyBouncesPer20QualityKey,
+            ExtraSkillsContract.VolleyGroupKey,
+            "bouncesPer20Quality",
+            fbv.BouncesPer20Quality);
+
         return new ExtraSkillsSettingsSnapshot(
-            new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality)).Clamp();
+            new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality),
+            new SpectralShieldThrowVolleySettings(
+                volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

@@ -29,12 +29,25 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.SstDefaultBouncesPer20Quality;
     }
 
+    public sealed class SpectralShieldThrowVolleyServerModel
+    {
+        public int BaseAdditionalProjectiles { get; set; } = ExtraSkillsContract.VolleyDefaultBaseAdditionalProjectiles;
+        public int BaseChains { get; set; } = ExtraSkillsContract.VolleyDefaultBaseChains;
+        public int BaseTerrainBounces { get; set; } = ExtraSkillsContract.VolleyDefaultBaseTerrainBounces;
+        public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.VolleyDefaultBouncesPer20Quality;
+    }
+
     public sealed class ExtraSkillsServerSettingsModel
     {
         public SpectralShieldThrowRicochetServerModel SpectralShieldThrowRicochet { get; set; } = new();
+        public SpectralShieldThrowVolleyServerModel SpectralShieldThrowVolley { get; set; } = new();
     }
 
-    readonly IExtraSkill[] _skills = [new SpectralShieldThrowRicochetSkill()];
+    readonly IExtraSkill[] _skills =
+    [
+        new SpectralShieldThrowRicochetSkill(),
+        new SpectralShieldThrowVolleySkill(),
+    ];
     readonly Dictionary<string, IExtraSkill> _skillsByEffect;
     readonly ConcurrentDictionary<Player, long> _seenPlayerVersion = new();
     readonly Lock _settingsGate = new();
@@ -131,11 +144,17 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         {
             var model = mod.Settings<ExtraSkillsServerSettingsModel>();
             var sst = model?.SpectralShieldThrowRicochet ?? new();
+            var volley = model?.SpectralShieldThrowVolley ?? new();
             return new ExtraSkillsSettingsSnapshot(
                 new SpectralShieldThrowRicochetSettings(
                     sst.BaseChains,
                     sst.BaseTerrainBounces,
-                    sst.BouncesPer20Quality)).Clamp();
+                    sst.BouncesPer20Quality),
+                new SpectralShieldThrowVolleySettings(
+                    volley.BaseAdditionalProjectiles,
+                    volley.BaseChains,
+                    volley.BaseTerrainBounces,
+                    volley.BouncesPer20Quality)).Clamp();
         }
         catch (Exception ex)
         {
@@ -149,6 +168,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
     static ExtraSkillsServerSettingsModel ToServerModel(ExtraSkillsSettingsSnapshot snapshot)
     {
         var sst = snapshot.Sst;
+        var volley = snapshot.Volley;
         return new ExtraSkillsServerSettingsModel
         {
             SpectralShieldThrowRicochet = new SpectralShieldThrowRicochetServerModel
@@ -156,6 +176,13 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BaseChains = sst.BaseChains,
                 BaseTerrainBounces = sst.BaseTerrainBounces,
                 BouncesPer20Quality = sst.BouncesPer20Quality,
+            },
+            SpectralShieldThrowVolley = new SpectralShieldThrowVolleyServerModel
+            {
+                BaseAdditionalProjectiles = volley.BaseAdditionalProjectiles,
+                BaseChains = volley.BaseChains,
+                BaseTerrainBounces = volley.BaseTerrainBounces,
+                BouncesPer20Quality = volley.BouncesPer20Quality,
             },
         };
     }
