@@ -3,7 +3,7 @@
   "name": "Extra Skills",
   "description": "Adds custom transfigured skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Currently includes Spectral Shield Throw of Ricochet.",
   "author": "kuhkaine1987",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",

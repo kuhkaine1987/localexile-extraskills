@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Reflection;
 using ExtraSkills.Server.Skills;
 using ExtraSkills.Shared;
 using GameServer.Core.Projectiles;
@@ -42,6 +43,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
     string _owner = ExtraSkillsContract.ModId;
     ServerBridgeLite<Player>? _bridge;
     IDisposable? _skillStatsHandle;
+    Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile>? _resolvedHandler;
+    Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile>? _previousResolvedHandler;
     ExtraSkillsSettingsSnapshot _settings = ExtraSkillsSettingsSnapshot.Default;
     long _settingsVersion = 1;
     bool _disposed;
@@ -60,7 +63,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         _seenPlayerVersion.Clear();
 
         InstallSkillStatsHook();
-        GameEventOwners.Own(_owner, InstallResolvedHook());
+        EnsureResolvedHookInstalled(isInitial: true);
+        GameEventOwners.Own(_owner, new ActionDisposable(UninstallResolvedHook));
 
         foreach (var skill in _skills)
             skill.RegisterCommands(_owner);
@@ -109,6 +113,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
     public void Dispose()
     {
         _disposed = true;
+        UninstallResolvedHook();
         lock (_settingsGate)
         {
             _skillStatsHandle?.Dispose();
@@ -175,6 +180,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         Item host,
         Dictionary<uint, int> own)
     {
+        EnsureResolvedHookInstalled();
         string? effectId = Game.SkillsFor(player).EffectId(effect);
         if (effectId is null || !_skillsByEffect.TryGetValue(effectId, out var skill))
             return;
@@ -182,13 +188,28 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         skill.ApplySkillStats(player, skillId, effect, level, quality, gem, host, own, CurrentSettings());
     }
 
-    IDisposable InstallResolvedHook()
+    public void EnsureResolvedHookInstalled(bool isInitial = false)
     {
+        var current = GatewayProjectileSkillProfiles.ResolvedHook;
+        var active = Volatile.Read(ref _resolvedHandler);
+        if (active is not null && ReferenceEquals(current, active))
+            return;
+
+        bool reChained = false;
+        string? wrappedName = null;
         lock (HookGate)
         {
-            var previous = GatewayProjectileSkillProfiles.ResolvedHook;
-            Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile>? handler = null;
-            handler = (effect, profile, get) =>
+            if (_disposed) return;
+            current = GatewayProjectileSkillProfiles.ResolvedHook;
+            if (_resolvedHandler is not null
+                && (ReferenceEquals(current, _resolvedHandler)
+                    || ContainsDelegate(current, _resolvedHandler)))
+            {
+                return;
+            }
+
+            var previous = current;
+            Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile> handler = (effect, profile, get) =>
             {
                 if (previous is not null)
                     profile = previous(effect, profile, get);
@@ -196,24 +217,80 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                     return skill.TransformProjectileProfile(effect, profile, get, CurrentSettings());
                 return profile;
             };
+            Volatile.Write(ref _resolvedHandler, handler);
+            _previousResolvedHandler = previous;
             GatewayProjectileSkillProfiles.ResolvedHook = handler;
-            return new HookRegistration(handler, previous);
+
+            if (!isInitial)
+            {
+                reChained = true;
+                wrappedName = previous is { Method: { } m }
+                    ? $"{m.DeclaringType?.Name ?? "<unknown>"}.{m.Name}"
+                    : "null";
+                Interlocked.Increment(ref _settingsVersion);
+            }
+        }
+
+        if (reChained)
+        {
+            Console.WriteLine(
+                $"[{_owner}] Re-chained GatewayProjectileSkillProfiles.ResolvedHook over {wrappedName}.");
         }
     }
 
-    sealed class HookRegistration(
-        Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile> handler,
-        Func<string, ProjectileProfile, Func<uint, int>, ProjectileProfile>? previous) : IDisposable
+    void UninstallResolvedHook()
+    {
+        lock (HookGate)
+        {
+            var handler = Volatile.Read(ref _resolvedHandler);
+            if (handler is not null && ReferenceEquals(GatewayProjectileSkillProfiles.ResolvedHook, handler))
+                GatewayProjectileSkillProfiles.ResolvedHook = _previousResolvedHandler;
+            Volatile.Write(ref _resolvedHandler, null);
+            _previousResolvedHandler = null;
+        }
+    }
+
+    static bool ContainsDelegate(Delegate? root, Delegate target) =>
+        ContainsDelegate(root, target, 0, new HashSet<object>(ReferenceEqualityComparer.Instance));
+
+    static bool ContainsDelegate(Delegate? root, Delegate target, int depth, HashSet<object> visited)
+    {
+        if (root is null || depth > 6) return false;
+        if (ReferenceEquals(root, target)) return true;
+
+        var invocationList = root.GetInvocationList();
+        if (invocationList.Length > 1)
+        {
+            foreach (var entry in invocationList)
+                if (ContainsDelegate(entry, target, depth + 1, visited))
+                    return true;
+            return false;
+        }
+
+        object? holder = root.Target;
+        if (holder is null || !visited.Add(holder)) return false;
+
+        foreach (var field in holder.GetType().GetFields(
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+        {
+            if (!typeof(Delegate).IsAssignableFrom(field.FieldType)) continue;
+            if (field.GetValue(holder) is Delegate nested
+                && ContainsDelegate(nested, target, depth + 1, visited))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    sealed class ActionDisposable(Action action) : IDisposable
     {
         int _disposed;
         public void Dispose()
         {
-            if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
-            lock (HookGate)
-            {
-                if (ReferenceEquals(GatewayProjectileSkillProfiles.ResolvedHook, handler))
-                    GatewayProjectileSkillProfiles.ResolvedHook = previous;
-            }
+            if (Interlocked.Exchange(ref _disposed, 1) == 0)
+                action();
         }
     }
 
@@ -266,6 +343,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
 
     async Task OnClientReady(Player player)
     {
+        EnsureResolvedHookInstalled();
         if (player.Closed || player.LeavingArea) return;
         await SendStateSyncAsync(player).ConfigureAwait(false);
     }
@@ -273,6 +351,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
     Task OnPlayerTick(Player player, double seconds)
     {
         if (_disposed || player.Closed || player.LeavingArea) return Task.CompletedTask;
+        EnsureResolvedHookInstalled();
 
         long version = Volatile.Read(ref _settingsVersion);
         if (_seenPlayerVersion.TryGetValue(player, out long seen) && seen == version)
