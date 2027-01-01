@@ -7,6 +7,7 @@ public static class ExtraSkillsContract
     public const string SstGroupKey = "spectralShieldThrowRicochet";
     public const string VolleyGroupKey = "spectralShieldThrowVolley";
     public const string FrostLashGroupKey = "frostLash";
+    public const string ReboundingGroupKey = "spectralThrowRebounding";
 
     public const string SstBaseChainsKey = "spectralShieldThrowRicochet.baseChains";
     public const string SstBaseTerrainBouncesKey = "spectralShieldThrowRicochet.baseTerrainBounces";
@@ -21,11 +22,18 @@ public static class ExtraSkillsContract
     public const string FrostLashChainsPer20QualityKey = "frostLash.chainsPer20Quality";
     public const string FrostLashChanceToFreezePctKey = "frostLash.chanceToFreezePct";
 
+    public const string ReboundingBaseTerrainBouncesKey = "spectralThrowRebounding.baseTerrainBounces";
+    public const string ReboundingBouncesPer20QualityKey = "spectralThrowRebounding.bouncesPer20Quality";
+    public const string ReboundingRangePerLegCellsKey = "spectralThrowRebounding.rangePerLegCells";
+
     public const int SstMinValue = 0;
     public const int SstMaxValue = 20;
 
     public const int FrostLashMinFreezePct = 0;
     public const int FrostLashMaxFreezePct = 100;
+
+    public const int ReboundingMinRangeCells = 40;
+    public const int ReboundingMaxRangeCells = 400;
 
     public const int SstDefaultBaseChains = 3;
     public const int SstDefaultBaseTerrainBounces = 3;
@@ -40,8 +48,14 @@ public static class ExtraSkillsContract
     public const int FrostLashDefaultChainsPer20Quality = 2;
     public const int FrostLashDefaultChanceToFreezePct = 40;
 
+    public const int ReboundingDefaultBaseTerrainBounces = 4;
+    public const int ReboundingDefaultBouncesPer20Quality = 2;
+    public const int ReboundingDefaultRangePerLegCells = 150;
+
     public static int ClampSstSetting(int value) => Math.Clamp(value, SstMinValue, SstMaxValue);
     public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
+    public static int ClampReboundingRangeCells(int value) =>
+        Math.Clamp(value, ReboundingMinRangeCells, ReboundingMaxRangeCells);
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Ricochet.</summary>
@@ -88,16 +102,32 @@ public sealed record FrostLashSettings(
         ExtraSkillsContract.ClampFreezePct(ChanceToFreezePct));
 }
 
+/// <summary>Per-skill settings for Spectral Throw of Rebounding.</summary>
+public sealed record SpectralThrowReboundingSettings(
+    int BaseTerrainBounces = ExtraSkillsContract.ReboundingDefaultBaseTerrainBounces,
+    int BouncesPer20Quality = ExtraSkillsContract.ReboundingDefaultBouncesPer20Quality,
+    int RangePerLegCells = ExtraSkillsContract.ReboundingDefaultRangePerLegCells)
+{
+    public static SpectralThrowReboundingSettings Default { get; } = new();
+
+    public SpectralThrowReboundingSettings Clamp() => new(
+        ExtraSkillsContract.ClampSstSetting(BaseTerrainBounces),
+        ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality),
+        ExtraSkillsContract.ClampReboundingRangeCells(RangePerLegCells));
+}
+
 /// <summary>Snapshot of all Extra Skills settings shared between server and client.</summary>
 public sealed record ExtraSkillsSettingsSnapshot(
     SpectralShieldThrowRicochetSettings? SpectralShieldThrowRicochet = null,
     SpectralShieldThrowVolleySettings? SpectralShieldThrowVolley = null,
-    FrostLashSettings? FrostLash = null)
+    FrostLashSettings? FrostLash = null,
+    SpectralThrowReboundingSettings? SpectralThrowRebounding = null)
 {
     public static ExtraSkillsSettingsSnapshot Default { get; } = new(
         SpectralShieldThrowRicochetSettings.Default,
         SpectralShieldThrowVolleySettings.Default,
-        FrostLashSettings.Default);
+        FrostLashSettings.Default,
+        SpectralThrowReboundingSettings.Default);
 
     public SpectralShieldThrowRicochetSettings Sst =>
         (SpectralShieldThrowRicochet ?? SpectralShieldThrowRicochetSettings.Default).Clamp();
@@ -108,7 +138,10 @@ public sealed record ExtraSkillsSettingsSnapshot(
     public FrostLashSettings Frost =>
         (FrostLash ?? FrostLashSettings.Default).Clamp();
 
-    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost);
+    public SpectralThrowReboundingSettings Rebounding =>
+        (SpectralThrowRebounding ?? SpectralThrowReboundingSettings.Default).Clamp();
+
+    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost, Rebounding);
 }
 
 /// <summary>Server → Client authoritative sync of current Extra Skills settings.</summary>

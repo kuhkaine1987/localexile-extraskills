@@ -109,6 +109,38 @@
             ],
             "TransfigureBase": 624
           }
+        },
+        {
+          "key": "spectral_throw_rebounding",
+          "cloneFromId": "spectral_throw",
+          "fields": {
+            "Id": "spectral_throw_rebounding",
+            "DisplayedName": "Spectral Throw of Rebounding",
+            "Description": "Throws a spectral copy of your melee weapon that flies far further, pierces all enemies, bounces off walls and obstacles, and returns to you.",
+            "ActionType": 51,
+            "ActiveSkillTypes": [
+              0,
+              40,
+              2,
+              56
+            ],
+            "WeaponRestriction_ItemClassesKeys": [
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              32,
+              14,
+              15,
+              16,
+              17,
+              57,
+              56
+            ],
+            "TransfigureBase": 367
+          }
         }
       ]
     },
@@ -181,6 +213,26 @@
               8
             ]
           }
+        },
+        {
+          "key": "SpectralThrowRebounding",
+          "cloneFromId": "SpectralThrow",
+          "fields": {
+            "Id": "SpectralThrowRebounding",
+            "ImplicitStats": [
+              501,
+              4624,
+              1132
+            ],
+            "ConstantStats": [
+              18725,
+              "$ref:Stats:terrain_bounces"
+            ],
+            "ConstantStatsValues": [
+              225,
+              4
+            ]
+          }
         }
       ]
     },
@@ -214,6 +266,16 @@
             "HASH32": 1154125873,
             "ActiveSkill": "$ref:ActiveSkills:frost_lash",
             "StatSet1": "$ref:GrantedEffectStatSets:FrostLash"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding",
+          "cloneFromId": "SpectralThrow",
+          "fields": {
+            "Id": "SpectralThrowRebounding",
+            "HASH32": 1831474595,
+            "ActiveSkill": "$ref:ActiveSkills:spectral_throw_rebounding",
+            "StatSet1": "$ref:GrantedEffectStatSets:SpectralThrowRebounding"
           }
         }
       ]
@@ -253,6 +315,19 @@
             "GrantedEffectsKey": "$ref:GrantedEffects:FrostLash",
             "StatsKeys": [
               174
+            ],
+            "StatsValuesPermille": [
+              100
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding",
+          "cloneFromRow": 287,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:SpectralThrowRebounding",
+            "StatsKeys": [
+              "$ref:Stats:terrain_bounces"
             ],
             "StatsValuesPermille": [
               100
@@ -1101,6 +1176,286 @@
           "cloneFromRow": 62622,
           "fields": {
             "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.1",
+          "cloneFromRow": 27082,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.2",
+          "cloneFromRow": 27083,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.3",
+          "cloneFromRow": 27084,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.4",
+          "cloneFromRow": 27085,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.5",
+          "cloneFromRow": 27086,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.6",
+          "cloneFromRow": 27087,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.7",
+          "cloneFromRow": 27088,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.8",
+          "cloneFromRow": 27089,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.9",
+          "cloneFromRow": 27090,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.10",
+          "cloneFromRow": 27091,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.11",
+          "cloneFromRow": 27092,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.12",
+          "cloneFromRow": 27093,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.13",
+          "cloneFromRow": 27094,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.14",
+          "cloneFromRow": 27095,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.15",
+          "cloneFromRow": 27096,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.16",
+          "cloneFromRow": 27097,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.17",
+          "cloneFromRow": 27098,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.18",
+          "cloneFromRow": 27099,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.19",
+          "cloneFromRow": 27100,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.20",
+          "cloneFromRow": 27101,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.21",
+          "cloneFromRow": 27102,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.22",
+          "cloneFromRow": 27103,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.23",
+          "cloneFromRow": 27104,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.24",
+          "cloneFromRow": 27105,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.25",
+          "cloneFromRow": 27106,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.26",
+          "cloneFromRow": 27107,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.27",
+          "cloneFromRow": 27108,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.28",
+          "cloneFromRow": 27109,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.29",
+          "cloneFromRow": 27110,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.30",
+          "cloneFromRow": 27111,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.31",
+          "cloneFromRow": 27112,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.32",
+          "cloneFromRow": 27113,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.33",
+          "cloneFromRow": 27114,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.34",
+          "cloneFromRow": 27115,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.35",
+          "cloneFromRow": 27116,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.36",
+          "cloneFromRow": 27117,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.37",
+          "cloneFromRow": 27118,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.38",
+          "cloneFromRow": 27119,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.39",
+          "cloneFromRow": 27120,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.40",
+          "cloneFromRow": 27121,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
           }
         }
       ]
@@ -2466,6 +2821,406 @@
               "$ref:GrantedEffects:FrostLash"
             ]
           }
+        },
+        {
+          "key": "SpectralThrowRebounding.1",
+          "cloneFromRow": 26923,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.2",
+          "cloneFromRow": 26924,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.3",
+          "cloneFromRow": 26925,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.4",
+          "cloneFromRow": 26926,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.5",
+          "cloneFromRow": 26927,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.6",
+          "cloneFromRow": 26928,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.7",
+          "cloneFromRow": 26929,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.8",
+          "cloneFromRow": 26930,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.9",
+          "cloneFromRow": 26931,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.10",
+          "cloneFromRow": 26932,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.11",
+          "cloneFromRow": 26933,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.12",
+          "cloneFromRow": 26934,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.13",
+          "cloneFromRow": 26935,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.14",
+          "cloneFromRow": 26936,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.15",
+          "cloneFromRow": 26937,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.16",
+          "cloneFromRow": 26938,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.17",
+          "cloneFromRow": 26939,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.18",
+          "cloneFromRow": 26940,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.19",
+          "cloneFromRow": 26941,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.20",
+          "cloneFromRow": 26942,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.21",
+          "cloneFromRow": 26943,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.22",
+          "cloneFromRow": 26944,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.23",
+          "cloneFromRow": 26945,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.24",
+          "cloneFromRow": 26946,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.25",
+          "cloneFromRow": 26947,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.26",
+          "cloneFromRow": 26948,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.27",
+          "cloneFromRow": 26949,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.28",
+          "cloneFromRow": 26950,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.29",
+          "cloneFromRow": 26951,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.30",
+          "cloneFromRow": 26952,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.31",
+          "cloneFromRow": 26953,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.32",
+          "cloneFromRow": 26954,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.33",
+          "cloneFromRow": 26955,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.34",
+          "cloneFromRow": 26956,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.35",
+          "cloneFromRow": 26957,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.36",
+          "cloneFromRow": 26958,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.37",
+          "cloneFromRow": 26959,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.38",
+          "cloneFromRow": 26960,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.39",
+          "cloneFromRow": 26961,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
+        },
+        {
+          "key": "SpectralThrowRebounding.40",
+          "cloneFromRow": 26962,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:SpectralThrowRebounding"
+            ]
+          }
         }
       ]
     },
@@ -2521,6 +3276,22 @@
             ],
             "ItemColor": 5
           }
+        },
+        {
+          "key": "SpectralThrowRebounding",
+          "cloneFromId": "SpectralThrow",
+          "fields": {
+            "Id": "SpectralThrowRebounding",
+            "Name": "Spectral Throw of Rebounding",
+            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding",
+            "GemTags": [
+              10,
+              25,
+              13,
+              5
+            ],
+            "ItemColor": 5
+          }
         }
       ]
     },
@@ -2543,6 +3314,16 @@
             "GemVariants": {
               "appendItems": [
                 "$ref:GemEffects:FrostLash"
+              ]
+            }
+          }
+        },
+        {
+          "rowIndex": 209,
+          "arrayOps": {
+            "GemVariants": {
+              "appendItems": [
+                "$ref:GemEffects:SpectralThrowRebounding"
               ]
             }
           }
@@ -2570,6 +3351,13 @@
           "cloneFromRow": 867,
           "fields": {
             "Id": "Metadata/Projectiles/FrostLash"
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/SpectralThrowRebounding",
+          "cloneFromRow": 94,
+          "fields": {
+            "Id": "Metadata/Projectiles/SpectralThrowRebounding"
           }
         }
       ]
@@ -2731,6 +3519,97 @@
             "__col3": 3,
             "Stat": null
           }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.0",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 0,
+            "Projectiles": [
+              94
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.1",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 1,
+            "Projectiles": [
+              100
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.2",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 2,
+            "Projectiles": [
+              101
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.3",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 3,
+            "Projectiles": [
+              102
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.9",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 9,
+            "Projectiles": [
+              99
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.12",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 12,
+            "Projectiles": [
+              382
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_projectile.15",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "spectral_throw_rebounding_projectile",
+            "Variant": 15,
+            "Projectiles": [
+              433
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
         }
       ]
     },
@@ -2753,6 +3632,40 @@
             "Stat": 348,
             "ActiveSkill": [
               "$ref:ActiveSkills:frost_lash"
+            ]
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding",
+          "cloneFromRow": 176,
+          "fields": {
+            "Id": "spectral_throw_rebounding",
+            "EffectPacksArt": [],
+            "Variants": [
+              "Default",
+              "Golden",
+              "EbonyOld",
+              "Seraph",
+              "V4",
+              "V5",
+              "V6",
+              "V7",
+              "V8",
+              "Reaper",
+              "V10",
+              "V11",
+              "TripleBlade",
+              "V13",
+              "V14",
+              "Demonic"
+            ],
+            "ProjectileArt": [
+              "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
+              "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0"
+            ],
+            "Stat": 348,
+            "ActiveSkill": [
+              "$ref:ActiveSkills:spectral_throw_rebounding"
             ]
           }
         }
@@ -2842,6 +3755,39 @@
       "skillId": "frost_lash",
       "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
       "descriptions": [],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_projectile",
+        "attack_speed_incr",
+        "active_skill_proj_speed_final"
+      ]
+    },
+    {
+      "skillId": "spectral_throw_rebounding",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [
+        {
+          "identifier": "terrain_bounces",
+          "stats": [
+            "$ref:Stats:terrain_bounces"
+          ],
+          "description": {
+            "variants": [
+              {
+                "condition": "1",
+                "text": "Projectiles Bounce off Terrain 1 time"
+              },
+              {
+                "condition": "2|#",
+                "text": "Projectiles Bounce off Terrain {0} times"
+              }
+            ]
+          }
+        }
+      ],
       "filters": [
         "$weapon_damage",
         "$supports_all",

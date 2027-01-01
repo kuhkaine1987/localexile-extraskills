@@ -77,6 +77,9 @@ public sealed class ExtraSkillsClientMod : IClientMod
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashBonusChainsKey, incoming.Frost.BonusChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChainsPer20QualityKey, incoming.Frost.ChainsPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChanceToFreezePctKey, incoming.Frost.ChanceToFreezePct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBaseTerrainBouncesKey, incoming.Rebounding.BaseTerrainBounces)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBouncesPer20QualityKey, incoming.Rebounding.BouncesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingRangePerLegCellsKey, incoming.Rebounding.RangePerLegCells)
             || current != incoming;
 
         if (!needsWrite)
@@ -89,7 +92,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
             // matching LECE's ModConfigMenuService schema parser.
             if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase))
+                || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.ReboundingGroupKey, StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
         }
@@ -106,6 +110,10 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.FrostLashBonusChainsKey] = incoming.Frost.BonusChains;
         updated[ExtraSkillsContract.FrostLashChainsPer20QualityKey] = incoming.Frost.ChainsPer20Quality;
         updated[ExtraSkillsContract.FrostLashChanceToFreezePctKey] = incoming.Frost.ChanceToFreezePct;
+
+        updated[ExtraSkillsContract.ReboundingBaseTerrainBouncesKey] = incoming.Rebounding.BaseTerrainBounces;
+        updated[ExtraSkillsContract.ReboundingBouncesPer20QualityKey] = incoming.Rebounding.BouncesPer20Quality;
+        updated[ExtraSkillsContract.ReboundingRangePerLegCellsKey] = incoming.Rebounding.RangePerLegCells;
 
         _suppressSettingsChanged = true;
         try
@@ -205,12 +213,34 @@ public sealed class ExtraSkillsClientMod : IClientMod
             "chanceToFreezePct",
             fbf.ChanceToFreezePct);
 
+        var fbr = fallback.Rebounding;
+        int reboundingBounces = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingBaseTerrainBouncesKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "baseTerrainBounces",
+            fbr.BaseTerrainBounces);
+        int reboundingBouncesPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingBouncesPer20QualityKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "bouncesPer20Quality",
+            fbr.BouncesPer20Quality);
+        int reboundingRangePerLegCells = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingRangePerLegCellsKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "rangePerLegCells",
+            fbr.RangePerLegCells);
+
         return new ExtraSkillsSettingsSnapshot(
             new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality),
             new SpectralShieldThrowVolleySettings(
                 volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality),
             new FrostLashSettings(
-                frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct)).Clamp();
+                frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct),
+            new SpectralThrowReboundingSettings(
+                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

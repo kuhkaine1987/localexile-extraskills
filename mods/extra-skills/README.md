@@ -43,6 +43,18 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Chains per 20% Quality | `2` | `0–20` | Bonus chains per 20% gem quality (linear, rounded down). |
 | Chance to Freeze | `40%` | `0–100%` | Base chance to Freeze on hit before modifiers. |
 
+### Spectral Throw of Rebounding
+- Server-driven Spectral Throw variant (100% Spectral Throw damage/level scaling, levels 1–40, usable with any Melee Weapon).
+- Pierces all enemies, bounces off walls and obstacles, travels much further per leg, and returns to the thrower.
+- Supports stock Spectral Throw MTX variants (`0` Default, `1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
+
+#### Settings
+| Setting | Default | Range | Description |
+|---|---:|---|---|
+| Base Terrain Bounces | `4` | `0–20` | Base wall/obstacle bounces before quality and modifiers. |
+| Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
+| Range per Leg | `150 cells` | `40–400 cells` | Travel distance per bounce leg before turning around (stock ~42 cells). |
+
 Changes apply **live** to combat and the character sheet/skill bar and persist in `data/mods/extra-skills.json`. Gem item hover tooltips always show static client `.datc64` default text.
 
 ## Commands
@@ -51,6 +63,7 @@ Changes apply **live** to combat and the character sheet/skill bar and persist i
 - `/sstricochet [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Ricochet gem.
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
+- `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
 
 ## Important Note
 If you previously installed the standalone **`spectral-shield-throw-ricochet`** mod, uninstall it first before installing **Extra Skills** (both mods define the same skill gem rows).

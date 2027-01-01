@@ -35,7 +35,16 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Chains per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
   - **Chance to Freeze** (`0%`–`100%`, default `40%`)
 
-Both Spectral Shield Throw skills automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
+### Spectral Throw of Rebounding (`/strebounding [level] [quality]`)
+- Server-driven **Spectral Throw** variant (100% Spectral Throw damage and level scaling, levels 1–40, usable with **any Melee Weapon**).
+- Uses a server-driven throw action (`ActionType 51`) so thrown weapons **bounce off walls and obstacles**, **pierce all enemies**, travel much further per leg (`150` cells default vs stock `~42`), and **return** to the thrower.
+- Supports stock Spectral Throw MTX variants (`0` Default, `1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
+- Configurable settings (under **Spectral Throw of Rebounding**):
+  - **Base Terrain Bounces** (`0`–`20`, default `4`)
+  - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
+  - **Range per Leg** (`40`–`400` cells, step `10`, default `150` cells)
+
+Both Spectral Shield Throw skills and Spectral Throw of Rebounding automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 
 > **Note:** Adjusting settings updates **combat behavior** and the **character sheet / skill bar** live and syncs between Waypoint (`data/mods/extra-skills.json`) and the in-game **Pause Menu → Mods** screen. The **gem item hover tooltip** displays static client `.datc64` default values.
 
@@ -50,6 +59,7 @@ Both mods define the `SpectralShieldThrowRicochet` skill rows. **Uninstall `spec
 - `/sstricochet [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Ricochet gem.
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
+- `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
 
 ## Adding New Skills
 

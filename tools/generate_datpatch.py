@@ -872,12 +872,295 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
+def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"SpectralThrow", 0xC58F1A7B)
+    assert stock_hash == 1084738078, f"SpectralThrow murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"SpectralThrowRebounding", 0xC58F1A7B)
+    print(f"[ST of Rebounding] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=2860 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=2869 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "SpectralThrow GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "SpectralThrow GESSPL levels mismatch"
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=209"
+    ).fetchone()
+    assert sg == (1829, "[369,370,371]"), f"SkillGems 209 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 1132, 4624, 18725)").fetchall()
+    )
+    assert stat_check == {
+        501: "base_is_projectile",
+        1132: "projectiles_return",
+        4624: "always_pierce",
+        18725: "spectral_throw_forget_hit_list_time_override",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Projectiles WHERE _row IN (94, 99, 100, 101, 102, 382, 433)"
+        ).fetchall()
+    )
+    assert proj_check == {
+        94: "Metadata/Projectiles/ThrownWeapon",
+        99: "Metadata/Projectiles/SpectralThrowEbonyMTXNew",
+        100: "Metadata/Projectiles/SpectralThrowGold",
+        101: "Metadata/Projectiles/SpectralThrowEbony",
+        102: "Metadata/Projectiles/SpectralThrowBoomerang",
+        382: "Metadata/Projectiles/TripleBladeThrownWeapon",
+        433: "Metadata/Projectiles/KitavaThrownWeaponMtx",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+
+    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
+    assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
+    pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
+    assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
+
+    return {
+        "allocateDeadStat": [
+            {
+                "key": "terrain_bounces",
+                "semantics": 3,
+                "isScalable": True,
+                "description": {
+                    "variants": [
+                        {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                        {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                    ]
+                },
+            },
+        ],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "spectral_throw_rebounding",
+                        "cloneFromId": "spectral_throw",
+                        "fields": {
+                            "Id": "spectral_throw_rebounding",
+                            "DisplayedName": "Spectral Throw of Rebounding",
+                            "Description": (
+                                "Throws a spectral copy of your melee weapon that flies far further, "
+                                "pierces all enemies, bounces off walls and obstacles, and returns to you."
+                            ),
+                            "ActionType": 51,
+                            "ActiveSkillTypes": [0, 40, 2, 56],
+                            "WeaponRestriction_ItemClassesKeys": [
+                                6, 7, 9, 10, 11, 12, 32, 14, 15, 16, 17, 57, 56
+                            ],
+                            "TransfigureBase": 367,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "SpectralThrowRebounding",
+                        "cloneFromId": "SpectralThrow",
+                        "fields": {
+                            "Id": "SpectralThrowRebounding",
+                            "ImplicitStats": [501, 4624, 1132],
+                            "ConstantStats": [18725, "$ref:Stats:terrain_bounces"],
+                            "ConstantStatsValues": [225, 4],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "SpectralThrowRebounding",
+                        "cloneFromId": "SpectralThrow",
+                        "fields": {
+                            "Id": "SpectralThrowRebounding",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:spectral_throw_rebounding",
+                            "StatSet1": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "SpectralThrowRebounding",
+                        "cloneFromRow": 287,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:SpectralThrowRebounding",
+                            "StatsKeys": ["$ref:Stats:terrain_bounces"],
+                            "StatsValuesPermille": [100],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralThrowRebounding.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"SpectralThrowRebounding.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:SpectralThrowRebounding",
+                            "GrantedEffects": ["$ref:GrantedEffects:SpectralThrowRebounding"],
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "SpectralThrowRebounding",
+                        "cloneFromId": "SpectralThrow",
+                        "fields": {
+                            "Id": "SpectralThrowRebounding",
+                            "Name": "Spectral Throw of Rebounding",
+                            "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding",
+                            "GemTags": [10, 25, 13, 5],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 209,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:SpectralThrowRebounding"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/SpectralThrowRebounding",
+                        "cloneFromRow": 94,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/SpectralThrowRebounding",
+                        },
+                    }
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": f"spectral_throw_rebounding_projectile.{variant}",
+                        "cloneFromRow": 231,
+                        "fields": {
+                            "Id": "spectral_throw_rebounding_projectile",
+                            "Variant": variant,
+                            "Projectiles": [proj_row],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    }
+                    for variant, proj_row in [
+                        (0, 94),
+                        (1, 100),
+                        (2, 101),
+                        (3, 102),
+                        (9, 99),
+                        (12, 382),
+                        (15, 433),
+                    ]
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "spectral_throw_rebounding",
+                        "cloneFromRow": 176,
+                        "fields": {
+                            "Id": "spectral_throw_rebounding",
+                            "EffectPacksArt": [],
+                            "Variants": [
+                                "Default",
+                                "Golden",
+                                "EbonyOld",
+                                "Seraph",
+                                "V4",
+                                "V5",
+                                "V6",
+                                "V7",
+                                "V8",
+                                "Reaper",
+                                "V10",
+                                "V11",
+                                "TripleBlade",
+                                "V13",
+                                "V14",
+                                "Demonic",
+                            ],
+                            "ProjectileArt": [
+                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
+                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
+                            ],
+                            "Stat": 348,
+                            "ActiveSkill": ["$ref:ActiveSkills:spectral_throw_rebounding"],
+                        },
+                    }
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "spectral_throw_rebounding",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [
+                    {
+                        "identifier": "terrain_bounces",
+                        "stats": ["$ref:Stats:terrain_bounces"],
+                        "description": {
+                            "variants": [
+                                {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
+                                {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
+                            ]
+                        },
+                    },
+                ],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_projectile",
+                    "attack_speed_incr",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
 SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
 
 SKILL_BUILDERS: list[SkillBuilder] = [
     build_spectral_shield_throw_ricochet,
     build_spectral_shield_throw_volley,
     build_frost_lash,
+    build_spectral_throw_rebounding,
 ]
 
 
