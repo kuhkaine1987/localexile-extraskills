@@ -37,16 +37,25 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.VolleyDefaultBouncesPer20Quality;
     }
 
+    public sealed class FrostLashServerModel
+    {
+        public int BonusChains { get; set; } = ExtraSkillsContract.FrostLashDefaultBonusChains;
+        public int ChainsPer20Quality { get; set; } = ExtraSkillsContract.FrostLashDefaultChainsPer20Quality;
+        public int ChanceToFreezePct { get; set; } = ExtraSkillsContract.FrostLashDefaultChanceToFreezePct;
+    }
+
     public sealed class ExtraSkillsServerSettingsModel
     {
         public SpectralShieldThrowRicochetServerModel SpectralShieldThrowRicochet { get; set; } = new();
         public SpectralShieldThrowVolleyServerModel SpectralShieldThrowVolley { get; set; } = new();
+        public FrostLashServerModel FrostLash { get; set; } = new();
     }
 
     readonly IExtraSkill[] _skills =
     [
         new SpectralShieldThrowRicochetSkill(),
         new SpectralShieldThrowVolleySkill(),
+        new FrostLashSkill(),
     ];
     readonly Dictionary<string, IExtraSkill> _skillsByEffect;
     readonly ConcurrentDictionary<Player, long> _seenPlayerVersion = new();
@@ -145,6 +154,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
             var model = mod.Settings<ExtraSkillsServerSettingsModel>();
             var sst = model?.SpectralShieldThrowRicochet ?? new();
             var volley = model?.SpectralShieldThrowVolley ?? new();
+            var frost = model?.FrostLash ?? new();
             return new ExtraSkillsSettingsSnapshot(
                 new SpectralShieldThrowRicochetSettings(
                     sst.BaseChains,
@@ -154,7 +164,11 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                     volley.BaseAdditionalProjectiles,
                     volley.BaseChains,
                     volley.BaseTerrainBounces,
-                    volley.BouncesPer20Quality)).Clamp();
+                    volley.BouncesPer20Quality),
+                new FrostLashSettings(
+                    frost.BonusChains,
+                    frost.ChainsPer20Quality,
+                    frost.ChanceToFreezePct)).Clamp();
         }
         catch (Exception ex)
         {
@@ -169,6 +183,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
     {
         var sst = snapshot.Sst;
         var volley = snapshot.Volley;
+        var frost = snapshot.Frost;
         return new ExtraSkillsServerSettingsModel
         {
             SpectralShieldThrowRicochet = new SpectralShieldThrowRicochetServerModel
@@ -183,6 +198,12 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BaseChains = volley.BaseChains,
                 BaseTerrainBounces = volley.BaseTerrainBounces,
                 BouncesPer20Quality = volley.BouncesPer20Quality,
+            },
+            FrostLash = new FrostLashServerModel
+            {
+                BonusChains = frost.BonusChains,
+                ChainsPer20Quality = frost.ChainsPer20Quality,
+                ChanceToFreezePct = frost.ChanceToFreezePct,
             },
         };
     }

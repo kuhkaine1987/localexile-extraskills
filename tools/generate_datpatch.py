@@ -628,11 +628,256 @@ def build_spectral_shield_throw_volley(conn: sqlite3.Connection) -> dict[str, An
     }
 
 
+def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"CobraLash", 0xC58F1A7B)
+    assert stock_hash == 1344380300, f"CobraLash murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"FrostLash", 0xC58F1A7B)
+    print(f"[Frost Lash] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=10792 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=10753 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "CobraLash GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "CobraLash GESSPL levels mismatch"
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=282"
+    ).fetchone()
+    assert sg == (1925, "[495,496,497]"), f"SkillGems 282 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Stats WHERE _row IN (174, 457, 501, 1106, 3267, 6949, 9756, 19809)"
+        ).fetchall()
+    )
+    assert stat_check == {
+        174: "number_of_chains",
+        457: "base_chance_to_freeze_%",
+        501: "base_is_projectile",
+        1106: "skill_physical_damage_%_to_convert_to_cold",
+        3267: "projectile_speed_variation_+%",
+        6949: "projectile_angle_variance",
+        9756: "console_skill_dont_chase",
+        19809: "cobra_lash_hit_and_ailment_damage_+%_final_for_each_remaining_chain",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute("SELECT _row, Id FROM Projectiles WHERE _row IN (148, 867)").fetchall()
+    )
+    assert proj_check == {
+        148: "Metadata/Projectiles/FrostBladesProjectileStygian",
+        867: "Metadata/Projectiles/IceStrikeProjectileNew",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+
+    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
+    assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
+    pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
+    assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
+
+    return {
+        "allocateDeadStat": [],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "frost_lash",
+                        "cloneFromId": "cobra_lash",
+                        "fields": {
+                            "Id": "frost_lash",
+                            "DisplayedName": "Frost Lash",
+                            "Description": (
+                                "Fires a freezing blade projectile based on your weapon that will chain "
+                                "between enemies. Converts 60% of Physical Damage to Cold Damage and has a "
+                                "chance to Freeze. Requires a Melee Weapon."
+                            ),
+                            "ActionType": 51,
+                            "ActiveSkillTypes": [0, 40, 2, 56, 6, 31, 29],
+                            "WeaponRestriction_ItemClassesKeys": [
+                                6, 7, 9, 10, 11, 12, 32, 14, 15, 16, 17, 57, 56
+                            ],
+                            "TransfigureBase": 624,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "FrostLash",
+                        "cloneFromId": "CobraLash",
+                        "fields": {
+                            "Id": "FrostLash",
+                            "ImplicitStats": [501, 9756],
+                            "ConstantStats": [1106, 3267, 6949, 457, 19809],
+                            "ConstantStatsValues": [60, 15, 8, 40, 8],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "FrostLash",
+                        "cloneFromId": "CobraLash",
+                        "fields": {
+                            "Id": "FrostLash",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:frost_lash",
+                            "StatSet1": "$ref:GrantedEffectStatSets:FrostLash",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "FrostLash",
+                        "cloneFromRow": 659,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:FrostLash",
+                            "StatsKeys": [174],
+                            "StatsValuesPermille": [100],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"FrostLash.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:FrostLash",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"FrostLash.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+                            "GrantedEffects": ["$ref:GrantedEffects:FrostLash"],
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "FrostLash",
+                        "cloneFromId": "CobraLash",
+                        "fields": {
+                            "Id": "FrostLash",
+                            "Name": "Frost Lash",
+                            "GrantedEffect": "$ref:GrantedEffects:FrostLash",
+                            "GemTags": [10, 25, 13, 5, 1],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 282,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:FrostLash"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/FrostLash",
+                        "cloneFromRow": 867,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/FrostLash",
+                        },
+                    }
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": "frost_lash_projectile.0",
+                        "cloneFromRow": 231,
+                        "fields": {
+                            "Id": "frost_lash_projectile",
+                            "Variant": 0,
+                            "Projectiles": [867],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    },
+                    {
+                        "key": "frost_lash_projectile.1",
+                        "cloneFromRow": 231,
+                        "fields": {
+                            "Id": "frost_lash_projectile",
+                            "Variant": 1,
+                            "Projectiles": [148],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    },
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "frost_lash",
+                        "cloneFromRow": 176,
+                        "fields": {
+                            "Id": "frost_lash",
+                            "EffectPacksArt": [],
+                            "Variants": ["Default", "Stygian"],
+                            "ProjectileArt": [
+                                "$ref:ProjectilesArtVariations:frost_lash_projectile.0",
+                                "$ref:ProjectilesArtVariations:frost_lash_projectile.0",
+                            ],
+                            "Stat": 348,
+                            "ActiveSkill": ["$ref:ActiveSkills:frost_lash"],
+                        },
+                    }
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "frost_lash",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_projectile",
+                    "attack_speed_incr",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
 SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
 
 SKILL_BUILDERS: list[SkillBuilder] = [
     build_spectral_shield_throw_ricochet,
     build_spectral_shield_throw_volley,
+    build_frost_lash,
 ]
 
 

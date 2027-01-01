@@ -75,6 +75,40 @@
           "description": "Bonus terrain bounces granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
+    },
+    "frostLash": {
+      "type": "group",
+      "label": "Frost Lash",
+      "settings": {
+        "bonusChains": {
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Bonus Chains",
+          "description": "Extra chains added on top of gem level (3 at lvl 1, 5 at lvl 20, 7 at lvl 40). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "chainsPer20Quality": {
+          "type": "integer",
+          "default": 2,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Chains per 20% Quality",
+          "description": "Bonus chains granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "chanceToFreezePct": {
+          "type": "integer",
+          "default": 40,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Chance to Freeze",
+          "description": "Base chance to Freeze on hit before modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        }
+      }
     }
   }
 }

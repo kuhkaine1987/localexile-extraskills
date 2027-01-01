@@ -31,6 +31,18 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Base Terrain Bounces | `3` | `0–20` | Base wall/terrain bounces before quality and modifiers. |
 | Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
 
+### Frost Lash
+- Cold/Freeze variant of Cobra Lash (100% Cobra Lash damage/level scaling, levels 1–40, remaining-chain damage bonus).
+- Converts 60% of Physical Damage to Cold Damage and has a base chance to Freeze.
+- Usable with any Melee Weapon; uses Frost Blades projectile visuals and shares Frost Blades MTX (`Stygian Frost Blades Effect`).
+
+#### Settings
+| Setting | Default | Range | Description |
+|---|---:|---|---|
+| Bonus Chains | `0` | `0–20` | Extra chains added on top of gem level's chains (3/5/7). |
+| Chains per 20% Quality | `2` | `0–20` | Bonus chains per 20% gem quality (linear, rounded down). |
+| Chance to Freeze | `40%` | `0–100%` | Base chance to Freeze on hit before modifiers. |
+
 Changes apply **live** to combat and the character sheet/skill bar and persist in `data/mods/extra-skills.json`. Gem item hover tooltips always show static client `.datc64` default text.
 
 ## Commands
@@ -38,6 +50,7 @@ Changes apply **live** to combat and the character sheet/skill bar and persist i
 - `/extraskills reset` — Reset all settings to defaults.
 - `/sstricochet [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Ricochet gem.
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
+- `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 
 ## Important Note
 If you previously installed the standalone **`spectral-shield-throw-ricochet`** mod, uninstall it first before installing **Extra Skills** (both mods define the same skill gem rows).

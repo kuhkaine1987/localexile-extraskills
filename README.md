@@ -25,7 +25,17 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Base Terrain Bounces** (`0`–`20`, default `3`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
 
-Both skills automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
+### Frost Lash (`/frostlash [level] [quality]`)
+- Cold/Freeze variant of **Cobra Lash** with 100% Cobra Lash damage/level scaling (levels 1–40) and remaining-chain damage bonus.
+- Converts **60% of Physical Damage to Cold Damage** (instead of Chaos) and has **40% base chance to Freeze** (instead of Poison).
+- Usable with **any Melee Weapon** (matching Frost Blades).
+- Uses **Frost Blades** projectile visuals and shares **Frost Blades MTX** (`Stygian Frost Blades Effect`) natively as a Frost Blades gem variant.
+- Configurable settings (under **Frost Lash**):
+  - **Bonus Chains** (`0`–`20`, default `0`; added on top of gem level's 3/5/7 chains)
+  - **Chains per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
+  - **Chance to Freeze** (`0%`–`100%`, default `40%`)
+
+Both Spectral Shield Throw skills automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 
 > **Note:** Adjusting settings updates **combat behavior** and the **character sheet / skill bar** live and syncs between Waypoint (`data/mods/extra-skills.json`) and the in-game **Pause Menu → Mods** screen. The **gem item hover tooltip** displays static client `.datc64` default values.
 
@@ -39,6 +49,7 @@ Both mods define the `SpectralShieldThrowRicochet` skill rows. **Uninstall `spec
 - `/extraskills reset` — Reset all Extra Skills settings back to their defaults.
 - `/sstricochet [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Ricochet gem.
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
+- `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 
 ## Adding New Skills
 

@@ -6,6 +6,7 @@ public static class ExtraSkillsContract
     public const string ModId = "extra-skills";
     public const string SstGroupKey = "spectralShieldThrowRicochet";
     public const string VolleyGroupKey = "spectralShieldThrowVolley";
+    public const string FrostLashGroupKey = "frostLash";
 
     public const string SstBaseChainsKey = "spectralShieldThrowRicochet.baseChains";
     public const string SstBaseTerrainBouncesKey = "spectralShieldThrowRicochet.baseTerrainBounces";
@@ -16,8 +17,15 @@ public static class ExtraSkillsContract
     public const string VolleyBaseTerrainBouncesKey = "spectralShieldThrowVolley.baseTerrainBounces";
     public const string VolleyBouncesPer20QualityKey = "spectralShieldThrowVolley.bouncesPer20Quality";
 
+    public const string FrostLashBonusChainsKey = "frostLash.bonusChains";
+    public const string FrostLashChainsPer20QualityKey = "frostLash.chainsPer20Quality";
+    public const string FrostLashChanceToFreezePctKey = "frostLash.chanceToFreezePct";
+
     public const int SstMinValue = 0;
     public const int SstMaxValue = 20;
+
+    public const int FrostLashMinFreezePct = 0;
+    public const int FrostLashMaxFreezePct = 100;
 
     public const int SstDefaultBaseChains = 3;
     public const int SstDefaultBaseTerrainBounces = 3;
@@ -28,7 +36,12 @@ public static class ExtraSkillsContract
     public const int VolleyDefaultBaseTerrainBounces = 3;
     public const int VolleyDefaultBouncesPer20Quality = 2;
 
+    public const int FrostLashDefaultBonusChains = 0;
+    public const int FrostLashDefaultChainsPer20Quality = 2;
+    public const int FrostLashDefaultChanceToFreezePct = 40;
+
     public static int ClampSstSetting(int value) => Math.Clamp(value, SstMinValue, SstMaxValue);
+    public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Ricochet.</summary>
@@ -61,14 +74,30 @@ public sealed record SpectralShieldThrowVolleySettings(
         ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality));
 }
 
+/// <summary>Per-skill settings for Frost Lash.</summary>
+public sealed record FrostLashSettings(
+    int BonusChains = ExtraSkillsContract.FrostLashDefaultBonusChains,
+    int ChainsPer20Quality = ExtraSkillsContract.FrostLashDefaultChainsPer20Quality,
+    int ChanceToFreezePct = ExtraSkillsContract.FrostLashDefaultChanceToFreezePct)
+{
+    public static FrostLashSettings Default { get; } = new();
+
+    public FrostLashSettings Clamp() => new(
+        ExtraSkillsContract.ClampSstSetting(BonusChains),
+        ExtraSkillsContract.ClampSstSetting(ChainsPer20Quality),
+        ExtraSkillsContract.ClampFreezePct(ChanceToFreezePct));
+}
+
 /// <summary>Snapshot of all Extra Skills settings shared between server and client.</summary>
 public sealed record ExtraSkillsSettingsSnapshot(
     SpectralShieldThrowRicochetSettings? SpectralShieldThrowRicochet = null,
-    SpectralShieldThrowVolleySettings? SpectralShieldThrowVolley = null)
+    SpectralShieldThrowVolleySettings? SpectralShieldThrowVolley = null,
+    FrostLashSettings? FrostLash = null)
 {
     public static ExtraSkillsSettingsSnapshot Default { get; } = new(
         SpectralShieldThrowRicochetSettings.Default,
-        SpectralShieldThrowVolleySettings.Default);
+        SpectralShieldThrowVolleySettings.Default,
+        FrostLashSettings.Default);
 
     public SpectralShieldThrowRicochetSettings Sst =>
         (SpectralShieldThrowRicochet ?? SpectralShieldThrowRicochetSettings.Default).Clamp();
@@ -76,7 +105,10 @@ public sealed record ExtraSkillsSettingsSnapshot(
     public SpectralShieldThrowVolleySettings Volley =>
         (SpectralShieldThrowVolley ?? SpectralShieldThrowVolleySettings.Default).Clamp();
 
-    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley);
+    public FrostLashSettings Frost =>
+        (FrostLash ?? FrostLashSettings.Default).Clamp();
+
+    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost);
 }
 
 /// <summary>Server → Client authoritative sync of current Extra Skills settings.</summary>

@@ -74,6 +74,9 @@ public sealed class ExtraSkillsClientMod : IClientMod
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseChainsKey, incoming.Volley.BaseChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseTerrainBouncesKey, incoming.Volley.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBouncesPer20QualityKey, incoming.Volley.BouncesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashBonusChainsKey, incoming.Frost.BonusChains)
+            || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChainsPer20QualityKey, incoming.Frost.ChainsPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChanceToFreezePctKey, incoming.Frost.ChanceToFreezePct)
             || current != incoming;
 
         if (!needsWrite)
@@ -85,7 +88,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
             // Keep unrelated raw keys while normalizing Extra Skills group values onto flat dotted keys
             // matching LECE's ModConfigMenuService schema parser.
             if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase))
+                || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
         }
@@ -98,6 +102,10 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.VolleyBaseChainsKey] = incoming.Volley.BaseChains;
         updated[ExtraSkillsContract.VolleyBaseTerrainBouncesKey] = incoming.Volley.BaseTerrainBounces;
         updated[ExtraSkillsContract.VolleyBouncesPer20QualityKey] = incoming.Volley.BouncesPer20Quality;
+
+        updated[ExtraSkillsContract.FrostLashBonusChainsKey] = incoming.Frost.BonusChains;
+        updated[ExtraSkillsContract.FrostLashChainsPer20QualityKey] = incoming.Frost.ChainsPer20Quality;
+        updated[ExtraSkillsContract.FrostLashChanceToFreezePctKey] = incoming.Frost.ChanceToFreezePct;
 
         _suppressSettingsChanged = true;
         try
@@ -177,10 +185,32 @@ public sealed class ExtraSkillsClientMod : IClientMod
             "bouncesPer20Quality",
             fbv.BouncesPer20Quality);
 
+        var fbf = fallback.Frost;
+        int frostBonusChains = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.FrostLashBonusChainsKey,
+            ExtraSkillsContract.FrostLashGroupKey,
+            "bonusChains",
+            fbf.BonusChains);
+        int frostChainsPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.FrostLashChainsPer20QualityKey,
+            ExtraSkillsContract.FrostLashGroupKey,
+            "chainsPer20Quality",
+            fbf.ChainsPer20Quality);
+        int frostChanceToFreezePct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.FrostLashChanceToFreezePctKey,
+            ExtraSkillsContract.FrostLashGroupKey,
+            "chanceToFreezePct",
+            fbf.ChanceToFreezePct);
+
         return new ExtraSkillsSettingsSnapshot(
             new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality),
             new SpectralShieldThrowVolleySettings(
-                volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality)).Clamp();
+                volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality),
+            new FrostLashSettings(
+                frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

@@ -74,6 +74,41 @@
             ],
             "TransfigureBase": 983
           }
+        },
+        {
+          "key": "frost_lash",
+          "cloneFromId": "cobra_lash",
+          "fields": {
+            "Id": "frost_lash",
+            "DisplayedName": "Frost Lash",
+            "Description": "Fires a freezing blade projectile based on your weapon that will chain between enemies. Converts 60% of Physical Damage to Cold Damage and has a chance to Freeze. Requires a Melee Weapon.",
+            "ActionType": 51,
+            "ActiveSkillTypes": [
+              0,
+              40,
+              2,
+              56,
+              6,
+              31,
+              29
+            ],
+            "WeaponRestriction_ItemClassesKeys": [
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              32,
+              14,
+              15,
+              16,
+              17,
+              57,
+              56
+            ],
+            "TransfigureBase": 624
+          }
         }
       ]
     },
@@ -121,6 +156,31 @@
               3
             ]
           }
+        },
+        {
+          "key": "FrostLash",
+          "cloneFromId": "CobraLash",
+          "fields": {
+            "Id": "FrostLash",
+            "ImplicitStats": [
+              501,
+              9756
+            ],
+            "ConstantStats": [
+              1106,
+              3267,
+              6949,
+              457,
+              19809
+            ],
+            "ConstantStatsValues": [
+              60,
+              15,
+              8,
+              40,
+              8
+            ]
+          }
         }
       ]
     },
@@ -144,6 +204,16 @@
             "HASH32": 3248203506,
             "ActiveSkill": "$ref:ActiveSkills:spectral_shield_throw_volley",
             "StatSet1": "$ref:GrantedEffectStatSets:SpectralShieldThrowVolley"
+          }
+        },
+        {
+          "key": "FrostLash",
+          "cloneFromId": "CobraLash",
+          "fields": {
+            "Id": "FrostLash",
+            "HASH32": 1154125873,
+            "ActiveSkill": "$ref:ActiveSkills:frost_lash",
+            "StatSet1": "$ref:GrantedEffectStatSets:FrostLash"
           }
         }
       ]
@@ -170,6 +240,19 @@
             "GrantedEffectsKey": "$ref:GrantedEffects:SpectralShieldThrowVolley",
             "StatsKeys": [
               "$ref:Stats:terrain_bounces"
+            ],
+            "StatsValuesPermille": [
+              100
+            ]
+          }
+        },
+        {
+          "key": "FrostLash",
+          "cloneFromRow": 659,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:FrostLash",
+            "StatsKeys": [
+              174
             ],
             "StatsValuesPermille": [
               100
@@ -738,6 +821,286 @@
           "cloneFromRow": 47127,
           "fields": {
             "GrantedEffect": "$ref:GrantedEffects:SpectralShieldThrowVolley"
+          }
+        },
+        {
+          "key": "FrostLash.1",
+          "cloneFromRow": 62583,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.2",
+          "cloneFromRow": 62584,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.3",
+          "cloneFromRow": 62585,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.4",
+          "cloneFromRow": 62586,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.5",
+          "cloneFromRow": 62587,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.6",
+          "cloneFromRow": 62588,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.7",
+          "cloneFromRow": 62589,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.8",
+          "cloneFromRow": 62590,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.9",
+          "cloneFromRow": 62591,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.10",
+          "cloneFromRow": 62592,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.11",
+          "cloneFromRow": 62593,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.12",
+          "cloneFromRow": 62594,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.13",
+          "cloneFromRow": 62595,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.14",
+          "cloneFromRow": 62596,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.15",
+          "cloneFromRow": 62597,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.16",
+          "cloneFromRow": 62598,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.17",
+          "cloneFromRow": 62599,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.18",
+          "cloneFromRow": 62600,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.19",
+          "cloneFromRow": 62601,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.20",
+          "cloneFromRow": 62602,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.21",
+          "cloneFromRow": 62603,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.22",
+          "cloneFromRow": 62604,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.23",
+          "cloneFromRow": 62605,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.24",
+          "cloneFromRow": 62606,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.25",
+          "cloneFromRow": 62607,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.26",
+          "cloneFromRow": 62608,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.27",
+          "cloneFromRow": 62609,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.28",
+          "cloneFromRow": 62610,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.29",
+          "cloneFromRow": 62611,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.30",
+          "cloneFromRow": 62612,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.31",
+          "cloneFromRow": 62613,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.32",
+          "cloneFromRow": 62614,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.33",
+          "cloneFromRow": 62615,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.34",
+          "cloneFromRow": 62616,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.35",
+          "cloneFromRow": 62617,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.36",
+          "cloneFromRow": 62618,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.37",
+          "cloneFromRow": 62619,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.38",
+          "cloneFromRow": 62620,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.39",
+          "cloneFromRow": 62621,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
+          }
+        },
+        {
+          "key": "FrostLash.40",
+          "cloneFromRow": 62622,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash"
           }
         }
       ]
@@ -1703,6 +2066,406 @@
             "BaseMultiplier": -4000,
             "DamageEffectiveness": -4000
           }
+        },
+        {
+          "key": "FrostLash.1",
+          "cloneFromRow": 61964,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.2",
+          "cloneFromRow": 61965,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.3",
+          "cloneFromRow": 61966,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.4",
+          "cloneFromRow": 61967,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.5",
+          "cloneFromRow": 61968,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.6",
+          "cloneFromRow": 61969,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.7",
+          "cloneFromRow": 61970,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.8",
+          "cloneFromRow": 61971,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.9",
+          "cloneFromRow": 61972,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.10",
+          "cloneFromRow": 61973,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.11",
+          "cloneFromRow": 61974,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.12",
+          "cloneFromRow": 61975,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.13",
+          "cloneFromRow": 61976,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.14",
+          "cloneFromRow": 61977,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.15",
+          "cloneFromRow": 61978,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.16",
+          "cloneFromRow": 61979,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.17",
+          "cloneFromRow": 61980,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.18",
+          "cloneFromRow": 61981,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.19",
+          "cloneFromRow": 61982,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.20",
+          "cloneFromRow": 61983,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.21",
+          "cloneFromRow": 61984,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.22",
+          "cloneFromRow": 61985,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.23",
+          "cloneFromRow": 61986,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.24",
+          "cloneFromRow": 61987,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.25",
+          "cloneFromRow": 61988,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.26",
+          "cloneFromRow": 61989,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.27",
+          "cloneFromRow": 61990,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.28",
+          "cloneFromRow": 61991,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.29",
+          "cloneFromRow": 61992,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.30",
+          "cloneFromRow": 61993,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.31",
+          "cloneFromRow": 61994,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.32",
+          "cloneFromRow": 61995,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.33",
+          "cloneFromRow": 61996,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.34",
+          "cloneFromRow": 61997,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.35",
+          "cloneFromRow": 61998,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.36",
+          "cloneFromRow": 61999,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.37",
+          "cloneFromRow": 62000,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.38",
+          "cloneFromRow": 62001,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.39",
+          "cloneFromRow": 62002,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
+        },
+        {
+          "key": "FrostLash.40",
+          "cloneFromRow": 62003,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:FrostLash",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:FrostLash"
+            ]
+          }
         }
       ]
     },
@@ -1741,6 +2504,23 @@
             ],
             "ItemColor": 5
           }
+        },
+        {
+          "key": "FrostLash",
+          "cloneFromId": "CobraLash",
+          "fields": {
+            "Id": "FrostLash",
+            "Name": "Frost Lash",
+            "GrantedEffect": "$ref:GrantedEffects:FrostLash",
+            "GemTags": [
+              10,
+              25,
+              13,
+              5,
+              1
+            ],
+            "ItemColor": 5
+          }
         }
       ]
     },
@@ -1753,6 +2533,16 @@
               "appendItems": [
                 "$ref:GemEffects:SpectralShieldThrowRicochet",
                 "$ref:GemEffects:SpectralShieldThrowVolley"
+              ]
+            }
+          }
+        },
+        {
+          "rowIndex": 282,
+          "arrayOps": {
+            "GemVariants": {
+              "appendItems": [
+                "$ref:GemEffects:FrostLash"
               ]
             }
           }
@@ -1773,6 +2563,13 @@
           "cloneFromRow": 250,
           "fields": {
             "Id": "Metadata/Projectiles/SpectralShieldThrowVolley"
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/FrostLash",
+          "cloneFromRow": 867,
+          "fields": {
+            "Id": "Metadata/Projectiles/FrostLash"
           }
         }
       ]
@@ -1908,6 +2705,56 @@
             "__col3": 0,
             "Stat": null
           }
+        },
+        {
+          "key": "frost_lash_projectile.0",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "frost_lash_projectile",
+            "Variant": 0,
+            "Projectiles": [
+              867
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "frost_lash_projectile.1",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "frost_lash_projectile",
+            "Variant": 1,
+            "Projectiles": [
+              148
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        }
+      ]
+    },
+    "SkillArtVariations": {
+      "append": [
+        {
+          "key": "frost_lash",
+          "cloneFromRow": 176,
+          "fields": {
+            "Id": "frost_lash",
+            "EffectPacksArt": [],
+            "Variants": [
+              "Default",
+              "Stygian"
+            ],
+            "ProjectileArt": [
+              "$ref:ProjectilesArtVariations:frost_lash_projectile.0",
+              "$ref:ProjectilesArtVariations:frost_lash_projectile.0"
+            ],
+            "Stat": 348,
+            "ActiveSkill": [
+              "$ref:ActiveSkills:frost_lash"
+            ]
+          }
         }
       ]
     }
@@ -1988,6 +2835,20 @@
         "attack_speed_incr",
         "additional_projectiles_num",
         "primary_projectile_chain_num",
+        "active_skill_proj_speed_final"
+      ]
+    },
+    {
+      "skillId": "frost_lash",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_projectile",
+        "attack_speed_incr",
         "active_skill_proj_speed_final"
       ]
     }
