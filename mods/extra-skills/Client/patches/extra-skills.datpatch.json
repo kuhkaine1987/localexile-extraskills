@@ -3645,6 +3645,122 @@
         }
       ]
     },
+    "MiscEffectPacks": {
+      "append": [
+        {
+          "key": "ExtraSkillsNoEffect",
+          "cloneFromRow": 39,
+          "fields": {
+            "Id": "ExtraSkillsNoEffect",
+            "EPKFile": "Metadata/Effects/StatusAilments/NoEffect.epk",
+            "__col2": 50
+          }
+        }
+      ]
+    },
+    "MiscEffectPacksArtVariations": {
+      "append": [
+        {
+          "key": "frost_lash_crit.0",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "frost_lash_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 0
+          }
+        },
+        {
+          "key": "frost_lash_crit.1",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "frost_lash_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 1
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.0",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 0
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.1",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 1
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.2",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 2
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.3",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 3
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.9",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 9
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.12",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 12
+          }
+        },
+        {
+          "key": "spectral_throw_rebounding_crit.15",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "spectral_throw_rebounding_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 15
+          }
+        }
+      ]
+    },
     "SkillArtVariations": {
       "append": [
         {
@@ -3652,7 +3768,9 @@
           "cloneFromRow": 176,
           "fields": {
             "Id": "frost_lash",
-            "EffectPacksArt": [],
+            "EffectPacksArt": [
+              "$ref:MiscEffectPacksArtVariations:frost_lash_crit.0"
+            ],
             "Variants": [
               "Default",
               "Stygian"
@@ -3672,7 +3790,9 @@
           "cloneFromRow": 176,
           "fields": {
             "Id": "spectral_throw_rebounding",
-            "EffectPacksArt": [],
+            "EffectPacksArt": [
+              "$ref:MiscEffectPacksArtVariations:spectral_throw_rebounding_crit.0"
+            ],
             "Variants": [
               "Default",
               "Golden",

@@ -681,6 +681,10 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
     assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
     pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
     assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
+    mep_check = conn.execute("SELECT _row, Id, EPKFile FROM MiscEffectPacks WHERE _row=39").fetchone()
+    assert mep_check == (39, "CobraLashCrit", "Metadata/Effects/Spells/cobra_lash/enemy_crit_hit.epk"), f"Unexpected MiscEffectPacks[39]: {mep_check}"
+    mepav_check = conn.execute("SELECT _row, Id, EffectPack, __col2 FROM MiscEffectPacksArtVariations WHERE _row=204").fetchone()
+    assert mepav_check == (204, "cobra_lash_crit", "[39]", 0), f"Unexpected MiscEffectPacksArtVariations[204]: {mepav_check}"
 
     return {
         "allocateDeadStat": [],
@@ -838,6 +842,33 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
                     },
                 ]
             },
+            "MiscEffectPacks": {
+                "append": [
+                    {
+                        "key": "ExtraSkillsNoEffect",
+                        "cloneFromRow": 39,
+                        "fields": {
+                            "Id": "ExtraSkillsNoEffect",
+                            "EPKFile": "Metadata/Effects/StatusAilments/NoEffect.epk",
+                            "__col2": 50,
+                        },
+                    }
+                ]
+            },
+            "MiscEffectPacksArtVariations": {
+                "append": [
+                    {
+                        "key": f"frost_lash_crit.{variant}",
+                        "cloneFromRow": 204,
+                        "fields": {
+                            "Id": "frost_lash_crit",
+                            "EffectPack": ["$ref:MiscEffectPacks:ExtraSkillsNoEffect"],
+                            "Variant": variant,
+                        },
+                    }
+                    for variant in [0, 1]
+                ]
+            },
             "SkillArtVariations": {
                 "append": [
                     {
@@ -845,7 +876,7 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
                         "cloneFromRow": 176,
                         "fields": {
                             "Id": "frost_lash",
-                            "EffectPacksArt": [],
+                            "EffectPacksArt": ["$ref:MiscEffectPacksArtVariations:frost_lash_crit.0"],
                             "Variants": ["Default", "Stygian"],
                             "ProjectileArt": [
                                 "$ref:ProjectilesArtVariations:frost_lash_projectile.0",
@@ -928,6 +959,10 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
     assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
     pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
     assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
+    mep_check = conn.execute("SELECT _row, Id, EPKFile FROM MiscEffectPacks WHERE _row=39").fetchone()
+    assert mep_check == (39, "CobraLashCrit", "Metadata/Effects/Spells/cobra_lash/enemy_crit_hit.epk"), f"Unexpected MiscEffectPacks[39]: {mep_check}"
+    mepav_check = conn.execute("SELECT _row, Id, EffectPack, __col2 FROM MiscEffectPacksArtVariations WHERE _row=204").fetchone()
+    assert mepav_check == (204, "cobra_lash_crit", "[39]", 0), f"Unexpected MiscEffectPacksArtVariations[204]: {mepav_check}"
 
     return {
         "allocateDeadStat": [
@@ -1114,6 +1149,33 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                     for variant in [0, 1, 2, 3, 9, 12, 15]
                 ]
             },
+            "MiscEffectPacks": {
+                "append": [
+                    {
+                        "key": "ExtraSkillsNoEffect",
+                        "cloneFromRow": 39,
+                        "fields": {
+                            "Id": "ExtraSkillsNoEffect",
+                            "EPKFile": "Metadata/Effects/StatusAilments/NoEffect.epk",
+                            "__col2": 50,
+                        },
+                    }
+                ]
+            },
+            "MiscEffectPacksArtVariations": {
+                "append": [
+                    {
+                        "key": f"spectral_throw_rebounding_crit.{variant}",
+                        "cloneFromRow": 204,
+                        "fields": {
+                            "Id": "spectral_throw_rebounding_crit",
+                            "EffectPack": ["$ref:MiscEffectPacks:ExtraSkillsNoEffect"],
+                            "Variant": variant,
+                        },
+                    }
+                    for variant in [0, 1, 2, 3, 9, 12, 15]
+                ]
+            },
             "SkillArtVariations": {
                 "append": [
                     {
@@ -1121,7 +1183,9 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "cloneFromRow": 176,
                         "fields": {
                             "Id": "spectral_throw_rebounding",
-                            "EffectPacksArt": [],
+                            "EffectPacksArt": [
+                                "$ref:MiscEffectPacksArtVariations:spectral_throw_rebounding_crit.0"
+                            ],
                             "Variants": [
                                 "Default",
                                 "Golden",
@@ -1246,6 +1310,15 @@ def merge_skill_patches(conn: sqlite3.Connection, builders: list[SkillBuilder]) 
                 dst = target.setdefault(op_name, [])
                 if op_name == "modify":
                     _merge_modify_entries(dst, entries)
+                elif op_name == "append":
+                    seen_keys = {e["key"] for e in dst if "key" in e}
+                    for entry in entries:
+                        ekey = entry.get("key")
+                        if ekey is not None and ekey in seen_keys:
+                            continue
+                        if ekey is not None:
+                            seen_keys.add(ekey)
+                        dst.append(entry)
                 else:
                     dst.extend(entries)
 
