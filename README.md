@@ -48,6 +48,15 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Range per Leg** (`40`–`400` cells, step `10`, default `150` cells)
   - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
+### Kinetic Blades (`/kineticblades [level] [quality]`)
+- Standalone **Intelligence** skill gem usable with **1H Swords, Thrusting 1H Swords, 2H Swords, Daggers, and Rune Daggers**, with custom gem item and active skill bar icons.
+- Looks and behaves like **Kinetic Blast of Clustering** (same projectile visuals, staggered `cluster_burst/mini.ao` explosions, base radii `19`/`28`, and `10%`–`15%` of Maximum Mana as Added Physical Damage across levels 1–20, up to `18%` at level 40).
+- Unlike Kinetic Blast of Clustering, **additional projectiles** from supports/modifiers fire additional main projectiles (each triggering its own explosion cluster), and **Split is allowed**.
+- Configurable settings (under **Kinetic Blades**):
+  - **Base Explosions** (`1`–`20`, default `3`)
+  - **Explosions per 20% Quality** (`0`–`10`, default `1`; scales linearly with gem quality, rounded down)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
+
 Both Spectral Shield Throw skills and Spectral Throw of Rebounding automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 
 > **Note:** Adjusting settings updates **combat behavior** and the **character sheet / skill bar** live and syncs between Waypoint (`data/mods/extra-skills.json`) and the in-game **Pause Menu → Mods** screen. The **gem item hover tooltip** displays static client `.datc64` default values.
@@ -64,6 +73,7 @@ Both mods define the `SpectralShieldThrowRicochet` skill rows. **Uninstall `spec
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 - `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
+- `/kineticblades [level 1-40] [quality 0-23]` — Grant a Kinetic Blades gem.
 
 ## Adding New Skills
 

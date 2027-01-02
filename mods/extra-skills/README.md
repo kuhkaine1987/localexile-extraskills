@@ -59,6 +59,18 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Range per Leg | `150 cells` | `40–400 cells` | Travel distance per bounce leg before turning around (stock ~42 cells). |
 | Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
+### Kinetic Blades
+- Standalone Intelligence skill gem usable with 1H Swords, Thrusting 1H Swords, 2H Swords, Daggers, and Rune Daggers (includes custom gem and skill bar icons).
+- Visually and mechanically matches Kinetic Blast of Clustering (staggered `cluster_burst/mini.ao` explosions, base radii `19`/`28`, `10%–15%` Maximum Mana as Added Physical Damage across levels 1–20).
+- Additional projectile modifiers/supports fire extra main projectiles (no proj-to-explosions lock), and **Split is allowed**.
+
+#### Settings
+| Setting | Default | Range | Description |
+|---|---:|---|---|
+| Base Explosions | `3` | `1–20` | Base secondary explosions per impact before quality and modifiers. |
+| Explosions per 20% Quality | `1` | `0–10` | Bonus secondary explosions per 20% gem quality (linear, rounded down). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
+
 Changes apply **live** to combat and the character sheet/skill bar and persist in `data/mods/extra-skills.json`. Gem item hover tooltips always show static client `.datc64` default text.
 
 ## Commands
@@ -68,6 +80,7 @@ Changes apply **live** to combat and the character sheet/skill bar and persist i
 - `/sstvolley [level 1-40] [quality 0-23]` — Grant a Spectral Shield Throw of Volley gem.
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 - `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
+- `/kineticblades [level 1-40] [quality 0-23]` — Grant a Kinetic Blades gem.
 
 ## Important Note
 If you previously installed the standalone **`spectral-shield-throw-ricochet`** mod, uninstall it first before installing **Extra Skills** (both mods define the same skill gem rows).

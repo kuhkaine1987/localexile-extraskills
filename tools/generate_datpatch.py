@@ -1253,6 +1253,320 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
+def build_kinetic_blades(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_bit_hash = murmur2(b"Metadata/Items/Gems/SkillGemKineticBlast", 0)
+    assert stock_bit_hash == 391040268, f"SkillGemKineticBlast BIT hash mismatch: {stock_bit_hash}"
+    new_bit_hash = murmur2(b"Metadata/Items/Gems/SkillGemKineticBlades", 0)
+    stock_ge_hash = murmur2(b"KineticBlastAltX", 0xC58F1A7B)
+    assert stock_ge_hash == 3987899602, f"KineticBlastAltX GE hash mismatch: {stock_ge_hash}"
+    new_ge_hash = murmur2(b"KineticBlades", 0xC58F1A7B)
+    print(f"[Kinetic Blades] Verified hashes: bit={new_bit_hash} ge={new_ge_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=4604 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=4613 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "KineticBlastAltX GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "KineticBlastAltX GESSPL levels mismatch"
+
+    bit_check = conn.execute("SELECT _row, Id FROM BaseItemTypes WHERE _row=1911").fetchone()
+    assert bit_check == (1911, "Metadata/Items/Gems/SkillGemKineticBlast"), f"Unexpected BaseItemTypes[1911]: {bit_check}"
+    ivi_check = conn.execute("SELECT _row, Id FROM ItemVisualIdentity WHERE _row=9688").fetchone()
+    assert ivi_check == (9688, "SkillGemArcaneBurst"), f"Unexpected ItemVisualIdentity[9688]: {ivi_check}"
+    sg_check = conn.execute("SELECT _row, BaseItemTypesKey FROM SkillGems WHERE _row=259").fetchone()
+    assert sg_check == (259, 1911), f"Unexpected SkillGems[259]: {sg_check}"
+
+    stat_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Stats WHERE _row IN (501, 2557, 11813, 18548, 18550, 18551, 19638, 19846, 20458)"
+        ).fetchall()
+    )
+    assert stat_check == {
+        501: "base_is_projectile",
+        2557: "cluster_burst_spawn_amount",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
+        18548: "active_skill_base_area_of_effect_radius",
+        18550: "active_skill_area_of_effect_description_mode",
+        18551: "active_skill_base_secondary_area_of_effect_radius",
+        19638: "quality_display_spell_damage_to_attack_damage_is_gem",
+        19846: "quality_display_active_skill_area_damage_is_gem",
+        20458: "added_physical_damage_to_attacks_equal_to_%_maximum_mana",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute("SELECT _row, Id FROM Projectiles WHERE _row IN (62, 749)").fetchall()
+    )
+    assert proj_check == {
+        62: "Metadata/Projectiles/WandProjectile",
+        749: "Metadata/Projectiles/CobraLash",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+
+    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
+    assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
+    pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
+    assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
+    mep_check = conn.execute("SELECT _row, Id, EPKFile FROM MiscEffectPacks WHERE _row=39").fetchone()
+    assert mep_check == (39, "CobraLashCrit", "Metadata/Effects/Spells/cobra_lash/enemy_crit_hit.epk"), f"Unexpected MiscEffectPacks[39]: {mep_check}"
+    mepav_check = conn.execute("SELECT _row, Id, EffectPack, __col2 FROM MiscEffectPacksArtVariations WHERE _row=204").fetchone()
+    assert mepav_check == (204, "cobra_lash_crit", "[39]", 0), f"Unexpected MiscEffectPacksArtVariations[204]: {mepav_check}"
+
+    return {
+        "allocateDeadStat": [],
+        "tables": {
+            "ItemVisualIdentity": {
+                "append": [
+                    {
+                        "key": "SkillGemKineticBlades",
+                        "cloneFromRow": 9688,
+                        "fields": {
+                            "Id": "SkillGemKineticBlades",
+                            "DDSFile": "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds",
+                        },
+                    }
+                ]
+            },
+            "BaseItemTypes": {
+                "append": [
+                    {
+                        "key": "SkillGemKineticBlades",
+                        "cloneFromRow": 1911,
+                        "fields": {
+                            "Id": "Metadata/Items/Gems/SkillGemKineticBlades",
+                            "Name": "Kinetic Blades",
+                            "ItemVisualIdentity": "$ref:ItemVisualIdentity:SkillGemKineticBlades",
+                            "HASH32": new_bit_hash,
+                        },
+                    }
+                ]
+            },
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "kinetic_blades",
+                        "cloneFromId": "kinetic_blast_alt_x",
+                        "fields": {
+                            "Id": "kinetic_blades",
+                            "DisplayedName": "Kinetic Blades",
+                            "Description": (
+                                "Fires a projectile from a Sword or Dagger that causes a series of area "
+                                "explosions in a secondary radius around its point of impact, each damaging enemies."
+                            ),
+                            "ActionType": 51,
+                            "Icon_DDSFile": "Art/2DArt/SkillIcons/Mods/extra-skills/kinetic_blades.dds",
+                            "ActiveSkillTypes": [0, 40, 2, 56, 7, 13, 15, 14, 27],
+                            "WeaponRestriction_ItemClassesKeys": [7, 9, 10, 15, 56],
+                            "TransfigureBase": None,
+                            "GrantedEffect": "KineticBlades",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "KineticBlades",
+                        "cloneFromId": "KineticBlastAltX",
+                        "fields": {
+                            "Id": "KineticBlades",
+                            "ImplicitStats": [501, 19846, 19638],
+                            "ConstantStats": [18548, 18551, 18550, 11813, 2557],
+                            "ConstantStatsValues": [19, 28, 1, 150, 3],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "KineticBlades",
+                        "cloneFromId": "KineticBlastAltX",
+                        "fields": {
+                            "Id": "KineticBlades",
+                            "HASH32": new_ge_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:kinetic_blades",
+                            "StatSet1": "$ref:GrantedEffectStatSets:KineticBlades",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "KineticBlades",
+                        "cloneFromRow": 347,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:KineticBlades",
+                            "StatsKeys": [2557],
+                            "StatsValuesPermille": [50],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"KineticBlades.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:KineticBlades",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"KineticBlades.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+                            "GrantedEffects": ["$ref:GrantedEffects:KineticBlades"],
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "KineticBlades",
+                        "cloneFromId": "KineticBlastAltX",
+                        "fields": {
+                            "Id": "KineticBlades",
+                            "Name": "Kinetic Blades",
+                            "GrantedEffect": "$ref:GrantedEffects:KineticBlades",
+                            "GemTags": [11, 25, 13, 5, 14, 33],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "append": [
+                    {
+                        "key": "SkillGemKineticBlades",
+                        "cloneFromRow": 259,
+                        "fields": {
+                            "BaseItemTypesKey": "$ref:BaseItemTypes:SkillGemKineticBlades",
+                            "GemVariants": ["$ref:GemEffects:KineticBlades"],
+                            "MtxSlotTypes": [],
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/KineticBlades",
+                        "cloneFromRow": 62,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/KineticBlades",
+                        },
+                    },
+                    {
+                        "key": "Metadata/Projectiles/KineticBladesClientDummy",
+                        "cloneFromRow": 749,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/KineticBladesClientDummy",
+                            "AOFiles": ["Metadata/Effects/InvisibleEffect.ao"],
+                            "LoopAnimationIds": [],
+                            "ImpactAnimationIds": [],
+                            "__col10": 5,
+                            "MiscAnimated": None,
+                            "ProjectileSpeed": 3260,
+                            "CollisionRadius": 2,
+                        },
+                    },
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": "kinetic_blades_projectile.0",
+                        "cloneFromRow": 231,
+                        "fields": {
+                            "Id": "kinetic_blades_projectile",
+                            "Variant": 0,
+                            "Projectiles": [
+                                "$ref:Projectiles:Metadata/Projectiles/KineticBladesClientDummy"
+                            ],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    }
+                ]
+            },
+            "MiscEffectPacks": {
+                "append": [
+                    {
+                        "key": "ExtraSkillsNoEffect",
+                        "cloneFromRow": 39,
+                        "fields": {
+                            "Id": "ExtraSkillsNoEffect",
+                            "EPKFile": "Metadata/Effects/StatusAilments/NoEffect.epk",
+                            "__col2": 50,
+                        },
+                    }
+                ]
+            },
+            "MiscEffectPacksArtVariations": {
+                "append": [
+                    {
+                        "key": "kinetic_blades_crit.0",
+                        "cloneFromRow": 204,
+                        "fields": {
+                            "Id": "kinetic_blades_crit",
+                            "EffectPack": ["$ref:MiscEffectPacks:ExtraSkillsNoEffect"],
+                            "Variant": 0,
+                        },
+                    }
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "kinetic_blades",
+                        "cloneFromRow": 176,
+                        "fields": {
+                            "Id": "kinetic_blades",
+                            "EffectPacksArt": [
+                                "$ref:MiscEffectPacksArtVariations:kinetic_blades_crit.0"
+                            ],
+                            "Variants": ["Default"],
+                            "ProjectileArt": [
+                                "$ref:ProjectilesArtVariations:kinetic_blades_projectile.0",
+                                "$ref:ProjectilesArtVariations:kinetic_blades_projectile.0",
+                            ],
+                            "Stat": 348,
+                            "ActiveSkill": ["$ref:ActiveSkills:kinetic_blades"],
+                        },
+                    }
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "kinetic_blades",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_projectile",
+                    "$supports_area",
+                    "attack_speed_incr",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
 SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
 
 SKILL_BUILDERS: list[SkillBuilder] = [
@@ -1260,6 +1574,7 @@ SKILL_BUILDERS: list[SkillBuilder] = [
     build_spectral_shield_throw_volley,
     build_frost_lash,
     build_spectral_throw_rebounding,
+    build_kinetic_blades,
 ]
 
 

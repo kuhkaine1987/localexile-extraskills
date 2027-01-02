@@ -55,12 +55,20 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
+    public sealed class KineticBladesServerModel
+    {
+        public int BaseExplosions { get; set; } = ExtraSkillsContract.KineticBladesDefaultBaseExplosions;
+        public int ExplosionsPer20Quality { get; set; } = ExtraSkillsContract.KineticBladesDefaultExplosionsPer20Quality;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
+    }
+
     public sealed class ExtraSkillsServerSettingsModel
     {
         public SpectralShieldThrowRicochetServerModel SpectralShieldThrowRicochet { get; set; } = new();
         public SpectralShieldThrowVolleyServerModel SpectralShieldThrowVolley { get; set; } = new();
         public FrostLashServerModel FrostLash { get; set; } = new();
         public SpectralThrowReboundingServerModel SpectralThrowRebounding { get; set; } = new();
+        public KineticBladesServerModel KineticBlades { get; set; } = new();
     }
 
     readonly IExtraSkill[] _skills =
@@ -69,6 +77,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         new SpectralShieldThrowVolleySkill(),
         new FrostLashSkill(),
         new SpectralThrowReboundingSkill(),
+        new KineticBladesSkill(),
     ];
     readonly Dictionary<string, IExtraSkill> _skillsByEffect;
     readonly ConcurrentDictionary<Player, long> _seenPlayerVersion = new();
@@ -157,6 +166,11 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         _bridge?.Dispose();
         _bridge = null;
         _seenPlayerVersion.Clear();
+        foreach (var skill in _skills)
+        {
+            if (skill is IDisposable disposable)
+                disposable.Dispose();
+        }
         _mod = null;
     }
 
@@ -169,6 +183,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
             var volley = model?.SpectralShieldThrowVolley ?? new();
             var frost = model?.FrostLash ?? new();
             var rebounding = model?.SpectralThrowRebounding ?? new();
+            var kinetic = model?.KineticBlades ?? new();
             return new ExtraSkillsSettingsSnapshot(
                 new SpectralShieldThrowRicochetSettings(
                     sst.BaseChains,
@@ -190,7 +205,11 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                     rebounding.BaseTerrainBounces,
                     rebounding.BouncesPer20Quality,
                     rebounding.RangePerLegCells,
-                    rebounding.ArcaneMightPct)).Clamp();
+                    rebounding.ArcaneMightPct),
+                new KineticBladesSettings(
+                    kinetic.BaseExplosions,
+                    kinetic.ExplosionsPer20Quality,
+                    kinetic.ArcaneMightPct)).Clamp();
         }
         catch (Exception ex)
         {
@@ -207,6 +226,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         var volley = snapshot.Volley;
         var frost = snapshot.Frost;
         var rebounding = snapshot.Rebounding;
+        var kinetic = snapshot.Kinetic;
         return new ExtraSkillsServerSettingsModel
         {
             SpectralShieldThrowRicochet = new SpectralShieldThrowRicochetServerModel
@@ -237,6 +257,12 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BouncesPer20Quality = rebounding.BouncesPer20Quality,
                 RangePerLegCells = rebounding.RangePerLegCells,
                 ArcaneMightPct = rebounding.ArcaneMightPct,
+            },
+            KineticBlades = new KineticBladesServerModel
+            {
+                BaseExplosions = kinetic.BaseExplosions,
+                ExplosionsPer20Quality = kinetic.ExplosionsPer20Quality,
+                ArcaneMightPct = kinetic.ArcaneMightPct,
             },
         };
     }

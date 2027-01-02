@@ -149,6 +149,37 @@
             ],
             "TransfigureBase": 367
           }
+        },
+        {
+          "key": "kinetic_blades",
+          "cloneFromId": "kinetic_blast_alt_x",
+          "fields": {
+            "Id": "kinetic_blades",
+            "DisplayedName": "Kinetic Blades",
+            "Description": "Fires a projectile from a Sword or Dagger that causes a series of area explosions in a secondary radius around its point of impact, each damaging enemies.",
+            "ActionType": 51,
+            "Icon_DDSFile": "Art/2DArt/SkillIcons/Mods/extra-skills/kinetic_blades.dds",
+            "ActiveSkillTypes": [
+              0,
+              40,
+              2,
+              56,
+              7,
+              13,
+              15,
+              14,
+              27
+            ],
+            "WeaponRestriction_ItemClassesKeys": [
+              7,
+              9,
+              10,
+              15,
+              56
+            ],
+            "TransfigureBase": null,
+            "GrantedEffect": "KineticBlades"
+          }
         }
       ]
     },
@@ -250,6 +281,32 @@
               150
             ]
           }
+        },
+        {
+          "key": "KineticBlades",
+          "cloneFromId": "KineticBlastAltX",
+          "fields": {
+            "Id": "KineticBlades",
+            "ImplicitStats": [
+              501,
+              19846,
+              19638
+            ],
+            "ConstantStats": [
+              18548,
+              18551,
+              18550,
+              11813,
+              2557
+            ],
+            "ConstantStatsValues": [
+              19,
+              28,
+              1,
+              150,
+              3
+            ]
+          }
         }
       ]
     },
@@ -293,6 +350,16 @@
             "HASH32": 1831474595,
             "ActiveSkill": "$ref:ActiveSkills:spectral_throw_rebounding",
             "StatSet1": "$ref:GrantedEffectStatSets:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "KineticBlades",
+          "cloneFromId": "KineticBlastAltX",
+          "fields": {
+            "Id": "KineticBlades",
+            "HASH32": 1221597169,
+            "ActiveSkill": "$ref:ActiveSkills:kinetic_blades",
+            "StatSet1": "$ref:GrantedEffectStatSets:KineticBlades"
           }
         }
       ]
@@ -348,6 +415,19 @@
             ],
             "StatsValuesPermille": [
               100
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades",
+          "cloneFromRow": 347,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:KineticBlades",
+            "StatsKeys": [
+              2557
+            ],
+            "StatsValuesPermille": [
+              50
             ]
           }
         }
@@ -1473,6 +1553,286 @@
           "cloneFromRow": 27121,
           "fields": {
             "GrantedEffect": "$ref:GrantedEffects:SpectralThrowRebounding"
+          }
+        },
+        {
+          "key": "KineticBlades.1",
+          "cloneFromRow": 35057,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.2",
+          "cloneFromRow": 35058,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.3",
+          "cloneFromRow": 35059,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.4",
+          "cloneFromRow": 35060,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.5",
+          "cloneFromRow": 35061,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.6",
+          "cloneFromRow": 35062,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.7",
+          "cloneFromRow": 35063,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.8",
+          "cloneFromRow": 35064,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.9",
+          "cloneFromRow": 35065,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.10",
+          "cloneFromRow": 35066,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.11",
+          "cloneFromRow": 35067,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.12",
+          "cloneFromRow": 35068,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.13",
+          "cloneFromRow": 35069,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.14",
+          "cloneFromRow": 35070,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.15",
+          "cloneFromRow": 35071,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.16",
+          "cloneFromRow": 35072,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.17",
+          "cloneFromRow": 35073,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.18",
+          "cloneFromRow": 35074,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.19",
+          "cloneFromRow": 35075,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.20",
+          "cloneFromRow": 35076,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.21",
+          "cloneFromRow": 35077,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.22",
+          "cloneFromRow": 35078,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.23",
+          "cloneFromRow": 35079,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.24",
+          "cloneFromRow": 35080,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.25",
+          "cloneFromRow": 35081,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.26",
+          "cloneFromRow": 35082,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.27",
+          "cloneFromRow": 35083,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.28",
+          "cloneFromRow": 35084,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.29",
+          "cloneFromRow": 35085,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.30",
+          "cloneFromRow": 35086,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.31",
+          "cloneFromRow": 35087,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.32",
+          "cloneFromRow": 35088,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.33",
+          "cloneFromRow": 35089,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.34",
+          "cloneFromRow": 35090,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.35",
+          "cloneFromRow": 35091,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.36",
+          "cloneFromRow": 35092,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.37",
+          "cloneFromRow": 35093,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.38",
+          "cloneFromRow": 35094,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.39",
+          "cloneFromRow": 35095,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "KineticBlades.40",
+          "cloneFromRow": 35096,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
           }
         }
       ]
@@ -3238,6 +3598,406 @@
               "$ref:GrantedEffects:SpectralThrowRebounding"
             ]
           }
+        },
+        {
+          "key": "KineticBlades.1",
+          "cloneFromRow": 34872,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.2",
+          "cloneFromRow": 34873,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.3",
+          "cloneFromRow": 34874,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.4",
+          "cloneFromRow": 34875,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.5",
+          "cloneFromRow": 34876,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.6",
+          "cloneFromRow": 34877,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.7",
+          "cloneFromRow": 34878,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.8",
+          "cloneFromRow": 34879,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.9",
+          "cloneFromRow": 34880,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.10",
+          "cloneFromRow": 34881,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.11",
+          "cloneFromRow": 34882,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.12",
+          "cloneFromRow": 34883,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.13",
+          "cloneFromRow": 34884,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.14",
+          "cloneFromRow": 34885,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.15",
+          "cloneFromRow": 34886,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.16",
+          "cloneFromRow": 34887,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.17",
+          "cloneFromRow": 34888,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.18",
+          "cloneFromRow": 34889,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.19",
+          "cloneFromRow": 34890,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.20",
+          "cloneFromRow": 34891,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.21",
+          "cloneFromRow": 34892,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.22",
+          "cloneFromRow": 34893,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.23",
+          "cloneFromRow": 34894,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.24",
+          "cloneFromRow": 34895,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.25",
+          "cloneFromRow": 34896,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.26",
+          "cloneFromRow": 34897,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.27",
+          "cloneFromRow": 34898,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.28",
+          "cloneFromRow": 34899,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.29",
+          "cloneFromRow": 34900,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.30",
+          "cloneFromRow": 34901,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.31",
+          "cloneFromRow": 34902,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.32",
+          "cloneFromRow": 34903,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.33",
+          "cloneFromRow": 34904,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.34",
+          "cloneFromRow": 34905,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.35",
+          "cloneFromRow": 34906,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.36",
+          "cloneFromRow": 34907,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.37",
+          "cloneFromRow": 34908,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.38",
+          "cloneFromRow": 34909,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.39",
+          "cloneFromRow": 34910,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
+        },
+        {
+          "key": "KineticBlades.40",
+          "cloneFromRow": 34911,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:KineticBlades",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:KineticBlades"
+            ]
+          }
         }
       ]
     },
@@ -3309,6 +4069,24 @@
             ],
             "ItemColor": 5
           }
+        },
+        {
+          "key": "KineticBlades",
+          "cloneFromId": "KineticBlastAltX",
+          "fields": {
+            "Id": "KineticBlades",
+            "Name": "Kinetic Blades",
+            "GrantedEffect": "$ref:GrantedEffects:KineticBlades",
+            "GemTags": [
+              11,
+              25,
+              13,
+              5,
+              14,
+              33
+            ],
+            "ItemColor": 5
+          }
         }
       ]
     },
@@ -3343,6 +4121,19 @@
                 "$ref:GemEffects:SpectralThrowRebounding"
               ]
             }
+          }
+        }
+      ],
+      "append": [
+        {
+          "key": "SkillGemKineticBlades",
+          "cloneFromRow": 259,
+          "fields": {
+            "BaseItemTypesKey": "$ref:BaseItemTypes:SkillGemKineticBlades",
+            "GemVariants": [
+              "$ref:GemEffects:KineticBlades"
+            ],
+            "MtxSlotTypes": []
           }
         }
       ]
@@ -3390,6 +4181,29 @@
             "__col10": 5,
             "MiscAnimated": null,
             "ProjectileSpeed": 1000,
+            "CollisionRadius": 2
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/KineticBlades",
+          "cloneFromRow": 62,
+          "fields": {
+            "Id": "Metadata/Projectiles/KineticBlades"
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/KineticBladesClientDummy",
+          "cloneFromRow": 749,
+          "fields": {
+            "Id": "Metadata/Projectiles/KineticBladesClientDummy",
+            "AOFiles": [
+              "Metadata/Effects/InvisibleEffect.ao"
+            ],
+            "LoopAnimationIds": [],
+            "ImpactAnimationIds": [],
+            "__col10": 5,
+            "MiscAnimated": null,
+            "ProjectileSpeed": 3260,
             "CollisionRadius": 2
           }
         }
@@ -3643,6 +4457,19 @@
             "__col3": 3,
             "Stat": null
           }
+        },
+        {
+          "key": "kinetic_blades_projectile.0",
+          "cloneFromRow": 231,
+          "fields": {
+            "Id": "kinetic_blades_projectile",
+            "Variant": 0,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/KineticBladesClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
         }
       ]
     },
@@ -3759,6 +4586,17 @@
             ],
             "Variant": 15
           }
+        },
+        {
+          "key": "kinetic_blades_crit.0",
+          "cloneFromRow": 204,
+          "fields": {
+            "Id": "kinetic_blades_crit",
+            "EffectPack": [
+              "$ref:MiscEffectPacks:ExtraSkillsNoEffect"
+            ],
+            "Variant": 0
+          }
         }
       ]
     },
@@ -3820,6 +4658,53 @@
             "ActiveSkill": [
               "$ref:ActiveSkills:spectral_throw_rebounding"
             ]
+          }
+        },
+        {
+          "key": "kinetic_blades",
+          "cloneFromRow": 176,
+          "fields": {
+            "Id": "kinetic_blades",
+            "EffectPacksArt": [
+              "$ref:MiscEffectPacksArtVariations:kinetic_blades_crit.0"
+            ],
+            "Variants": [
+              "Default"
+            ],
+            "ProjectileArt": [
+              "$ref:ProjectilesArtVariations:kinetic_blades_projectile.0",
+              "$ref:ProjectilesArtVariations:kinetic_blades_projectile.0"
+            ],
+            "Stat": 348,
+            "ActiveSkill": [
+              "$ref:ActiveSkills:kinetic_blades"
+            ]
+          }
+        }
+      ]
+    },
+    "ItemVisualIdentity": {
+      "append": [
+        {
+          "key": "SkillGemKineticBlades",
+          "cloneFromRow": 9688,
+          "fields": {
+            "Id": "SkillGemKineticBlades",
+            "DDSFile": "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds"
+          }
+        }
+      ]
+    },
+    "BaseItemTypes": {
+      "append": [
+        {
+          "key": "SkillGemKineticBlades",
+          "cloneFromRow": 1911,
+          "fields": {
+            "Id": "Metadata/Items/Gems/SkillGemKineticBlades",
+            "Name": "Kinetic Blades",
+            "ItemVisualIdentity": "$ref:ItemVisualIdentity:SkillGemKineticBlades",
+            "HASH32": 3791908981
           }
         }
       ]
@@ -3956,6 +4841,21 @@
         "$supports_attack",
         "$supports_damage",
         "$supports_projectile",
+        "attack_speed_incr",
+        "active_skill_proj_speed_final"
+      ]
+    },
+    {
+      "skillId": "kinetic_blades",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_projectile",
+        "$supports_area",
         "attack_speed_incr",
         "active_skill_proj_speed_final"
       ]

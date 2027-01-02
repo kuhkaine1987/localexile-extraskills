@@ -53,6 +53,8 @@
     <None Include="..\settings.json" Link="settings.json" Condition="Exists('..\settings.json')" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\icon.png" Link="icon.png" Condition="Exists('..\icon.png')" CopyToOutputDirectory="PreserveNewest" />
     <None Include="patches\extra-skills.datpatch.json" Link="patches\extra-skills.datpatch.json" Condition="Exists('patches\extra-skills.datpatch.json')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Art\**\*.dds" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Art\**\*.dds.header" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

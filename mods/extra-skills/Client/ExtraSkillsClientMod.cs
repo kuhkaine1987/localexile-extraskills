@@ -84,6 +84,9 @@ public sealed class ExtraSkillsClientMod : IClientMod
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBouncesPer20QualityKey, incoming.Rebounding.BouncesPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingRangePerLegCellsKey, incoming.Rebounding.RangePerLegCells)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingArcaneMightPctKey, incoming.Rebounding.ArcaneMightPct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesBaseExplosionsKey, incoming.Kinetic.BaseExplosions)
+            || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey, incoming.Kinetic.ExplosionsPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesArcaneMightPctKey, incoming.Kinetic.ArcaneMightPct)
             || current != incoming;
 
         if (!needsWrite)
@@ -97,7 +100,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
             if (string.Equals(kv.Key, ExtraSkillsContract.SstGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(kv.Key, ExtraSkillsContract.ReboundingGroupKey, StringComparison.OrdinalIgnoreCase))
+                || string.Equals(kv.Key, ExtraSkillsContract.ReboundingGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.KineticBladesGroupKey, StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
         }
@@ -122,6 +126,10 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.ReboundingBouncesPer20QualityKey] = incoming.Rebounding.BouncesPer20Quality;
         updated[ExtraSkillsContract.ReboundingRangePerLegCellsKey] = incoming.Rebounding.RangePerLegCells;
         updated[ExtraSkillsContract.ReboundingArcaneMightPctKey] = incoming.Rebounding.ArcaneMightPct;
+
+        updated[ExtraSkillsContract.KineticBladesBaseExplosionsKey] = incoming.Kinetic.BaseExplosions;
+        updated[ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey] = incoming.Kinetic.ExplosionsPer20Quality;
+        updated[ExtraSkillsContract.KineticBladesArcaneMightPctKey] = incoming.Kinetic.ArcaneMightPct;
 
         _suppressSettingsChanged = true;
         try
@@ -265,6 +273,26 @@ public sealed class ExtraSkillsClientMod : IClientMod
             "arcaneMightPct",
             fbr.ArcaneMightPct);
 
+        var fbk = fallback.Kinetic;
+        int kineticBaseExplosions = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.KineticBladesBaseExplosionsKey,
+            ExtraSkillsContract.KineticBladesGroupKey,
+            "baseExplosions",
+            fbk.BaseExplosions);
+        int kineticExplosionsPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey,
+            ExtraSkillsContract.KineticBladesGroupKey,
+            "explosionsPer20Quality",
+            fbk.ExplosionsPer20Quality);
+        int kineticArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.KineticBladesArcaneMightPctKey,
+            ExtraSkillsContract.KineticBladesGroupKey,
+            "arcaneMightPct",
+            fbk.ArcaneMightPct);
+
         return new ExtraSkillsSettingsSnapshot(
             new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality, sstArcaneMightPct),
             new SpectralShieldThrowVolleySettings(
@@ -272,7 +300,9 @@ public sealed class ExtraSkillsClientMod : IClientMod
             new FrostLashSettings(
                 frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct, frostArcaneMightPct),
             new SpectralThrowReboundingSettings(
-                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells, reboundingArcaneMightPct)).Clamp();
+                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells, reboundingArcaneMightPct),
+            new KineticBladesSettings(
+                kineticBaseExplosions, kineticExplosionsPer20Quality, kineticArcaneMightPct)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

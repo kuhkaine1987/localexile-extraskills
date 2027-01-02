@@ -1,9 +1,9 @@
 {
   "id": "extra-skills",
   "name": "Extra Skills",
-  "description": "Adds custom transfigured skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet, Spectral Shield Throw of Volley, Frost Lash, and Spectral Throw of Rebounding.",
+  "description": "Adds custom skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet, Spectral Shield Throw of Volley, Frost Lash, Spectral Throw of Rebounding, and Kinetic Blades.",
   "author": "kuhkaine1987",
-  "version": "1.4.6",
+  "version": "1.5.0",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
@@ -34,7 +34,12 @@
     "datPatches": [
       "patches/extra-skills.datpatch.json"
     ],
-    "overlays": [],
+    "overlays": [
+      "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds",
+      "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds.header",
+      "Art/2DArt/SkillIcons/Mods/extra-skills/kinetic_blades.dds",
+      "Art/2DArt/SkillIcons/Mods/extra-skills/kinetic_blades.dds.header"
+    ],
     "replaces": [],
     "rawAccess": false,
     "customOpcodes": [],
@@ -140,11 +145,51 @@
         "table": "GemEffects",
         "entryId": "SpectralThrowRebounding",
         "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "SkillGemKineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Gems/SkillGemKineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "SkillGems",
+        "entryId": "SkillGemKineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "ActiveSkills",
+        "entryId": "kinetic_blades",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffects",
+        "entryId": "KineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectStatSets",
+        "entryId": "KineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectQualityStats",
+        "entryId": "KineticBlades",
+        "mode": "append"
+      },
+      {
+        "table": "GemEffects",
+        "entryId": "KineticBlades",
+        "mode": "append"
       }
     ],
     "serverHalf": {
       "id": "extra-skills",
-      "minVersion": "1.4.0",
+      "minVersion": "1.5.0",
       "supportsGracefulFallback": false,
       "channelName": "extra-skills"
     }

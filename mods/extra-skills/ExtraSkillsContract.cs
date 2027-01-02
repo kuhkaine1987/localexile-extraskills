@@ -8,6 +8,7 @@ public static class ExtraSkillsContract
     public const string VolleyGroupKey = "spectralShieldThrowVolley";
     public const string FrostLashGroupKey = "frostLash";
     public const string ReboundingGroupKey = "spectralThrowRebounding";
+    public const string KineticBladesGroupKey = "kineticBlades";
 
     public const string SstBaseChainsKey = "spectralShieldThrowRicochet.baseChains";
     public const string SstBaseTerrainBouncesKey = "spectralShieldThrowRicochet.baseTerrainBounces";
@@ -29,6 +30,10 @@ public static class ExtraSkillsContract
     public const string ReboundingBouncesPer20QualityKey = "spectralThrowRebounding.bouncesPer20Quality";
     public const string ReboundingRangePerLegCellsKey = "spectralThrowRebounding.rangePerLegCells";
     public const string ReboundingArcaneMightPctKey = "spectralThrowRebounding.arcaneMightPct";
+
+    public const string KineticBladesBaseExplosionsKey = "kineticBlades.baseExplosions";
+    public const string KineticBladesExplosionsPer20QualityKey = "kineticBlades.explosionsPer20Quality";
+    public const string KineticBladesArcaneMightPctKey = "kineticBlades.arcaneMightPct";
 
     public const int SstMinValue = 0;
     public const int SstMaxValue = 20;
@@ -60,12 +65,23 @@ public static class ExtraSkillsContract
     public const int ReboundingDefaultBouncesPer20Quality = 2;
     public const int ReboundingDefaultRangePerLegCells = 150;
 
+    public const int KineticBladesMinBaseExplosions = 1;
+    public const int KineticBladesMaxBaseExplosions = 20;
+    public const int KineticBladesMinExplosionsPer20Quality = 0;
+    public const int KineticBladesMaxExplosionsPer20Quality = 10;
+    public const int KineticBladesDefaultBaseExplosions = 3;
+    public const int KineticBladesDefaultExplosionsPer20Quality = 1;
+
     public static int ClampSstSetting(int value) => Math.Clamp(value, SstMinValue, SstMaxValue);
     public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
     public static int ClampReboundingRangeCells(int value) =>
         Math.Clamp(value, ReboundingMinRangeCells, ReboundingMaxRangeCells);
     public static int ClampArcaneMightPct(int value) =>
         Math.Clamp(value, MinArcaneMightPct, MaxArcaneMightPct);
+    public static int ClampKineticBladesBaseExplosions(int value) =>
+        Math.Clamp(value, KineticBladesMinBaseExplosions, KineticBladesMaxBaseExplosions);
+    public static int ClampKineticBladesExplosionsPer20Quality(int value) =>
+        Math.Clamp(value, KineticBladesMinExplosionsPer20Quality, KineticBladesMaxExplosionsPer20Quality);
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Ricochet.</summary>
@@ -134,18 +150,34 @@ public sealed record SpectralThrowReboundingSettings(
         ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
+/// <summary>Per-skill settings for Kinetic Blades.</summary>
+public sealed record KineticBladesSettings(
+    int BaseExplosions = ExtraSkillsContract.KineticBladesDefaultBaseExplosions,
+    int ExplosionsPer20Quality = ExtraSkillsContract.KineticBladesDefaultExplosionsPer20Quality,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
+{
+    public static KineticBladesSettings Default { get; } = new();
+
+    public KineticBladesSettings Clamp() => new(
+        ExtraSkillsContract.ClampKineticBladesBaseExplosions(BaseExplosions),
+        ExtraSkillsContract.ClampKineticBladesExplosionsPer20Quality(ExplosionsPer20Quality),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
+}
+
 /// <summary>Snapshot of all Extra Skills settings shared between server and client.</summary>
 public sealed record ExtraSkillsSettingsSnapshot(
     SpectralShieldThrowRicochetSettings? SpectralShieldThrowRicochet = null,
     SpectralShieldThrowVolleySettings? SpectralShieldThrowVolley = null,
     FrostLashSettings? FrostLash = null,
-    SpectralThrowReboundingSettings? SpectralThrowRebounding = null)
+    SpectralThrowReboundingSettings? SpectralThrowRebounding = null,
+    KineticBladesSettings? KineticBlades = null)
 {
     public static ExtraSkillsSettingsSnapshot Default { get; } = new(
         SpectralShieldThrowRicochetSettings.Default,
         SpectralShieldThrowVolleySettings.Default,
         FrostLashSettings.Default,
-        SpectralThrowReboundingSettings.Default);
+        SpectralThrowReboundingSettings.Default,
+        KineticBladesSettings.Default);
 
     public SpectralShieldThrowRicochetSettings Sst =>
         (SpectralShieldThrowRicochet ?? SpectralShieldThrowRicochetSettings.Default).Clamp();
@@ -159,7 +191,10 @@ public sealed record ExtraSkillsSettingsSnapshot(
     public SpectralThrowReboundingSettings Rebounding =>
         (SpectralThrowRebounding ?? SpectralThrowReboundingSettings.Default).Clamp();
 
-    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost, Rebounding);
+    public KineticBladesSettings Kinetic =>
+        (KineticBlades ?? KineticBladesSettings.Default).Clamp();
+
+    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost, Rebounding, Kinetic);
 }
 
 /// <summary>Server → Client authoritative sync of current Extra Skills settings.</summary>
