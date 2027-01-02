@@ -922,6 +922,8 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
         433: "Metadata/Projectiles/KitavaThrownWeaponMtx",
     }, f"Unexpected Projectiles rows: {proj_check}"
 
+    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
+    assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
     pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
     assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
 
@@ -1101,6 +1103,42 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         (12, 382),
                         (15, 433),
                     ]
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "spectral_throw_rebounding",
+                        "cloneFromRow": 176,
+                        "fields": {
+                            "Id": "spectral_throw_rebounding",
+                            "EffectPacksArt": [],
+                            "Variants": [
+                                "Default",
+                                "Golden",
+                                "EbonyOld",
+                                "Seraph",
+                                "V4",
+                                "V5",
+                                "V6",
+                                "V7",
+                                "V8",
+                                "Reaper",
+                                "V10",
+                                "V11",
+                                "TripleBlade",
+                                "V13",
+                                "V14",
+                                "Demonic",
+                            ],
+                            "ProjectileArt": [
+                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
+                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
+                            ],
+                            "Stat": 348,
+                            "ActiveSkill": ["$ref:ActiveSkills:spectral_throw_rebounding"],
+                        },
+                    }
                 ]
             },
         },
