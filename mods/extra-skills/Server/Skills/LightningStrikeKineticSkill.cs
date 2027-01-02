@@ -29,6 +29,9 @@ public sealed class LightningStrikeKineticSkill : IExtraSkill, IDisposable
     static readonly FieldInfo? ProjectileRecipesField =
         typeof(Game).GetField("ProjectileRecipes", BindingFlags.Static | BindingFlags.NonPublic);
 
+    static readonly FieldInfo? ProjectileDefinitionsField =
+        typeof(Game).GetField("ProjectileDefinitions", BindingFlags.Static | BindingFlags.NonPublic);
+
     static readonly PropertyInfo? CapturedStatsProperty =
         typeof(Game.ProjectileReleaseContext).GetProperty(
             "CapturedStats",
@@ -48,8 +51,10 @@ public sealed class LightningStrikeKineticSkill : IExtraSkill, IDisposable
     static readonly MethodInfo? AreaSkillHitForUseMethod =
         typeof(Game).GetMethod("AreaSkillHitForUse", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
 
-    readonly List<(int EffectRow, Game.ProjectileSkillDefinition Definition)> _registeredDefinitions = [];
+    readonly HashSet<int> _registeredEffectRows = [];
     readonly Lock _recipeGate = new();
+    Game.ProjectileSkillDefinition? _definition;
+    bool _registeredInDefinitions;
     bool _disposed;
 
     public string EffectId => SkillEffectId;
@@ -121,44 +126,75 @@ public sealed class LightningStrikeKineticSkill : IExtraSkill, IDisposable
         return $"{ActiveSkillName}: bonus +proj={ls.BonusProjectiles}, proj/20% qual={ls.ProjectilesPer20Quality}, bonus zig-zags={ls.BonusZigZags}, arcane might={ls.ArcaneMightPct}%";
     }
 
+    public void RegisterDefinition()
+    {
+        lock (_recipeGate)
+        {
+            if (_disposed || Program.Skills is null)
+                return;
+
+            var definition = GetOrCreateDefinitionLocked();
+            if (TryGetProjectileDefinitionsDictionary() is { } defs)
+            {
+                defs[SkillEffectId] = definition;
+                _registeredInDefinitions = true;
+            }
+
+            int effectRow = Program.Skills.EffectRow(SkillEffectId);
+            if (effectRow >= 0)
+                InstallRecipeRowLocked(effectRow, definition);
+        }
+    }
+
     public void Dispose()
     {
         lock (_recipeGate)
         {
             _disposed = true;
-            if (_registeredDefinitions.Count == 0)
-                return;
-            if (ProjectileRecipesField?.GetValue(null) is ConcurrentDictionary<int, Game.ProjectileSkillDefinition?> recipes)
+            if (_definition is not null)
             {
-                foreach (var (effectRow, def) in _registeredDefinitions)
+                if (_registeredInDefinitions
+                    && TryGetProjectileDefinitionsDictionary() is { } defs
+                    && defs.TryGetValue(SkillEffectId, out var curDef)
+                    && ReferenceEquals(curDef, _definition))
                 {
-                    if (recipes.TryGetValue(effectRow, out var existing) && ReferenceEquals(existing, def))
-                        recipes.TryRemove(new KeyValuePair<int, Game.ProjectileSkillDefinition?>(effectRow, existing));
+                    defs.Remove(SkillEffectId);
+                }
+
+                if (_registeredEffectRows.Count > 0
+                    && ProjectileRecipesField?.GetValue(null) is ConcurrentDictionary<int, Game.ProjectileSkillDefinition?> recipes)
+                {
+                    foreach (int effectRow in _registeredEffectRows)
+                    {
+                        if (recipes.TryGetValue(effectRow, out var existing) && ReferenceEquals(existing, _definition))
+                            recipes.TryRemove(new KeyValuePair<int, Game.ProjectileSkillDefinition?>(effectRow, existing));
+                    }
                 }
             }
-            _registeredDefinitions.Clear();
+
+            _registeredEffectRows.Clear();
+            _registeredInDefinitions = false;
+            _definition = null;
         }
     }
 
-    void EnsureProjectileRecipeInstalled(int effectRow)
+    static IDictionary<string, Game.ProjectileSkillDefinition>? TryGetProjectileDefinitionsDictionary()
     {
-        if (ProjectileRecipesField?.GetValue(null) is not ConcurrentDictionary<int, Game.ProjectileSkillDefinition?> recipes)
-            return;
+        if (Program.Skills is null)
+            return null;
 
-        lock (_recipeGate)
-        {
-            if (_disposed) return;
-            foreach (var (registeredRow, registeredDef) in _registeredDefinitions)
-            {
-                if (registeredRow == effectRow)
-                {
-                    if (!recipes.TryGetValue(effectRow, out var existing) || !ReferenceEquals(existing, registeredDef))
-                        recipes[effectRow] = registeredDef;
-                    return;
-                }
-            }
+        return ProjectileDefinitionsField?.GetValue(null) is ITuple tuple
+            && tuple.Length >= 1
+            && tuple[0] is IDictionary<string, Game.ProjectileSkillDefinition> dict
+            ? dict
+            : null;
+    }
 
-            var parameters = new Game.ProjectileSkillParameters(
+    Game.ProjectileSkillDefinition GetOrCreateDefinitionLocked()
+    {
+        return _definition ??= new Game.ProjectileSkillDefinition(
+            PrimaryProjectileId,
+            new Game.ProjectileSkillParameters(
                 (get, speed, _) => GatewayProjectileSkillProfiles.Resolve(
                     SkillEffectId, PrimaryProjectileId, get, speed, attack: true, arrows: false))
             {
@@ -167,19 +203,45 @@ public sealed class LightningStrikeKineticSkill : IExtraSkill, IDisposable
                     if (profile.ZigZags > 0)
                         stats[Stat.KineticBoltNumberOfZigZags] = profile.ZigZags;
                 },
-            };
+            })
+        {
+            SpecializeRelease = SpecializeKineticStrikeRelease,
+            Presentation = ResolveKineticBoltPresentation,
+        };
+    }
 
-            var definition = new Game.ProjectileSkillDefinition(PrimaryProjectileId, parameters)
-            {
-                SpecializeRelease = (context, use) => SpecializeKineticStrikeRelease(context, use),
-            };
+    void InstallRecipeRowLocked(int effectRow, Game.ProjectileSkillDefinition definition)
+    {
+        if (ProjectileRecipesField?.GetValue(null) is not ConcurrentDictionary<int, Game.ProjectileSkillDefinition?> recipes)
+            return;
 
+        if (!recipes.TryGetValue(effectRow, out var existing) || !ReferenceEquals(existing, definition))
             recipes[effectRow] = definition;
-            _registeredDefinitions.Add((effectRow, definition));
+        _registeredEffectRows.Add(effectRow);
+    }
+
+    void EnsureProjectileRecipeInstalled(int effectRow)
+    {
+        RegisterDefinition();
+
+        lock (_recipeGate)
+        {
+            if (_disposed) return;
+            var definition = GetOrCreateDefinitionLocked();
+            InstallRecipeRowLocked(effectRow, definition);
         }
     }
 
-    static ProjectileUse SpecializeKineticStrikeRelease(Game.ProjectileReleaseContext context, ProjectileUse use)
+    static Game.ProjectilePresentation ResolveKineticBoltPresentation(ProjectileEntity p)
+    {
+        var clips = Program.Skills?.Clips(p.Profile.Id);
+        double speed = p.Speed > 0 ? p.Speed : p.Profile.Speed;
+        double flightSeconds = p.Profile.Range / Math.Max(1.0, speed);
+        return Game.MonsterProjectilePresentation(clips, flightSeconds)
+            ?? new Game.ProjectilePresentation();
+    }
+
+    ProjectileUse SpecializeKineticStrikeRelease(Game.ProjectileReleaseContext context, ProjectileUse use)
     {
         var baseProfile = GatewayProjectileSkillProfiles.WithKineticBoltLegs(
             use.Profile with { Id = PrimaryProjectileId },
@@ -190,10 +252,19 @@ public sealed class LightningStrikeKineticSkill : IExtraSkill, IDisposable
 
         int projFinalPct = context.Get(Stat.ActiveSkillHitAilmentDamageWithProjectilePlusPctFinal);
         double projFactor = Math.Max(0, 1.0 + projFinalPct / 100.0);
+        Game.ProjectilePresentation? presentation = shot.Presentation is { EventEffect: not null } custom
+            ? custom
+            : _registeredInDefinitions
+                ? null
+                : Game.WithProjectileClips(
+                    shot.Presentation,
+                    Game.SkillsFor(context.Player).Clips(PrimaryProjectileId),
+                    baseProfile.Range / Math.Max(1.0, baseProfile.Speed));
         var scaledShot = shot.ScaleHitAndAilmentDamage(projFactor) with
         {
             HitPacket = true,
             ActionSequence = use.Sequence,
+            Presentation = presentation,
         };
 
         var player = context.Player;

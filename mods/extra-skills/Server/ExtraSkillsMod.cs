@@ -131,7 +131,11 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         GameEventOwners.Own(_owner, new ActionDisposable(UninstallResolvedHook));
 
         foreach (var skill in _skills)
+        {
             skill.RegisterCommands(_owner);
+            if (skill is LightningStrikeKineticSkill lsKinetic)
+                lsKinetic.RegisterDefinition();
+        }
 
         var bridge = ServerBridgeLite.Create<Player>(
             channel: ExtraSkillsContract.ModId,
