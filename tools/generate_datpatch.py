@@ -1323,6 +1323,7 @@ def build_kinetic_blades(conn: sqlite3.Connection) -> dict[str, Any]:
                         "fields": {
                             "Id": "SkillGemKineticBlades",
                             "DDSFile": "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds",
+                            "Composition": 0,
                         },
                     }
                 ]

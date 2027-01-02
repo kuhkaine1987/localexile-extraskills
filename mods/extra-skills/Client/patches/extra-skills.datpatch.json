@@ -4690,7 +4690,8 @@
           "cloneFromRow": 9688,
           "fields": {
             "Id": "SkillGemKineticBlades",
-            "DDSFile": "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds"
+            "DDSFile": "Art/2DItems/Gems/Mods/extra-skills/KineticBlades.dds",
+            "Composition": 0
           }
         }
       ]
