@@ -89,6 +89,11 @@ public sealed class SpectralShieldThrowVolleySkill : IExtraSkill
             int nextBounces = Math.Max(0, own.GetValueOrDefault(bounceKey) + bounceDelta);
             own[bounceKey] = nextBounces;
         }
+
+        if (volley.ArcaneMightPct <= 0)
+            own.Remove(Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue);
+        else
+            own[Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue] = volley.ArcaneMightPct;
     }
 
     public ProjectileProfile TransformProjectileProfile(
@@ -147,7 +152,7 @@ public sealed class SpectralShieldThrowVolleySkill : IExtraSkill
     {
         var volley = settings.Volley;
         string mode = HasNativeBounceReset ? "native bounce reset" : "stock fallback";
-        return $"{ActiveSkillName}: base +proj={volley.BaseAdditionalProjectiles}, base chains={volley.BaseChains}, base bounces={volley.BaseTerrainBounces}, bounces/20% qual={volley.BouncesPer20Quality} ({mode})";
+        return $"{ActiveSkillName}: base +proj={volley.BaseAdditionalProjectiles}, base chains={volley.BaseChains}, base bounces={volley.BaseTerrainBounces}, bounces/20% qual={volley.BouncesPer20Quality}, arcane might={volley.ArcaneMightPct}% ({mode})";
     }
 
     uint ResolveTerrainBounceStatKey()

@@ -68,11 +68,12 @@ def build_spectral_shield_throw_ricochet(conn: sqlite3.Connection) -> dict[str, 
     assert sg[0] == 1645 and sg[1] == "[366,367,368]", f"SkillGems 208 unexpected: {sg}"
 
     stat_check = dict(
-        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 7799, 14506, 21631)").fetchall()
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 7799, 11813, 14506, 21631)").fetchall()
     )
     assert stat_check == {
         501: "base_is_projectile",
         7799: "cannot_pierce",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
         14506: "primary_projectile_chains_+",
         21631: "skill_projectiles_cannot_return",
     }, f"Unexpected stat rows: {stat_check}"
@@ -150,8 +151,9 @@ def build_spectral_shield_throw_ricochet(conn: sqlite3.Connection) -> dict[str, 
                                 14506,
                                 "$ref:Stats:terrain_bounces",
                                 "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces",
+                                11813,
                             ],
-                            "ConstantStatsValues": [3, 3, 1],
+                            "ConstantStatsValues": [3, 3, 1, 150],
                         },
                     }
                 ]
@@ -367,12 +369,13 @@ def build_spectral_shield_throw_volley(conn: sqlite3.Connection) -> dict[str, An
     assert sg[0] == 1645 and sg[1] == "[366,367,368]", f"SkillGems 208 unexpected: {sg}"
 
     stat_check = dict(
-        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (175, 501, 2858, 14506)").fetchall()
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (175, 501, 2858, 11813, 14506)").fetchall()
     )
     assert stat_check == {
         175: "number_of_additional_projectiles",
         501: "base_is_projectile",
         2858: "projectiles_can_shotgun",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
         14506: "primary_projectile_chains_+",
     }, f"Unexpected stat rows: {stat_check}"
 
@@ -438,8 +441,9 @@ def build_spectral_shield_throw_volley(conn: sqlite3.Connection) -> dict[str, An
                                 175,
                                 14506,
                                 "$ref:Stats:terrain_bounces",
+                                11813,
                             ],
-                            "ConstantStatsValues": [2, 3, 3],
+                            "ConstantStatsValues": [2, 3, 3, 150],
                         },
                     }
                 ]
@@ -650,7 +654,7 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
 
     stat_check = dict(
         conn.execute(
-            "SELECT _row, Id FROM Stats WHERE _row IN (174, 457, 501, 1106, 3267, 6949, 9756, 19809)"
+            "SELECT _row, Id FROM Stats WHERE _row IN (174, 457, 501, 1106, 3267, 6949, 9756, 11813, 19809)"
         ).fetchall()
     )
     assert stat_check == {
@@ -661,6 +665,7 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
         3267: "projectile_speed_variation_+%",
         6949: "projectile_angle_variance",
         9756: "console_skill_dont_chase",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
         19809: "cobra_lash_hit_and_ailment_damage_+%_final_for_each_remaining_chain",
     }, f"Unexpected stat rows: {stat_check}"
 
@@ -711,8 +716,8 @@ def build_frost_lash(conn: sqlite3.Connection) -> dict[str, Any]:
                         "fields": {
                             "Id": "FrostLash",
                             "ImplicitStats": [501, 9756],
-                            "ConstantStats": [1106, 3267, 6949, 457, 19809],
-                            "ConstantStatsValues": [60, 15, 8, 40, 8],
+                            "ConstantStats": [1106, 3267, 6949, 457, 19809, 11813],
+                            "ConstantStatsValues": [60, 15, 8, 40, 8, 150],
                         },
                     }
                 ]
@@ -893,12 +898,13 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
     assert sg == (1829, "[369,370,371]"), f"SkillGems 209 unexpected: {sg}"
 
     stat_check = dict(
-        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 1132, 4624, 18725)").fetchall()
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 1132, 4624, 11813, 18725)").fetchall()
     )
     assert stat_check == {
         501: "base_is_projectile",
         1132: "projectiles_return",
         4624: "always_pierce",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
         18725: "spectral_throw_forget_hit_list_time_override",
     }, f"Unexpected stat rows: {stat_check}"
 
@@ -967,8 +973,8 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "fields": {
                             "Id": "SpectralThrowRebounding",
                             "ImplicitStats": [501, 4624, 1132],
-                            "ConstantStats": [18725, "$ref:Stats:terrain_bounces"],
-                            "ConstantStatsValues": [225, 4],
+                            "ConstantStats": [18725, "$ref:Stats:terrain_bounces", 11813],
+                            "ConstantStatsValues": [225, 4, 150],
                         },
                     }
                 ]

@@ -64,6 +64,11 @@ public sealed class FrostLashSkill : IExtraSkill
             int nextFreeze = Math.Max(0, own.GetValueOrDefault(Stat.BaseChanceToFreezePct) + freezeDelta);
             own[Stat.BaseChanceToFreezePct] = nextFreeze;
         }
+
+        if (fl.ArcaneMightPct <= 0)
+            own.Remove(Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue);
+        else
+            own[Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue] = fl.ArcaneMightPct;
     }
 
     public ProjectileProfile TransformProjectileProfile(
@@ -82,7 +87,7 @@ public sealed class FrostLashSkill : IExtraSkill
     public string FormatSettingsSummary(ExtraSkillsSettingsSnapshot settings)
     {
         var fl = settings.Frost;
-        return $"{ActiveSkillName}: bonus chains=+{fl.BonusChains}, chains/20% qual={fl.ChainsPer20Quality}, freeze chance={fl.ChanceToFreezePct}%";
+        return $"{ActiveSkillName}: bonus chains=+{fl.BonusChains}, chains/20% qual={fl.ChainsPer20Quality}, freeze chance={fl.ChanceToFreezePct}%, arcane might={fl.ArcaneMightPct}%";
     }
 
     static async Task GiveGemCommand(Player player, string[] args)

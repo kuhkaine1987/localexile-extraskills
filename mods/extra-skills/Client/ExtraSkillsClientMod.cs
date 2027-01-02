@@ -70,16 +70,20 @@ public sealed class ExtraSkillsClientMod : IClientMod
             !HasExactInt(rawValues, ExtraSkillsContract.SstBaseChainsKey, incoming.Sst.BaseChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.SstBaseTerrainBouncesKey, incoming.Sst.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.SstBouncesPer20QualityKey, incoming.Sst.BouncesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.SstArcaneMightPctKey, incoming.Sst.ArcaneMightPct)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseAdditionalProjectilesKey, incoming.Volley.BaseAdditionalProjectiles)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseChainsKey, incoming.Volley.BaseChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBaseTerrainBouncesKey, incoming.Volley.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.VolleyBouncesPer20QualityKey, incoming.Volley.BouncesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.VolleyArcaneMightPctKey, incoming.Volley.ArcaneMightPct)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashBonusChainsKey, incoming.Frost.BonusChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChainsPer20QualityKey, incoming.Frost.ChainsPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChanceToFreezePctKey, incoming.Frost.ChanceToFreezePct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashArcaneMightPctKey, incoming.Frost.ArcaneMightPct)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBaseTerrainBouncesKey, incoming.Rebounding.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBouncesPer20QualityKey, incoming.Rebounding.BouncesPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingRangePerLegCellsKey, incoming.Rebounding.RangePerLegCells)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingArcaneMightPctKey, incoming.Rebounding.ArcaneMightPct)
             || current != incoming;
 
         if (!needsWrite)
@@ -101,19 +105,23 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.SstBaseChainsKey] = incoming.Sst.BaseChains;
         updated[ExtraSkillsContract.SstBaseTerrainBouncesKey] = incoming.Sst.BaseTerrainBounces;
         updated[ExtraSkillsContract.SstBouncesPer20QualityKey] = incoming.Sst.BouncesPer20Quality;
+        updated[ExtraSkillsContract.SstArcaneMightPctKey] = incoming.Sst.ArcaneMightPct;
 
         updated[ExtraSkillsContract.VolleyBaseAdditionalProjectilesKey] = incoming.Volley.BaseAdditionalProjectiles;
         updated[ExtraSkillsContract.VolleyBaseChainsKey] = incoming.Volley.BaseChains;
         updated[ExtraSkillsContract.VolleyBaseTerrainBouncesKey] = incoming.Volley.BaseTerrainBounces;
         updated[ExtraSkillsContract.VolleyBouncesPer20QualityKey] = incoming.Volley.BouncesPer20Quality;
+        updated[ExtraSkillsContract.VolleyArcaneMightPctKey] = incoming.Volley.ArcaneMightPct;
 
         updated[ExtraSkillsContract.FrostLashBonusChainsKey] = incoming.Frost.BonusChains;
         updated[ExtraSkillsContract.FrostLashChainsPer20QualityKey] = incoming.Frost.ChainsPer20Quality;
         updated[ExtraSkillsContract.FrostLashChanceToFreezePctKey] = incoming.Frost.ChanceToFreezePct;
+        updated[ExtraSkillsContract.FrostLashArcaneMightPctKey] = incoming.Frost.ArcaneMightPct;
 
         updated[ExtraSkillsContract.ReboundingBaseTerrainBouncesKey] = incoming.Rebounding.BaseTerrainBounces;
         updated[ExtraSkillsContract.ReboundingBouncesPer20QualityKey] = incoming.Rebounding.BouncesPer20Quality;
         updated[ExtraSkillsContract.ReboundingRangePerLegCellsKey] = incoming.Rebounding.RangePerLegCells;
+        updated[ExtraSkillsContract.ReboundingArcaneMightPctKey] = incoming.Rebounding.ArcaneMightPct;
 
         _suppressSettingsChanged = true;
         try
@@ -166,6 +174,12 @@ public sealed class ExtraSkillsClientMod : IClientMod
             ExtraSkillsContract.SstGroupKey,
             "bouncesPer20Quality",
             fb.BouncesPer20Quality);
+        int sstArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.SstArcaneMightPctKey,
+            ExtraSkillsContract.SstGroupKey,
+            "arcaneMightPct",
+            fb.ArcaneMightPct);
 
         var fbv = fallback.Volley;
         int volleyAddProj = ReadGroupInt(
@@ -192,6 +206,12 @@ public sealed class ExtraSkillsClientMod : IClientMod
             ExtraSkillsContract.VolleyGroupKey,
             "bouncesPer20Quality",
             fbv.BouncesPer20Quality);
+        int volleyArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.VolleyArcaneMightPctKey,
+            ExtraSkillsContract.VolleyGroupKey,
+            "arcaneMightPct",
+            fbv.ArcaneMightPct);
 
         var fbf = fallback.Frost;
         int frostBonusChains = ReadGroupInt(
@@ -212,6 +232,12 @@ public sealed class ExtraSkillsClientMod : IClientMod
             ExtraSkillsContract.FrostLashGroupKey,
             "chanceToFreezePct",
             fbf.ChanceToFreezePct);
+        int frostArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.FrostLashArcaneMightPctKey,
+            ExtraSkillsContract.FrostLashGroupKey,
+            "arcaneMightPct",
+            fbf.ArcaneMightPct);
 
         var fbr = fallback.Rebounding;
         int reboundingBounces = ReadGroupInt(
@@ -232,15 +258,21 @@ public sealed class ExtraSkillsClientMod : IClientMod
             ExtraSkillsContract.ReboundingGroupKey,
             "rangePerLegCells",
             fbr.RangePerLegCells);
+        int reboundingArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingArcaneMightPctKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "arcaneMightPct",
+            fbr.ArcaneMightPct);
 
         return new ExtraSkillsSettingsSnapshot(
-            new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality),
+            new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality, sstArcaneMightPct),
             new SpectralShieldThrowVolleySettings(
-                volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality),
+                volleyAddProj, volleyChains, volleyBounces, volleyBouncesPer20Quality, volleyArcaneMightPct),
             new FrostLashSettings(
-                frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct),
+                frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct, frostArcaneMightPct),
             new SpectralThrowReboundingSettings(
-                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells)).Clamp();
+                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells, reboundingArcaneMightPct)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

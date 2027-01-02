@@ -159,12 +159,14 @@
             "ConstantStats": [
               14506,
               "$ref:Stats:terrain_bounces",
-              "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces"
+              "$ref:Stats:ricochet_extra_projectiles_to_chains_bounces",
+              11813
             ],
             "ConstantStatsValues": [
               3,
               3,
-              1
+              1,
+              150
             ]
           }
         },
@@ -180,12 +182,14 @@
             "ConstantStats": [
               175,
               14506,
-              "$ref:Stats:terrain_bounces"
+              "$ref:Stats:terrain_bounces",
+              11813
             ],
             "ConstantStatsValues": [
               2,
               3,
-              3
+              3,
+              150
             ]
           }
         },
@@ -203,14 +207,16 @@
               3267,
               6949,
               457,
-              19809
+              19809,
+              11813
             ],
             "ConstantStatsValues": [
               60,
               15,
               8,
               40,
-              8
+              8,
+              150
             ]
           }
         },
@@ -226,11 +232,13 @@
             ],
             "ConstantStats": [
               18725,
-              "$ref:Stats:terrain_bounces"
+              "$ref:Stats:terrain_bounces",
+              11813
             ],
             "ConstantStatsValues": [
               225,
-              4
+              4,
+              150
             ]
           }
         }

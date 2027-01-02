@@ -13,6 +13,7 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Base Chains** (`0`–`20`, default `3`)
   - **Base Terrain Bounces** (`0`–`20`, default `3`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
 ### Spectral Shield Throw of Volley (`/sstvolley [level] [quality]`)
 - Throws multiple primary spectral shields (supports stock Spectral Shield Throw MTX variants `0`–`4`).
@@ -24,6 +25,7 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Base Chains** (`0`–`20`, default `3`)
   - **Base Terrain Bounces** (`0`–`20`, default `3`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
 ### Frost Lash (`/frostlash [level] [quality]`)
 - Cold/Freeze variant of **Cobra Lash** with 100% Cobra Lash damage/level scaling (levels 1–40) and remaining-chain damage bonus.
@@ -34,6 +36,7 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Bonus Chains** (`0`–`20`, default `0`; added on top of gem level's 3/5/7 chains)
   - **Chains per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
   - **Chance to Freeze** (`0%`–`100%`, default `40%`)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
 ### Spectral Throw of Rebounding (`/strebounding [level] [quality]`)
 - Server-driven **Spectral Throw** variant (100% Spectral Throw damage and level scaling, levels 1–40, usable with **any Melee Weapon**).
@@ -43,6 +46,7 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Base Terrain Bounces** (`0`–`20`, default `4`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
   - **Range per Leg** (`40`–`400` cells, step `10`, default `150` cells)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
 Both Spectral Shield Throw skills and Spectral Throw of Rebounding automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 

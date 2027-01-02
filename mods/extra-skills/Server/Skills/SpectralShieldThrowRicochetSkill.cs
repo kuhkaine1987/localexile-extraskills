@@ -82,6 +82,11 @@ public sealed class SpectralShieldThrowRicochetSkill : IExtraSkill
             int nextBounces = Math.Max(0, own.GetValueOrDefault(bounceKey) + bounceDelta);
             own[bounceKey] = nextBounces;
         }
+
+        if (sst.ArcaneMightPct <= 0)
+            own.Remove(Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue);
+        else
+            own[Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue] = sst.ArcaneMightPct;
     }
 
     public ProjectileProfile TransformProjectileProfile(
@@ -157,7 +162,7 @@ public sealed class SpectralShieldThrowRicochetSkill : IExtraSkill
     {
         var sst = settings.Sst;
         string mode = HasNativeBounceReset ? "native bounce reset" : "stock fallback";
-        return $"{ActiveSkillName}: base chains={sst.BaseChains}, base bounces={sst.BaseTerrainBounces}, bounces/20% qual={sst.BouncesPer20Quality} ({mode})";
+        return $"{ActiveSkillName}: base chains={sst.BaseChains}, base bounces={sst.BaseTerrainBounces}, bounces/20% qual={sst.BouncesPer20Quality}, arcane might={sst.ArcaneMightPct}% ({mode})";
     }
 
     uint ResolveTerrainBounceStatKey()

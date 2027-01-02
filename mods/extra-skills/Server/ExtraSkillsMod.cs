@@ -27,6 +27,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BaseChains { get; set; } = ExtraSkillsContract.SstDefaultBaseChains;
         public int BaseTerrainBounces { get; set; } = ExtraSkillsContract.SstDefaultBaseTerrainBounces;
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.SstDefaultBouncesPer20Quality;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
     public sealed class SpectralShieldThrowVolleyServerModel
@@ -35,6 +36,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BaseChains { get; set; } = ExtraSkillsContract.VolleyDefaultBaseChains;
         public int BaseTerrainBounces { get; set; } = ExtraSkillsContract.VolleyDefaultBaseTerrainBounces;
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.VolleyDefaultBouncesPer20Quality;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
     public sealed class FrostLashServerModel
@@ -42,6 +44,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BonusChains { get; set; } = ExtraSkillsContract.FrostLashDefaultBonusChains;
         public int ChainsPer20Quality { get; set; } = ExtraSkillsContract.FrostLashDefaultChainsPer20Quality;
         public int ChanceToFreezePct { get; set; } = ExtraSkillsContract.FrostLashDefaultChanceToFreezePct;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
     public sealed class SpectralThrowReboundingServerModel
@@ -49,6 +52,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int BaseTerrainBounces { get; set; } = ExtraSkillsContract.ReboundingDefaultBaseTerrainBounces;
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.ReboundingDefaultBouncesPer20Quality;
         public int RangePerLegCells { get; set; } = ExtraSkillsContract.ReboundingDefaultRangePerLegCells;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
     public sealed class ExtraSkillsServerSettingsModel
@@ -169,20 +173,24 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 new SpectralShieldThrowRicochetSettings(
                     sst.BaseChains,
                     sst.BaseTerrainBounces,
-                    sst.BouncesPer20Quality),
+                    sst.BouncesPer20Quality,
+                    sst.ArcaneMightPct),
                 new SpectralShieldThrowVolleySettings(
                     volley.BaseAdditionalProjectiles,
                     volley.BaseChains,
                     volley.BaseTerrainBounces,
-                    volley.BouncesPer20Quality),
+                    volley.BouncesPer20Quality,
+                    volley.ArcaneMightPct),
                 new FrostLashSettings(
                     frost.BonusChains,
                     frost.ChainsPer20Quality,
-                    frost.ChanceToFreezePct),
+                    frost.ChanceToFreezePct,
+                    frost.ArcaneMightPct),
                 new SpectralThrowReboundingSettings(
                     rebounding.BaseTerrainBounces,
                     rebounding.BouncesPer20Quality,
-                    rebounding.RangePerLegCells)).Clamp();
+                    rebounding.RangePerLegCells,
+                    rebounding.ArcaneMightPct)).Clamp();
         }
         catch (Exception ex)
         {
@@ -206,6 +214,7 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BaseChains = sst.BaseChains,
                 BaseTerrainBounces = sst.BaseTerrainBounces,
                 BouncesPer20Quality = sst.BouncesPer20Quality,
+                ArcaneMightPct = sst.ArcaneMightPct,
             },
             SpectralShieldThrowVolley = new SpectralShieldThrowVolleyServerModel
             {
@@ -213,18 +222,21 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BaseChains = volley.BaseChains,
                 BaseTerrainBounces = volley.BaseTerrainBounces,
                 BouncesPer20Quality = volley.BouncesPer20Quality,
+                ArcaneMightPct = volley.ArcaneMightPct,
             },
             FrostLash = new FrostLashServerModel
             {
                 BonusChains = frost.BonusChains,
                 ChainsPer20Quality = frost.ChainsPer20Quality,
                 ChanceToFreezePct = frost.ChanceToFreezePct,
+                ArcaneMightPct = frost.ArcaneMightPct,
             },
             SpectralThrowRebounding = new SpectralThrowReboundingServerModel
             {
                 BaseTerrainBounces = rebounding.BaseTerrainBounces,
                 BouncesPer20Quality = rebounding.BouncesPer20Quality,
                 RangePerLegCells = rebounding.RangePerLegCells,
+                ArcaneMightPct = rebounding.ArcaneMightPct,
             },
         };
     }

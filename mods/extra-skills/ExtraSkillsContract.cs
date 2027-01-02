@@ -12,19 +12,23 @@ public static class ExtraSkillsContract
     public const string SstBaseChainsKey = "spectralShieldThrowRicochet.baseChains";
     public const string SstBaseTerrainBouncesKey = "spectralShieldThrowRicochet.baseTerrainBounces";
     public const string SstBouncesPer20QualityKey = "spectralShieldThrowRicochet.bouncesPer20Quality";
+    public const string SstArcaneMightPctKey = "spectralShieldThrowRicochet.arcaneMightPct";
 
     public const string VolleyBaseAdditionalProjectilesKey = "spectralShieldThrowVolley.baseAdditionalProjectiles";
     public const string VolleyBaseChainsKey = "spectralShieldThrowVolley.baseChains";
     public const string VolleyBaseTerrainBouncesKey = "spectralShieldThrowVolley.baseTerrainBounces";
     public const string VolleyBouncesPer20QualityKey = "spectralShieldThrowVolley.bouncesPer20Quality";
+    public const string VolleyArcaneMightPctKey = "spectralShieldThrowVolley.arcaneMightPct";
 
     public const string FrostLashBonusChainsKey = "frostLash.bonusChains";
     public const string FrostLashChainsPer20QualityKey = "frostLash.chainsPer20Quality";
     public const string FrostLashChanceToFreezePctKey = "frostLash.chanceToFreezePct";
+    public const string FrostLashArcaneMightPctKey = "frostLash.arcaneMightPct";
 
     public const string ReboundingBaseTerrainBouncesKey = "spectralThrowRebounding.baseTerrainBounces";
     public const string ReboundingBouncesPer20QualityKey = "spectralThrowRebounding.bouncesPer20Quality";
     public const string ReboundingRangePerLegCellsKey = "spectralThrowRebounding.rangePerLegCells";
+    public const string ReboundingArcaneMightPctKey = "spectralThrowRebounding.arcaneMightPct";
 
     public const int SstMinValue = 0;
     public const int SstMaxValue = 20;
@@ -34,6 +38,10 @@ public static class ExtraSkillsContract
 
     public const int ReboundingMinRangeCells = 40;
     public const int ReboundingMaxRangeCells = 400;
+
+    public const int MinArcaneMightPct = 0;
+    public const int MaxArcaneMightPct = 300;
+    public const int DefaultArcaneMightPct = 150;
 
     public const int SstDefaultBaseChains = 3;
     public const int SstDefaultBaseTerrainBounces = 3;
@@ -56,20 +64,24 @@ public static class ExtraSkillsContract
     public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
     public static int ClampReboundingRangeCells(int value) =>
         Math.Clamp(value, ReboundingMinRangeCells, ReboundingMaxRangeCells);
+    public static int ClampArcaneMightPct(int value) =>
+        Math.Clamp(value, MinArcaneMightPct, MaxArcaneMightPct);
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Ricochet.</summary>
 public sealed record SpectralShieldThrowRicochetSettings(
     int BaseChains = ExtraSkillsContract.SstDefaultBaseChains,
     int BaseTerrainBounces = ExtraSkillsContract.SstDefaultBaseTerrainBounces,
-    int BouncesPer20Quality = ExtraSkillsContract.SstDefaultBouncesPer20Quality)
+    int BouncesPer20Quality = ExtraSkillsContract.SstDefaultBouncesPer20Quality,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
 {
     public static SpectralShieldThrowRicochetSettings Default { get; } = new();
 
     public SpectralShieldThrowRicochetSettings Clamp() => new(
         ExtraSkillsContract.ClampSstSetting(BaseChains),
         ExtraSkillsContract.ClampSstSetting(BaseTerrainBounces),
-        ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality));
+        ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Volley.</summary>
@@ -77,7 +89,8 @@ public sealed record SpectralShieldThrowVolleySettings(
     int BaseAdditionalProjectiles = ExtraSkillsContract.VolleyDefaultBaseAdditionalProjectiles,
     int BaseChains = ExtraSkillsContract.VolleyDefaultBaseChains,
     int BaseTerrainBounces = ExtraSkillsContract.VolleyDefaultBaseTerrainBounces,
-    int BouncesPer20Quality = ExtraSkillsContract.VolleyDefaultBouncesPer20Quality)
+    int BouncesPer20Quality = ExtraSkillsContract.VolleyDefaultBouncesPer20Quality,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
 {
     public static SpectralShieldThrowVolleySettings Default { get; } = new();
 
@@ -85,35 +98,40 @@ public sealed record SpectralShieldThrowVolleySettings(
         ExtraSkillsContract.ClampSstSetting(BaseAdditionalProjectiles),
         ExtraSkillsContract.ClampSstSetting(BaseChains),
         ExtraSkillsContract.ClampSstSetting(BaseTerrainBounces),
-        ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality));
+        ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
 /// <summary>Per-skill settings for Frost Lash.</summary>
 public sealed record FrostLashSettings(
     int BonusChains = ExtraSkillsContract.FrostLashDefaultBonusChains,
     int ChainsPer20Quality = ExtraSkillsContract.FrostLashDefaultChainsPer20Quality,
-    int ChanceToFreezePct = ExtraSkillsContract.FrostLashDefaultChanceToFreezePct)
+    int ChanceToFreezePct = ExtraSkillsContract.FrostLashDefaultChanceToFreezePct,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
 {
     public static FrostLashSettings Default { get; } = new();
 
     public FrostLashSettings Clamp() => new(
         ExtraSkillsContract.ClampSstSetting(BonusChains),
         ExtraSkillsContract.ClampSstSetting(ChainsPer20Quality),
-        ExtraSkillsContract.ClampFreezePct(ChanceToFreezePct));
+        ExtraSkillsContract.ClampFreezePct(ChanceToFreezePct),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
 /// <summary>Per-skill settings for Spectral Throw of Rebounding.</summary>
 public sealed record SpectralThrowReboundingSettings(
     int BaseTerrainBounces = ExtraSkillsContract.ReboundingDefaultBaseTerrainBounces,
     int BouncesPer20Quality = ExtraSkillsContract.ReboundingDefaultBouncesPer20Quality,
-    int RangePerLegCells = ExtraSkillsContract.ReboundingDefaultRangePerLegCells)
+    int RangePerLegCells = ExtraSkillsContract.ReboundingDefaultRangePerLegCells,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
 {
     public static SpectralThrowReboundingSettings Default { get; } = new();
 
     public SpectralThrowReboundingSettings Clamp() => new(
         ExtraSkillsContract.ClampSstSetting(BaseTerrainBounces),
         ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality),
-        ExtraSkillsContract.ClampReboundingRangeCells(RangePerLegCells));
+        ExtraSkillsContract.ClampReboundingRangeCells(RangePerLegCells),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
 /// <summary>Snapshot of all Extra Skills settings shared between server and client.</summary>

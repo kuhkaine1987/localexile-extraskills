@@ -16,6 +16,7 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Base Chains | `3` | `0–20` | Base primary shield chains before modifiers. |
 | Base Terrain Bounces | `3` | `0–20` | Base wall/terrain bounces before quality and modifiers. |
 | Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
 ### Spectral Shield Throw of Volley
 - Throws multiple primary shields with no secondary shards.
@@ -30,6 +31,7 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Base Chains | `3` | `0–20` | Base chains per shield before modifiers. |
 | Base Terrain Bounces | `3` | `0–20` | Base wall/terrain bounces before quality and modifiers. |
 | Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
 ### Frost Lash
 - Cold/Freeze variant of Cobra Lash (100% Cobra Lash damage/level scaling, levels 1–40, remaining-chain damage bonus).
@@ -42,6 +44,7 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Bonus Chains | `0` | `0–20` | Extra chains added on top of gem level's chains (3/5/7). |
 | Chains per 20% Quality | `2` | `0–20` | Bonus chains per 20% gem quality (linear, rounded down). |
 | Chance to Freeze | `40%` | `0–100%` | Base chance to Freeze on hit before modifiers. |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
 ### Spectral Throw of Rebounding
 - Server-driven Spectral Throw variant (100% Spectral Throw damage/level scaling, levels 1–40, usable with any Melee Weapon).
@@ -54,6 +57,7 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Base Terrain Bounces | `4` | `0–20` | Base wall/obstacle bounces before quality and modifiers. |
 | Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
 | Range per Leg | `150 cells` | `40–400 cells` | Travel distance per bounce leg before turning around (stock ~42 cells). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
 Changes apply **live** to combat and the character sheet/skill bar and persist in `data/mods/extra-skills.json`. Gem item hover tooltips always show static client `.datc64` default text.
 

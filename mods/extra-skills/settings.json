@@ -31,6 +31,16 @@
           "step": 1,
           "label": "Terrain Bounces per 20% Quality",
           "description": "Bonus terrain bounces granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
     },
@@ -73,6 +83,16 @@
           "step": 1,
           "label": "Terrain Bounces per 20% Quality",
           "description": "Bonus terrain bounces granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
     },
@@ -107,6 +127,16 @@
           "unit": "%",
           "label": "Chance to Freeze",
           "description": "Base chance to Freeze on hit before modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
     },
@@ -141,6 +171,16 @@
           "unit": " cells",
           "label": "Range per Leg",
           "description": "Maximum travel distance (in cells) per bounce leg before turning around to return (stock Spectral Throw travels ~42 cells). Updates combat live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
     }

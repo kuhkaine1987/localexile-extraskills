@@ -70,6 +70,11 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
             int nextBounces = Math.Max(0, own.GetValueOrDefault(bounceKey) + bounceDelta);
             own[bounceKey] = nextBounces;
         }
+
+        if (rebounding.ArcaneMightPct <= 0)
+            own.Remove(Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue);
+        else
+            own[Stat.ActiveSkillAdditiveSpellDamageModifiersApplyToAttackDamageAtPctValue] = rebounding.ArcaneMightPct;
     }
 
     public ProjectileProfile TransformProjectileProfile(
@@ -143,7 +148,7 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
     {
         var rebounding = settings.Rebounding;
         string mode = HasNativeBounceReset ? "native bounce reset" : "stock fallback";
-        return $"{ActiveSkillName}: base bounces={rebounding.BaseTerrainBounces}, bounces/20% qual={rebounding.BouncesPer20Quality}, range/leg={rebounding.RangePerLegCells} cells ({mode})";
+        return $"{ActiveSkillName}: base bounces={rebounding.BaseTerrainBounces}, bounces/20% qual={rebounding.BouncesPer20Quality}, range/leg={rebounding.RangePerLegCells} cells, arcane might={rebounding.ArcaneMightPct}% ({mode})";
     }
 
     uint ResolveTerrainBounceStatKey()
