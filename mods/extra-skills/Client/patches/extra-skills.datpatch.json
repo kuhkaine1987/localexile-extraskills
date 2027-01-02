@@ -3376,6 +3376,21 @@
           "fields": {
             "Id": "Metadata/Projectiles/SpectralThrowRebounding"
           }
+        },
+        {
+          "key": "Metadata/Projectiles/SpectralThrowReboundingClientDummy",
+          "cloneFromRow": 749,
+          "fields": {
+            "Id": "Metadata/Projectiles/SpectralThrowReboundingClientDummy",
+            "AOFiles": [
+              "Metadata/Effects/InvisibleEffect.ao"
+            ],
+            "LoopAnimationIds": [],
+            "ImpactAnimationIds": [],
+            "MiscAnimated": null,
+            "ProjectileSpeed": 1000,
+            "CollisionRadius": 2
+          }
         }
       ]
     },
@@ -3544,7 +3559,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 0,
             "Projectiles": [
-              102
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3557,7 +3572,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 1,
             "Projectiles": [
-              100
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3570,7 +3585,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 2,
             "Projectiles": [
-              101
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3583,7 +3598,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 3,
             "Projectiles": [
-              102
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3596,7 +3611,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 9,
             "Projectiles": [
-              99
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3609,7 +3624,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 12,
             "Projectiles": [
-              382
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null
@@ -3622,7 +3637,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 15,
             "Projectiles": [
-              433
+              "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
             ],
             "__col3": 3,
             "Stat": null

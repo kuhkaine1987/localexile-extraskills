@@ -909,7 +909,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
 
     proj_check = dict(
         conn.execute(
-            "SELECT _row, Id FROM Projectiles WHERE _row IN (94, 99, 100, 101, 102, 382, 433)"
+            "SELECT _row, Id FROM Projectiles WHERE _row IN (94, 99, 100, 101, 102, 226, 382, 433, 749)"
         ).fetchall()
     )
     assert proj_check == {
@@ -918,8 +918,10 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
         100: "Metadata/Projectiles/SpectralThrowGold",
         101: "Metadata/Projectiles/SpectralThrowEbony",
         102: "Metadata/Projectiles/SpectralThrowBoomerang",
+        226: "Metadata/Projectiles/StormflayLightningSlash",
         382: "Metadata/Projectiles/TripleBladeThrownWeapon",
         433: "Metadata/Projectiles/KitavaThrownWeaponMtx",
+        749: "Metadata/Projectiles/CobraLash",
     }, f"Unexpected Projectiles rows: {proj_check}"
 
     sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
@@ -1078,7 +1080,20 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "fields": {
                             "Id": "Metadata/Projectiles/SpectralThrowRebounding",
                         },
-                    }
+                    },
+                    {
+                        "key": "Metadata/Projectiles/SpectralThrowReboundingClientDummy",
+                        "cloneFromRow": 749,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/SpectralThrowReboundingClientDummy",
+                            "AOFiles": ["Metadata/Effects/InvisibleEffect.ao"],
+                            "LoopAnimationIds": [],
+                            "ImpactAnimationIds": [],
+                            "MiscAnimated": None,
+                            "ProjectileSpeed": 1000,
+                            "CollisionRadius": 2,
+                        },
+                    },
                 ]
             },
             "ProjectilesArtVariations": {
@@ -1089,20 +1104,14 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "fields": {
                             "Id": "spectral_throw_rebounding_projectile",
                             "Variant": variant,
-                            "Projectiles": [proj_row],
+                            "Projectiles": [
+                                "$ref:Projectiles:Metadata/Projectiles/SpectralThrowReboundingClientDummy"
+                            ],
                             "__col3": 3,
                             "Stat": None,
                         },
                     }
-                    for variant, proj_row in [
-                        (0, 102),
-                        (1, 100),
-                        (2, 101),
-                        (3, 102),
-                        (9, 99),
-                        (12, 382),
-                        (15, 433),
-                    ]
+                    for variant in [0, 1, 2, 3, 9, 12, 15]
                 ]
             },
             "SkillArtVariations": {
