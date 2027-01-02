@@ -8,11 +8,12 @@ namespace ExtraSkills.Server.Skills;
 
 /// <summary>
 /// Spectral Throw of Rebounding: server-driven Spectral Throw variant using ActionType 51 (CobraLash)
-/// so projectiles bounce off walls and obstacles, pierce all enemies, travel much further per leg,
-/// and return cleanly through terrain to the thrower (<see cref="ProjectileProfile.IgnoreTerrainOnReturn"/>).
-/// Uses Seraph Spectral Throw (<c>SpectralThrowBoomerang</c>) as its default projectile visual,
-/// 100% Spectral Throw damage/level scaling (levels 1–40), and supports stock Spectral Throw MTX variants
-/// 1, 2, 3, 9, 12, and 15. Auto-detects native PR #2818 terrain-bounce range refresh &amp; hit reset properties.
+/// whose projectiles behave like Spectral Shield Throw of Volley (multiple primary projectiles,
+/// pierce/fork/chain/split/return allowed, terrain bounces with range &amp; hit reset, shotgunning enabled),
+/// while keeping 100% Spectral Throw damage/level scaling (levels 1–40), melee weapon restrictions,
+/// Seraph Spectral Throw (<c>SpectralThrowBoomerang</c>) as the default projectile visual, and stock
+/// Spectral Throw MTX variants 1, 2, 3, 9, 12, and 15.
+/// Auto-detects native PR #2818 terrain-bounce range refresh &amp; hit reset properties at runtime.
 /// </summary>
 public sealed class SpectralThrowReboundingSkill : IExtraSkill
 {
@@ -22,9 +23,14 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
     public const string PrimaryProjectileId = "Metadata/Projectiles/SpectralThrowBoomerang";
 
     // Must match the defaults baked into extra-skills.datpatch.json.
-    public const int DatBaseTerrainBounces = 4;
+    public const int DatBaseAdditionalProjectiles = 2;
+    public const int DatBaseChains = 3;
+    public const int DatBaseTerrainBounces = 3;
     public const int DatQualityPermille = 100; // +2 bounces at 20% quality
-    public const int DefaultForgetHitListMs = 225;
+
+    // Stock-main fallback settings when PR #2818 properties are unavailable.
+    public const double ExtendedBounceRange = 300;
+    public const double RepeatHitIntervalSeconds = 0.15;
 
     static readonly PropertyInfo? RefreshRangeOnTerrainBounceProp = FindWritableBoolProperty("RefreshRangeOnTerrainBounce");
     static readonly PropertyInfo? ResetHitsOnTerrainBounceProp = FindWritableBoolProperty("ResetHitsOnTerrainBounce");
@@ -61,6 +67,21 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
             return;
 
         var rebounding = settings.Rebounding;
+
+        int projDelta = rebounding.BaseAdditionalProjectiles - DatBaseAdditionalProjectiles;
+        if (projDelta != 0)
+        {
+            int nextProj = Math.Max(0, own.GetValueOrDefault(Stat.NumberOfAdditionalProjectiles) + projDelta);
+            own[Stat.NumberOfAdditionalProjectiles] = nextProj;
+        }
+
+        int chainDelta = rebounding.BaseChains - DatBaseChains;
+        if (chainDelta != 0)
+        {
+            int nextChains = Math.Max(0, own.GetValueOrDefault(Stat.PrimaryProjectileChainsPlus) + chainDelta);
+            own[Stat.PrimaryProjectileChainsPlus] = nextChains;
+        }
+
         uint bounceKey = ResolveTerrainBounceStatKey();
         int datQual = quality > 0 ? (DatQualityPermille * quality) / 1000 : 0;
         int desiredQual = quality > 0 ? (rebounding.BouncesPer20Quality * quality) / 20 : 0;
@@ -92,9 +113,10 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
 
         int rawBounces = bounceKey != 0 ? get(bounceKey) : rebounding.BaseTerrainBounces;
         int bounces = Math.Clamp(rawBounces, 0, ProjectileLimits.Count);
-        int repeatMs = get(Stat.SpectralThrowForgetHitListTimeOverride) is > 0 and var ms ? ms : DefaultForgetHitListMs;
-        double range = rebounding.RangePerLegCells;
-        double lifetimeSeconds = Math.Clamp((bounces + 2) * (range / Math.Max(20.0, profile.Speed)) + 2.0, 4.0, 15.0);
+        int extraChains = Game.FinalChainCount(
+            Math.Max(0, get(Stat.PrimaryProjectileChainsPlus)),
+            get(Stat.SupportChainCountPlusPctFinal));
+        int totalChains = Math.Clamp(profile.Chain + extraChains, 0, ProjectileLimits.Count);
 
         string projectileId = get(Stat.SkillArtVariation) switch
         {
@@ -112,17 +134,12 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
             var updated = profile with
             {
                 Id = projectileId,
-                Pierce = -1,
-                Returns = true,
-                ReturnOnDistance = true,
-                IgnoreTerrainOnReturn = true,
-                PierceAllOnReturn = true,
-                ReturnOvershoot = 0,
+                CountConsumer = ProjectileCountConsumer.Primary,
+                EndEmission = null,
+                Chain = totalChains,
                 TerrainBounces = bounces,
-                Range = range,
-                Lifetime = ProjectileRuntime.Time(lifetimeSeconds),
-                HitRule = new(ProjectileHitScope.Emission, ProjectileRepeat.Window,
-                    ProjectileRuntime.Time(repeatMs / 1000d)),
+                Lifetime = ProjectileRuntime.Time(20),
+                HitRule = new(ProjectileHitScope.Projectile, ProjectileRepeat.Once),
                 ReturnHitRule = null,
             };
             RefreshRangeOnTerrainBounceProp!.SetValue(updated, true);
@@ -133,17 +150,14 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
         return profile with
         {
             Id = projectileId,
-            Pierce = -1,
-            Returns = true,
-            ReturnOnDistance = true,
-            IgnoreTerrainOnReturn = true,
-            PierceAllOnReturn = true,
-            ReturnOvershoot = 0,
+            CountConsumer = ProjectileCountConsumer.Primary,
+            EndEmission = null,
+            Chain = totalChains,
             TerrainBounces = bounces,
-            Range = Math.Max(range, Math.Min(1000, range * Math.Max(1, 1 + bounces))),
-            Lifetime = ProjectileRuntime.Time(lifetimeSeconds),
-            HitRule = new(ProjectileHitScope.Emission, ProjectileRepeat.Window,
-                ProjectileRuntime.Time(repeatMs / 1000d)),
+            Range = Math.Max(profile.Range, ExtendedBounceRange),
+            Lifetime = ProjectileRuntime.Time(20),
+            HitRule = new(ProjectileHitScope.Projectile, ProjectileRepeat.Interval,
+                ProjectileRuntime.Time(RepeatHitIntervalSeconds)),
             ReturnHitRule = null,
         };
     }
@@ -152,7 +166,7 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
     {
         var rebounding = settings.Rebounding;
         string mode = HasNativeBounceReset ? "native bounce reset" : "stock fallback";
-        return $"{ActiveSkillName}: base bounces={rebounding.BaseTerrainBounces}, bounces/20% qual={rebounding.BouncesPer20Quality}, range/leg={rebounding.RangePerLegCells} cells, arcane might={rebounding.ArcaneMightPct}% ({mode})";
+        return $"{ActiveSkillName}: base +proj={rebounding.BaseAdditionalProjectiles}, base chains={rebounding.BaseChains}, base bounces={rebounding.BaseTerrainBounces}, bounces/20% qual={rebounding.BouncesPer20Quality}, arcane might={rebounding.ArcaneMightPct}% ({mode})";
     }
 
     uint ResolveTerrainBounceStatKey()

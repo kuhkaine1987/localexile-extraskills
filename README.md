@@ -40,12 +40,13 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
 
 ### Spectral Throw of Rebounding (`/strebounding [level] [quality]`)
 - Server-driven **Spectral Throw** variant (100% Spectral Throw damage and level scaling, levels 1–40, usable with **any Melee Weapon**).
-- Uses a server-driven throw action (`ActionType 51`) so thrown weapons **bounce off walls and obstacles**, **pierce all enemies**, travel much further per leg (`150` cells default vs stock `~42`), and **return** through terrain to the thrower (`IgnoreTerrainOnReturn = true`).
+- Projectiles behave identically to **Spectral Shield Throw of Volley**: throws multiple primary projectiles (speed `1500`) that bounce off terrain, can **pierce**, **fork**, **chain**, **split**, and **return**, with **shotgunning enabled** (`ProjectileHitScope.Projectile`).
 - Uses **Seraph Spectral Throw** as its default (no-MTX) projectile visual and supports stock Spectral Throw MTX variants (`1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
 - Configurable settings (under **Spectral Throw of Rebounding**):
-  - **Base Terrain Bounces** (`0`–`20`, default `4`)
+  - **Base Additional Projectiles** (`0`–`20`, default `2`)
+  - **Base Chains** (`0`–`20`, default `3`)
+  - **Base Terrain Bounces** (`0`–`20`, default `3`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)
-  - **Range per Leg** (`40`–`400` cells, step `10`, default `150` cells)
   - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
 ### Kinetic Blades (`/kineticblades [level] [quality]`)

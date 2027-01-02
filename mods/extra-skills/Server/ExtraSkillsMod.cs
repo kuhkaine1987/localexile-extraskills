@@ -49,9 +49,10 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
 
     public sealed class SpectralThrowReboundingServerModel
     {
+        public int BaseAdditionalProjectiles { get; set; } = ExtraSkillsContract.ReboundingDefaultBaseAdditionalProjectiles;
+        public int BaseChains { get; set; } = ExtraSkillsContract.ReboundingDefaultBaseChains;
         public int BaseTerrainBounces { get; set; } = ExtraSkillsContract.ReboundingDefaultBaseTerrainBounces;
         public int BouncesPer20Quality { get; set; } = ExtraSkillsContract.ReboundingDefaultBouncesPer20Quality;
-        public int RangePerLegCells { get; set; } = ExtraSkillsContract.ReboundingDefaultRangePerLegCells;
         public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
@@ -202,9 +203,10 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                     frost.ChanceToFreezePct,
                     frost.ArcaneMightPct),
                 new SpectralThrowReboundingSettings(
+                    rebounding.BaseAdditionalProjectiles,
+                    rebounding.BaseChains,
                     rebounding.BaseTerrainBounces,
                     rebounding.BouncesPer20Quality,
-                    rebounding.RangePerLegCells,
                     rebounding.ArcaneMightPct),
                 new KineticBladesSettings(
                     kinetic.BaseExplosions,
@@ -253,9 +255,10 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
             },
             SpectralThrowRebounding = new SpectralThrowReboundingServerModel
             {
+                BaseAdditionalProjectiles = rebounding.BaseAdditionalProjectiles,
+                BaseChains = rebounding.BaseChains,
                 BaseTerrainBounces = rebounding.BaseTerrainBounces,
                 BouncesPer20Quality = rebounding.BouncesPer20Quality,
-                RangePerLegCells = rebounding.RangePerLegCells,
                 ArcaneMightPct = rebounding.ArcaneMightPct,
             },
             KineticBlades = new KineticBladesServerModel

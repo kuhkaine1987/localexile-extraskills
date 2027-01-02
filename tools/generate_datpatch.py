@@ -929,13 +929,14 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
     assert sg == (1829, "[369,370,371]"), f"SkillGems 209 unexpected: {sg}"
 
     stat_check = dict(
-        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 4624, 11813, 18725)").fetchall()
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (175, 501, 2858, 11813, 14506)").fetchall()
     )
     assert stat_check == {
+        175: "number_of_additional_projectiles",
         501: "base_is_projectile",
-        4624: "always_pierce",
+        2858: "projectiles_can_shotgun",
         11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
-        18725: "spectral_throw_forget_hit_list_time_override",
+        14506: "primary_projectile_chains_+",
     }, f"Unexpected stat rows: {stat_check}"
 
     proj_check = dict(
@@ -977,14 +978,6 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                     ]
                 },
             },
-            {
-                "key": "rebounding_projectiles_return",
-                "semantics": 4,
-                "isScalable": False,
-                "description": {
-                    "template": "Projectiles Return to you"
-                },
-            },
         ],
         "tables": {
             "ActiveSkills": {
@@ -996,8 +989,9 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                             "Id": "spectral_throw_rebounding",
                             "DisplayedName": "Spectral Throw of Rebounding",
                             "Description": (
-                                "Throws a spectral copy of your melee weapon that flies far further, "
-                                "pierces all enemies, bounces off walls and obstacles, and returns to you."
+                                "Throws multiple spectral copies of your melee weapon which can pierce, fork, "
+                                "chain, and return. Projectiles bounce off terrain, and multiple projectiles "
+                                "from the same attack can hit the same enemy."
                             ),
                             "ActionType": 51,
                             "ActiveSkillTypes": [0, 40, 2, 56],
@@ -1016,14 +1010,14 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "cloneFromId": "SpectralThrow",
                         "fields": {
                             "Id": "SpectralThrowRebounding",
-                            "ImplicitStats": [501, 4624],
+                            "ImplicitStats": [501, 2858],
                             "ConstantStats": [
-                                18725,
+                                175,
+                                14506,
                                 "$ref:Stats:terrain_bounces",
-                                "$ref:Stats:rebounding_projectiles_return",
                                 11813,
                             ],
-                            "ConstantStatsValues": [225, 4, 1, 150],
+                            "ConstantStatsValues": [2, 3, 3, 150],
                         },
                     }
                 ]
@@ -1114,6 +1108,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "cloneFromRow": 102,
                         "fields": {
                             "Id": "Metadata/Projectiles/SpectralThrowRebounding",
+                            "ProjectileSpeed": 1500,
                         },
                     },
                     {
@@ -1126,7 +1121,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                             "ImpactAnimationIds": [],
                             "__col10": 5,
                             "MiscAnimated": None,
-                            "ProjectileSpeed": 1000,
+                            "ProjectileSpeed": 1500,
                             "CollisionRadius": 2,
                         },
                     },
@@ -1231,13 +1226,6 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                             ]
                         },
                     },
-                    {
-                        "identifier": "rebounding_projectiles_return",
-                        "stats": ["$ref:Stats:rebounding_projectiles_return"],
-                        "description": {
-                            "template": "Projectiles Return to you"
-                        },
-                    },
                 ],
                 "filters": [
                     "$weapon_damage",
@@ -1246,6 +1234,8 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                     "$supports_damage",
                     "$supports_projectile",
                     "attack_speed_incr",
+                    "additional_projectiles_num",
+                    "primary_projectile_chain_num",
                     "active_skill_proj_speed_final",
                 ],
             }

@@ -26,14 +26,6 @@
       "description": {
         "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
       }
-    },
-    {
-      "key": "rebounding_projectiles_return",
-      "semantics": 4,
-      "isScalable": false,
-      "description": {
-        "template": "Projectiles Return to you"
-      }
     }
   ],
   "tables": {
@@ -124,7 +116,7 @@
           "fields": {
             "Id": "spectral_throw_rebounding",
             "DisplayedName": "Spectral Throw of Rebounding",
-            "Description": "Throws a spectral copy of your melee weapon that flies far further, pierces all enemies, bounces off walls and obstacles, and returns to you.",
+            "Description": "Throws multiple spectral copies of your melee weapon which can pierce, fork, chain, and return. Projectiles bounce off terrain, and multiple projectiles from the same attack can hit the same enemy.",
             "ActionType": 51,
             "ActiveSkillTypes": [
               0,
@@ -266,18 +258,18 @@
             "Id": "SpectralThrowRebounding",
             "ImplicitStats": [
               501,
-              4624
+              2858
             ],
             "ConstantStats": [
-              18725,
+              175,
+              14506,
               "$ref:Stats:terrain_bounces",
-              "$ref:Stats:rebounding_projectiles_return",
               11813
             ],
             "ConstantStatsValues": [
-              225,
-              4,
-              1,
+              2,
+              3,
+              3,
               150
             ]
           }
@@ -4165,7 +4157,8 @@
           "key": "Metadata/Projectiles/SpectralThrowRebounding",
           "cloneFromRow": 102,
           "fields": {
-            "Id": "Metadata/Projectiles/SpectralThrowRebounding"
+            "Id": "Metadata/Projectiles/SpectralThrowRebounding",
+            "ProjectileSpeed": 1500
           }
         },
         {
@@ -4180,7 +4173,7 @@
             "ImpactAnimationIds": [],
             "__col10": 5,
             "MiscAnimated": null,
-            "ProjectileSpeed": 1000,
+            "ProjectileSpeed": 1500,
             "CollisionRadius": 2
           }
         },
@@ -4825,15 +4818,6 @@
               }
             ]
           }
-        },
-        {
-          "identifier": "rebounding_projectiles_return",
-          "stats": [
-            "$ref:Stats:rebounding_projectiles_return"
-          ],
-          "description": {
-            "template": "Projectiles Return to you"
-          }
         }
       ],
       "filters": [
@@ -4843,6 +4827,8 @@
         "$supports_damage",
         "$supports_projectile",
         "attack_speed_incr",
+        "additional_projectiles_num",
+        "primary_projectile_chain_num",
         "active_skill_proj_speed_final"
       ]
     },

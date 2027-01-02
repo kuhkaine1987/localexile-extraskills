@@ -26,9 +26,10 @@ public static class ExtraSkillsContract
     public const string FrostLashChanceToFreezePctKey = "frostLash.chanceToFreezePct";
     public const string FrostLashArcaneMightPctKey = "frostLash.arcaneMightPct";
 
+    public const string ReboundingBaseAdditionalProjectilesKey = "spectralThrowRebounding.baseAdditionalProjectiles";
+    public const string ReboundingBaseChainsKey = "spectralThrowRebounding.baseChains";
     public const string ReboundingBaseTerrainBouncesKey = "spectralThrowRebounding.baseTerrainBounces";
     public const string ReboundingBouncesPer20QualityKey = "spectralThrowRebounding.bouncesPer20Quality";
-    public const string ReboundingRangePerLegCellsKey = "spectralThrowRebounding.rangePerLegCells";
     public const string ReboundingArcaneMightPctKey = "spectralThrowRebounding.arcaneMightPct";
 
     public const string KineticBladesBaseExplosionsKey = "kineticBlades.baseExplosions";
@@ -40,9 +41,6 @@ public static class ExtraSkillsContract
 
     public const int FrostLashMinFreezePct = 0;
     public const int FrostLashMaxFreezePct = 100;
-
-    public const int ReboundingMinRangeCells = 40;
-    public const int ReboundingMaxRangeCells = 400;
 
     public const int MinArcaneMightPct = 0;
     public const int MaxArcaneMightPct = 300;
@@ -61,9 +59,10 @@ public static class ExtraSkillsContract
     public const int FrostLashDefaultChainsPer20Quality = 2;
     public const int FrostLashDefaultChanceToFreezePct = 40;
 
-    public const int ReboundingDefaultBaseTerrainBounces = 4;
+    public const int ReboundingDefaultBaseAdditionalProjectiles = 2;
+    public const int ReboundingDefaultBaseChains = 3;
+    public const int ReboundingDefaultBaseTerrainBounces = 3;
     public const int ReboundingDefaultBouncesPer20Quality = 2;
-    public const int ReboundingDefaultRangePerLegCells = 150;
 
     public const int KineticBladesMinBaseExplosions = 1;
     public const int KineticBladesMaxBaseExplosions = 20;
@@ -74,8 +73,6 @@ public static class ExtraSkillsContract
 
     public static int ClampSstSetting(int value) => Math.Clamp(value, SstMinValue, SstMaxValue);
     public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
-    public static int ClampReboundingRangeCells(int value) =>
-        Math.Clamp(value, ReboundingMinRangeCells, ReboundingMaxRangeCells);
     public static int ClampArcaneMightPct(int value) =>
         Math.Clamp(value, MinArcaneMightPct, MaxArcaneMightPct);
     public static int ClampKineticBladesBaseExplosions(int value) =>
@@ -136,17 +133,19 @@ public sealed record FrostLashSettings(
 
 /// <summary>Per-skill settings for Spectral Throw of Rebounding.</summary>
 public sealed record SpectralThrowReboundingSettings(
+    int BaseAdditionalProjectiles = ExtraSkillsContract.ReboundingDefaultBaseAdditionalProjectiles,
+    int BaseChains = ExtraSkillsContract.ReboundingDefaultBaseChains,
     int BaseTerrainBounces = ExtraSkillsContract.ReboundingDefaultBaseTerrainBounces,
     int BouncesPer20Quality = ExtraSkillsContract.ReboundingDefaultBouncesPer20Quality,
-    int RangePerLegCells = ExtraSkillsContract.ReboundingDefaultRangePerLegCells,
     int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
 {
     public static SpectralThrowReboundingSettings Default { get; } = new();
 
     public SpectralThrowReboundingSettings Clamp() => new(
+        ExtraSkillsContract.ClampSstSetting(BaseAdditionalProjectiles),
+        ExtraSkillsContract.ClampSstSetting(BaseChains),
         ExtraSkillsContract.ClampSstSetting(BaseTerrainBounces),
         ExtraSkillsContract.ClampSstSetting(BouncesPer20Quality),
-        ExtraSkillsContract.ClampReboundingRangeCells(RangePerLegCells),
         ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 

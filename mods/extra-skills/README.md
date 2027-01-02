@@ -48,15 +48,16 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 
 ### Spectral Throw of Rebounding
 - Server-driven Spectral Throw variant (100% Spectral Throw damage/level scaling, levels 1–40, usable with any Melee Weapon).
-- Pierces all enemies, bounces off walls and obstacles, travels much further per leg, and returns through terrain to the thrower (`IgnoreTerrainOnReturn = true`).
+- Projectiles behave identically to **Spectral Shield Throw of Volley**: fires multiple primary projectiles (speed `1500`) that bounce off terrain, can pierce, fork, chain, split, and return, and have shotgunning enabled.
 - Uses Seraph Spectral Throw as its default (no-MTX) projectile visual and supports stock Spectral Throw MTX variants (`1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
 
 #### Settings
 | Setting | Default | Range | Description |
 |---|---:|---|---|
-| Base Terrain Bounces | `4` | `0–20` | Base wall/obstacle bounces before quality and modifiers. |
+| Base Additional Projectiles | `2` | `0–20` | Base additional primary projectiles before supports and modifiers. |
+| Base Chains | `3` | `0–20` | Base chains per projectile before modifiers. |
+| Base Terrain Bounces | `3` | `0–20` | Base wall/terrain bounces before quality and modifiers. |
 | Terrain Bounces per 20% Quality | `2` | `0–20` | Bonus bounces per 20% gem quality (linear, rounded down). |
-| Range per Leg | `150 cells` | `40–400 cells` | Travel distance per bounce leg before turning around (stock ~42 cells). |
 | Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
 ### Kinetic Blades

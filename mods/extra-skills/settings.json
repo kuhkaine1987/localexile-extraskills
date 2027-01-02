@@ -144,14 +144,32 @@
       "type": "group",
       "label": "Spectral Throw of Rebounding",
       "settings": {
+        "baseAdditionalProjectiles": {
+          "type": "integer",
+          "default": 2,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Base Additional Projectiles",
+          "description": "Base additional primary projectiles fired before supports and modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "baseChains": {
+          "type": "integer",
+          "default": 3,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Base Chains",
+          "description": "Base number of times each projectile chains between enemies before modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
         "baseTerrainBounces": {
           "type": "integer",
-          "default": 4,
+          "default": 3,
           "min": 0,
           "max": 20,
           "step": 1,
           "label": "Base Terrain Bounces",
-          "description": "Base number of times each thrown weapon bounces off walls and obstacles before quality and modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+          "description": "Base number of times each projectile bounces off walls/terrain before quality and modifiers. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         },
         "bouncesPer20Quality": {
           "type": "integer",
@@ -161,16 +179,6 @@
           "step": 1,
           "label": "Terrain Bounces per 20% Quality",
           "description": "Bonus terrain bounces granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
-        },
-        "rangePerLegCells": {
-          "type": "integer",
-          "default": 150,
-          "min": 40,
-          "max": 400,
-          "step": 10,
-          "unit": " cells",
-          "label": "Range per Leg",
-          "description": "Maximum travel distance (in cells) per bounce leg before turning around to return (stock Spectral Throw travels ~42 cells). Updates combat live; gem item hover text shows client .dat defaults."
         },
         "arcaneMightPct": {
           "type": "integer",

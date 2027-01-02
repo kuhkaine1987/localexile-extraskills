@@ -80,10 +80,12 @@ public sealed class ExtraSkillsClientMod : IClientMod
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChainsPer20QualityKey, incoming.Frost.ChainsPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashChanceToFreezePctKey, incoming.Frost.ChanceToFreezePct)
             || !HasExactInt(rawValues, ExtraSkillsContract.FrostLashArcaneMightPctKey, incoming.Frost.ArcaneMightPct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBaseAdditionalProjectilesKey, incoming.Rebounding.BaseAdditionalProjectiles)
+            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBaseChainsKey, incoming.Rebounding.BaseChains)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBaseTerrainBouncesKey, incoming.Rebounding.BaseTerrainBounces)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingBouncesPer20QualityKey, incoming.Rebounding.BouncesPer20Quality)
-            || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingRangePerLegCellsKey, incoming.Rebounding.RangePerLegCells)
             || !HasExactInt(rawValues, ExtraSkillsContract.ReboundingArcaneMightPctKey, incoming.Rebounding.ArcaneMightPct)
+            || TryGetValueIgnoreCase(rawValues, "spectralThrowRebounding.rangePerLegCells", out _)
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesBaseExplosionsKey, incoming.Kinetic.BaseExplosions)
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey, incoming.Kinetic.ExplosionsPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesArcaneMightPctKey, incoming.Kinetic.ArcaneMightPct)
@@ -101,7 +103,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
                 || string.Equals(kv.Key, ExtraSkillsContract.VolleyGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.ReboundingGroupKey, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(kv.Key, ExtraSkillsContract.KineticBladesGroupKey, StringComparison.OrdinalIgnoreCase))
+                || string.Equals(kv.Key, ExtraSkillsContract.KineticBladesGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, "spectralThrowRebounding.rangePerLegCells", StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
         }
@@ -122,9 +125,10 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.FrostLashChanceToFreezePctKey] = incoming.Frost.ChanceToFreezePct;
         updated[ExtraSkillsContract.FrostLashArcaneMightPctKey] = incoming.Frost.ArcaneMightPct;
 
+        updated[ExtraSkillsContract.ReboundingBaseAdditionalProjectilesKey] = incoming.Rebounding.BaseAdditionalProjectiles;
+        updated[ExtraSkillsContract.ReboundingBaseChainsKey] = incoming.Rebounding.BaseChains;
         updated[ExtraSkillsContract.ReboundingBaseTerrainBouncesKey] = incoming.Rebounding.BaseTerrainBounces;
         updated[ExtraSkillsContract.ReboundingBouncesPer20QualityKey] = incoming.Rebounding.BouncesPer20Quality;
-        updated[ExtraSkillsContract.ReboundingRangePerLegCellsKey] = incoming.Rebounding.RangePerLegCells;
         updated[ExtraSkillsContract.ReboundingArcaneMightPctKey] = incoming.Rebounding.ArcaneMightPct;
 
         updated[ExtraSkillsContract.KineticBladesBaseExplosionsKey] = incoming.Kinetic.BaseExplosions;
@@ -248,6 +252,18 @@ public sealed class ExtraSkillsClientMod : IClientMod
             fbf.ArcaneMightPct);
 
         var fbr = fallback.Rebounding;
+        int reboundingAddProj = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingBaseAdditionalProjectilesKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "baseAdditionalProjectiles",
+            fbr.BaseAdditionalProjectiles);
+        int reboundingChains = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.ReboundingBaseChainsKey,
+            ExtraSkillsContract.ReboundingGroupKey,
+            "baseChains",
+            fbr.BaseChains);
         int reboundingBounces = ReadGroupInt(
             rawValues,
             ExtraSkillsContract.ReboundingBaseTerrainBouncesKey,
@@ -260,12 +276,6 @@ public sealed class ExtraSkillsClientMod : IClientMod
             ExtraSkillsContract.ReboundingGroupKey,
             "bouncesPer20Quality",
             fbr.BouncesPer20Quality);
-        int reboundingRangePerLegCells = ReadGroupInt(
-            rawValues,
-            ExtraSkillsContract.ReboundingRangePerLegCellsKey,
-            ExtraSkillsContract.ReboundingGroupKey,
-            "rangePerLegCells",
-            fbr.RangePerLegCells);
         int reboundingArcaneMightPct = ReadGroupInt(
             rawValues,
             ExtraSkillsContract.ReboundingArcaneMightPctKey,
@@ -300,7 +310,7 @@ public sealed class ExtraSkillsClientMod : IClientMod
             new FrostLashSettings(
                 frostBonusChains, frostChainsPer20Quality, frostChanceToFreezePct, frostArcaneMightPct),
             new SpectralThrowReboundingSettings(
-                reboundingBounces, reboundingBouncesPer20Quality, reboundingRangePerLegCells, reboundingArcaneMightPct),
+                reboundingAddProj, reboundingChains, reboundingBounces, reboundingBouncesPer20Quality, reboundingArcaneMightPct),
             new KineticBladesSettings(
                 kineticBaseExplosions, kineticExplosionsPer20Quality, kineticArcaneMightPct)).Clamp();
     }

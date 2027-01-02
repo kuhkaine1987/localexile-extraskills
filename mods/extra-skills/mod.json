@@ -3,7 +3,7 @@
   "name": "Extra Skills",
   "description": "Adds custom skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet, Spectral Shield Throw of Volley, Frost Lash, Spectral Throw of Rebounding, and Kinetic Blades.",
   "author": "kuhkaine1987",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
@@ -189,7 +189,7 @@
     ],
     "serverHalf": {
       "id": "extra-skills",
-      "minVersion": "1.5.0",
+      "minVersion": "1.6.0",
       "supportsGracefulFallback": false,
       "channelName": "extra-skills"
     }
