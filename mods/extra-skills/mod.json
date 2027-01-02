@@ -1,9 +1,9 @@
 {
   "id": "extra-skills",
   "name": "Extra Skills",
-  "description": "Adds custom skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet, Spectral Shield Throw of Volley, Frost Lash, Spectral Throw of Rebounding, and Kinetic Blades.",
+  "description": "Adds custom skill gems to LocalExile with per-skill adjustable settings in Waypoint and the in-game Pause Menu -> Mods screen. Includes Spectral Shield Throw of Ricochet, Spectral Shield Throw of Volley, Frost Lash, Spectral Throw of Rebounding, Kinetic Blades, Lightning Strike of Kinetic, and Leap Slam of Freedom.",
   "author": "kuhkaine1987",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
@@ -185,11 +185,61 @@
         "table": "GemEffects",
         "entryId": "KineticBlades",
         "mode": "append"
+      },
+      {
+        "table": "ActiveSkills",
+        "entryId": "lightning_strike_kinetic",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffects",
+        "entryId": "LightningStrikeKinetic",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectStatSets",
+        "entryId": "LightningStrikeKinetic",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectQualityStats",
+        "entryId": "LightningStrikeKinetic",
+        "mode": "append"
+      },
+      {
+        "table": "GemEffects",
+        "entryId": "LightningStrikeKinetic",
+        "mode": "append"
+      },
+      {
+        "table": "ActiveSkills",
+        "entryId": "leap_slam_freedom",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffects",
+        "entryId": "LeapSlamFreedom",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectStatSets",
+        "entryId": "LeapSlamFreedom",
+        "mode": "append"
+      },
+      {
+        "table": "GrantedEffectQualityStats",
+        "entryId": "LeapSlamFreedom",
+        "mode": "append"
+      },
+      {
+        "table": "GemEffects",
+        "entryId": "LeapSlamFreedom",
+        "mode": "append"
       }
     ],
     "serverHalf": {
       "id": "extra-skills",
-      "minVersion": "1.6.0",
+      "minVersion": "1.7.0",
       "supportsGracefulFallback": false,
       "channelName": "extra-skills"
     }

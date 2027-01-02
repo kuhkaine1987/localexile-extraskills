@@ -72,6 +72,30 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 | Explosions per 20% Quality | `1` | `0–10` | Bonus secondary explosions per 20% gem quality (linear, rounded down). |
 | Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
 
+### Lightning Strike of Kinetic
+- Transfigured Lightning Strike variant (100% Lightning Strike damage/level scaling, levels 1–40, 50% Physical→Lightning, `-50%` final projectile hit/ailment damage, usable with any Melee Weapon).
+- Keeps Lightning Strike's melee strike, sky lightning visuals, Multistrike & Additional Strike Targets support, and stock Lightning Strike MTX (`0–5`), while its projectiles behave and look visually like **Kinetic Bolt** (zig-zag turns `5–11` by level, Fork mods convert to extra zig-zags, secondary projectiles fired on turn).
+
+#### Settings
+| Setting | Default | Range | Description |
+|---|---:|---|---|
+| Bonus Projectiles | `0` | `0–20` | Extra projectiles added on top of Lightning Strike's base `3` projectiles. |
+| Bonus Zig-Zags | `0` | `0–20` | Extra Kinetic Bolt turns added on top of gem level (`5/8/11`) and Fork conversions. |
+| Projectiles per 20% Quality | `1` | `0–10` | Bonus projectiles per 20% gem quality (linear, rounded down). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
+
+### Leap Slam of Freedom
+- Transfigured Leap Slam variant (100% Leap Slam damage/level scaling, levels 1–40, stun on full life, knockback, displacement, stock MTX).
+- Usable with **any weapon or unarmed** (`WeaponRestriction_ItemClassesKeys: []`).
+- Uses native Leap Slam jump arc with live toggleable jump range (`60` cells standard / `30` cells short Groundbreaking range), adjustable base radius, and Arcane Might.
+
+#### Settings
+| Setting | Default | Range | Description |
+|---|---:|---|---|
+| Jump Range | `60 cells` | `30 / 60 cells` | Native Leap Slam jump distance (`60` standard or `30` short). |
+| Base Area Radius | `15` | `10–35` | Base landing impact radius before AoE modifiers (`15` standard, `25` Groundbreaking). |
+| Arcane Might | `150%` | `0–300%` | Spell Damage inc/red applying to Attack Damage (matches Kinetic Blast; `0%` disables). |
+
 Changes apply **live** to combat and the character sheet/skill bar and persist in `data/mods/extra-skills.json`. Gem item hover tooltips always show static client `.datc64` default text.
 
 ## Commands
@@ -82,6 +106,8 @@ Changes apply **live** to combat and the character sheet/skill bar and persist i
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 - `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
 - `/kineticblades [level 1-40] [quality 0-23]` — Grant a Kinetic Blades gem.
+- `/lskinetic [level 1-40] [quality 0-23]` — Grant a Lightning Strike of Kinetic gem.
+- `/leapslamfreedom [level 1-40] [quality 0-23]` — Grant a Leap Slam of Freedom gem.
 
 ## Important Note
 If you previously installed the standalone **`spectral-shield-throw-ricochet`** mod, uninstall it first before installing **Extra Skills** (both mods define the same skill gem rows).

@@ -1558,6 +1558,489 @@ def build_kinetic_blades(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
+def build_lightning_strike_kinetic(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"LightningStrike", 0xC58F1A7B)
+    assert stock_hash == 1824006025, f"LightningStrike murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"LightningStrikeKinetic", 0xC58F1A7B)
+    print(f"[LS of Kinetic] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=1512 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=1523 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "LightningStrike GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "LightningStrike GESSPL levels mismatch"
+
+    kb_zigzags_rows = conn.execute(
+        "SELECT GemLevel, AdditionalStatsValues FROM GrantedEffectStatSetsPerLevel WHERE StatSet=10959 ORDER BY GemLevel"
+    ).fetchall()
+    kb_zigzags = {int(lvl): int(json.loads(vals)[0]) for lvl, vals in kb_zigzags_rows}
+    assert sorted(kb_zigzags.keys()) == list(range(1, 41)), "KineticBolt zigzag levels mismatch"
+    assert kb_zigzags[1] == 5 and kb_zigzags[20] == 8 and kb_zigzags[40] == 11, (
+        f"Unexpected KineticBolt zigzags: {kb_zigzags[1]}, {kb_zigzags[20]}, {kb_zigzags[40]}"
+    )
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=117"
+    ).fetchone()
+    assert sg == (1755, "[220,221,222]"), f"SkillGems 117 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Stats WHERE _row IN (790, 1107, 2569, 7218, 9756, 11022, 11813, 11928, 17510, 19273, 19602)"
+        ).fetchall()
+    )
+    assert stat_check == {
+        790: "show_number_of_projectiles",
+        1107: "skill_physical_damage_%_to_convert_to_lightning",
+        2569: "total_projectile_spread_angle_override",
+        7218: "active_skill_projectile_speed_+%_variation_final",
+        9756: "console_skill_dont_chase",
+        11022: "kinetic_wand_base_number_of_zig_zags",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
+        11928: "kinetic_bolt_forks_apply_to_zig_zags",
+        17510: "active_skill_hit_ailment_damage_with_projectile_+%_final",
+        19273: "base_number_of_projectiles",
+        19602: "quality_display_base_number_of_projectiles_is_gem",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    proj_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Projectiles WHERE _row IN (30, 861, 862)"
+        ).fetchall()
+    )
+    assert proj_check == {
+        30: "Metadata/Projectiles/LightningSlash",
+        861: "Metadata/Projectiles/ZigZagWandProjectile",
+        862: "Metadata/Projectiles/ZigZagSecondaryWandProjectile",
+    }, f"Unexpected Projectiles rows: {proj_check}"
+
+    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=58").fetchone()
+    assert sav_check == (58, "lightning_strike"), f"Unexpected SkillArtVariations[58]: {sav_check}"
+    pav85 = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=85").fetchone()
+    pav86 = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=86").fetchone()
+    assert pav85 == (85, "lightning_strike_projectile"), f"Unexpected ProjectilesArtVariations[85]: {pav85}"
+    assert pav86 == (86, "lightning_strike_projectile_lite"), f"Unexpected ProjectilesArtVariations[86]: {pav86}"
+
+    return {
+        "allocateDeadStat": [],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "lightning_strike_kinetic",
+                        "cloneFromId": "lightning_strike",
+                        "fields": {
+                            "Id": "lightning_strike_kinetic",
+                            "DisplayedName": "Lightning Strike of Kinetic",
+                            "Description": (
+                                "Infuses your melee weapon with electrical and kinetic energies as you swing. "
+                                "In addition to converting some of your physical damage to lightning damage, "
+                                "the strike releases kinetic bolts that rapidly change direction as they fly, "
+                                "firing secondary projectiles each time they turn."
+                            ),
+                            "ActionType": 101,
+                            "ActiveSkillTypes": [0, 40, 2, 20, 23, 19, 30, 81],
+                            "WeaponRestriction_ItemClassesKeys": [
+                                6, 7, 9, 10, 11, 12, 32, 14, 15, 16, 17, 57, 56
+                            ],
+                            "TransfigureBase": 212,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "LightningStrikeKinetic",
+                        "cloneFromId": "LightningStrike",
+                        "fields": {
+                            "Id": "LightningStrikeKinetic",
+                            "ImplicitStats": [790, 9756, 19602, 11928],
+                            "ConstantStats": [1107, 2569, 7218, 17510, 11813],
+                            "ConstantStatsValues": [50, 70, 30, -50, 150],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "LightningStrikeKinetic",
+                        "cloneFromId": "LightningStrike",
+                        "fields": {
+                            "Id": "LightningStrikeKinetic",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:lightning_strike_kinetic",
+                            "StatSet1": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "LightningStrikeKinetic",
+                        "cloneFromRow": 155,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:LightningStrikeKinetic",
+                            "StatsKeys": [19273],
+                            "StatsValuesPermille": [50],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"LightningStrikeKinetic.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"LightningStrikeKinetic.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+                            "GrantedEffects": ["$ref:GrantedEffects:LightningStrikeKinetic"],
+                            "StatInterpolations": [1, 1],
+                            "AdditionalStats": [19273, 11022],
+                            "AdditionalStatsValues": [3, kb_zigzags[lvl]],
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "LightningStrikeKinetic",
+                        "cloneFromId": "LightningStrike",
+                        "fields": {
+                            "Id": "LightningStrikeKinetic",
+                            "Name": "Lightning Strike of Kinetic",
+                            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic",
+                            "GemTags": [10, 25, 13, 5, 7, 36, 2],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 117,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:LightningStrikeKinetic"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "Projectiles": {
+                "append": [
+                    {
+                        "key": "Metadata/Projectiles/LightningStrikeKinetic",
+                        "cloneFromRow": 861,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/LightningStrikeKinetic",
+                        },
+                    },
+                    {
+                        "key": "Metadata/Projectiles/LightningStrikeKineticClientDummy",
+                        "cloneFromRow": 30,
+                        "fields": {
+                            "Id": "Metadata/Projectiles/LightningStrikeKineticClientDummy",
+                            "AOFiles": ["Metadata/Effects/InvisibleEffect.ao"],
+                            "LoopAnimationIds": [],
+                            "ImpactAnimationIds": [],
+                            "__col10": 5,
+                            "MiscAnimated": None,
+                            "ProjectileSpeed": 2000,
+                            "CollisionRadius": 1,
+                        },
+                    },
+                ]
+            },
+            "ProjectilesArtVariations": {
+                "append": [
+                    {
+                        "key": f"lightning_strike_kinetic_projectile.{variant}",
+                        "cloneFromRow": 85,
+                        "fields": {
+                            "Id": "lightning_strike_kinetic_projectile",
+                            "Variant": variant,
+                            "Projectiles": [
+                                "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+                            ],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    }
+                    for variant in [0, 1, 2, 3, 4, 5]
+                ]
+                + [
+                    {
+                        "key": f"lightning_strike_kinetic_projectile_lite.{variant}",
+                        "cloneFromRow": 86,
+                        "fields": {
+                            "Id": "lightning_strike_kinetic_projectile_lite",
+                            "Variant": variant,
+                            "Projectiles": [
+                                "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+                            ],
+                            "__col3": 3,
+                            "Stat": None,
+                        },
+                    }
+                    for variant in [0, 1, 2, 3, 4, 5]
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "lightning_strike_kinetic",
+                        "cloneFromRow": 58,
+                        "fields": {
+                            "Id": "lightning_strike_kinetic",
+                            "ProjectileArt": [
+                                "$ref:ProjectilesArtVariations:lightning_strike_kinetic_projectile.0",
+                                "$ref:ProjectilesArtVariations:lightning_strike_kinetic_projectile_lite.0",
+                            ],
+                            "ActiveSkill": ["$ref:ActiveSkills:lightning_strike_kinetic"],
+                        },
+                    }
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "lightning_strike_kinetic",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_melee",
+                    "$supports_projectile",
+                    "attack_speed_incr",
+                    "active_skill_proj_speed_final",
+                ],
+            }
+        ],
+    }
+
+
+def build_leap_slam_freedom(conn: sqlite3.Connection) -> dict[str, Any]:
+    stock_hash = murmur2(b"LeapSlam", 0xC58F1A7B)
+    assert stock_hash == 2442858200, f"LeapSlam murmur2 mismatch: {stock_hash}"
+    new_hash = murmur2(b"LeapSlamFreedom", 0xC58F1A7B)
+    print(f"[Leap Slam of Freedom] Verified Murmur2 seed 0xC58F1A7B: stock={stock_hash} new={new_hash}")
+
+    gepl_rows = conn.execute(
+        "SELECT _row, Level FROM GrantedEffectsPerLevel WHERE GrantedEffect=113 ORDER BY Level"
+    ).fetchall()
+    gesspl_rows = conn.execute(
+        "SELECT _row, GemLevel FROM GrantedEffectStatSetsPerLevel WHERE StatSet=113 ORDER BY GemLevel"
+    ).fetchall()
+    assert [r[1] for r in gepl_rows] == list(range(1, 41)), "LeapSlam GEPL levels mismatch"
+    assert [r[1] for r in gesspl_rows] == list(range(1, 41)), "LeapSlam GESSPL levels mismatch"
+
+    sg = conn.execute(
+        "SELECT BaseItemTypesKey, GemVariants FROM SkillGems WHERE _row=5"
+    ).fetchone()
+    assert sg == (1648, "[13,14,15]"), f"SkillGems 5 unexpected: {sg}"
+
+    stat_check = dict(
+        conn.execute(
+            "SELECT _row, Id FROM Stats WHERE _row IN (620, 3640, 3641, 8710, 10007, 11813, 18548)"
+        ).fetchall()
+    )
+    assert stat_check == {
+        620: "is_area_damage",
+        3640: "always_stun_enemies_that_are_on_full_life",
+        3641: "stun_duration_+%_vs_enemies_that_are_on_full_life",
+        8710: "additional_weapon_base_attack_time_ms",
+        10007: "leap_slam_always_knockback_within_range",
+        11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
+        18548: "active_skill_base_area_of_effect_radius",
+    }, f"Unexpected stat rows: {stat_check}"
+
+    sav81 = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=81").fetchone()
+    sav82 = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=82").fetchone()
+    assert sav81 == (81, "leap_slam"), f"Unexpected SkillArtVariations[81]: {sav81}"
+    assert sav82 == (82, "leap_slam_ancestral"), f"Unexpected SkillArtVariations[82]: {sav82}"
+
+    return {
+        "allocateDeadStat": [],
+        "tables": {
+            "ActiveSkills": {
+                "append": [
+                    {
+                        "key": "leap_slam_freedom",
+                        "cloneFromId": "leap_slam",
+                        "fields": {
+                            "Id": "leap_slam_freedom",
+                            "DisplayedName": "Leap Slam of Freedom",
+                            "Description": (
+                                "Jump through the air, damaging and knocking back enemies where you land. "
+                                "Enemies you would land on are pushed out of the way. "
+                                "Usable with any weapon or while unarmed."
+                            ),
+                            "ActionType": 13,
+                            "ActiveSkillTypes": [0, 7, 19, 33, 78, 91, 14],
+                            "WeaponRestriction_ItemClassesKeys": [],
+                            "TransfigureBase": 24,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectStatSets": {
+                "append": [
+                    {
+                        "key": "LeapSlamFreedom",
+                        "cloneFromId": "LeapSlam",
+                        "fields": {
+                            "Id": "LeapSlamFreedom",
+                            "ImplicitStats": [620, 3640, 10007],
+                            "ConstantStats": [8710, 18548, 11813],
+                            "ConstantStatsValues": [550, 15, 150],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffects": {
+                "append": [
+                    {
+                        "key": "LeapSlamFreedom",
+                        "cloneFromId": "LeapSlam",
+                        "fields": {
+                            "Id": "LeapSlamFreedom",
+                            "HASH32": new_hash,
+                            "ActiveSkill": "$ref:ActiveSkills:leap_slam_freedom",
+                            "StatSet1": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+                            "SkillID": 0,
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectQualityStats": {
+                "append": [
+                    {
+                        "key": "LeapSlamFreedom",
+                        "cloneFromRow": 8,
+                        "fields": {
+                            "GrantedEffectsKey": "$ref:GrantedEffects:LeapSlamFreedom",
+                            "StatsKeys": [3641],
+                            "StatsValuesPermille": [2000],
+                        },
+                    }
+                ]
+            },
+            "GrantedEffectsPerLevel": {
+                "append": [
+                    {
+                        "key": f"LeapSlamFreedom.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom",
+                        },
+                    }
+                    for row, lvl in gepl_rows
+                ]
+            },
+            "GrantedEffectStatSetsPerLevel": {
+                "append": [
+                    {
+                        "key": f"LeapSlamFreedom.{lvl}",
+                        "cloneFromRow": row,
+                        "fields": {
+                            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+                            "GrantedEffects": ["$ref:GrantedEffects:LeapSlamFreedom"],
+                        },
+                    }
+                    for row, lvl in gesspl_rows
+                ]
+            },
+            "GemEffects": {
+                "append": [
+                    {
+                        "key": "LeapSlamFreedom",
+                        "cloneFromId": "LeapSlam",
+                        "fields": {
+                            "Id": "LeapSlamFreedom",
+                            "Name": "Leap Slam of Freedom",
+                            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom",
+                            "GemTags": [9, 25, 13, 14, 7, 22, 35, 40],
+                            "ItemColor": 5,
+                        },
+                    }
+                ]
+            },
+            "SkillGems": {
+                "modify": [
+                    {
+                        "rowIndex": 5,
+                        "arrayOps": {
+                            "GemVariants": {
+                                "appendItems": ["$ref:GemEffects:LeapSlamFreedom"]
+                            }
+                        },
+                    }
+                ]
+            },
+            "SkillArtVariations": {
+                "append": [
+                    {
+                        "key": "leap_slam_freedom",
+                        "cloneFromRow": 81,
+                        "fields": {
+                            "Id": "leap_slam_freedom",
+                            "ActiveSkill": ["$ref:ActiveSkills:leap_slam_freedom"],
+                        },
+                    },
+                    {
+                        "key": "leap_slam_freedom_ancestral",
+                        "cloneFromRow": 82,
+                        "fields": {
+                            "Id": "leap_slam_freedom_ancestral",
+                            "ActiveSkill": ["$ref:ActiveSkills:leap_slam_freedom"],
+                        },
+                    },
+                ]
+            },
+        },
+        "statFilterOverrides": [
+            {
+                "skillId": "leap_slam_freedom",
+                "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+                "descriptions": [],
+                "filters": [
+                    "$weapon_damage",
+                    "$supports_all",
+                    "$supports_attack",
+                    "$supports_damage",
+                    "$supports_melee",
+                    "$supports_area",
+                    "attack_speed_incr",
+                ],
+            }
+        ],
+    }
+
+
 SkillBuilder = Callable[[sqlite3.Connection], dict[str, Any]]
 
 SKILL_BUILDERS: list[SkillBuilder] = [
@@ -1566,6 +2049,8 @@ SKILL_BUILDERS: list[SkillBuilder] = [
     build_frost_lash,
     build_spectral_throw_rebounding,
     build_kinetic_blades,
+    build_lightning_strike_kinetic,
+    build_leap_slam_freedom,
 ]
 
 

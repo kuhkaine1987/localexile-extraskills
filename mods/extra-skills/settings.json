@@ -225,6 +225,84 @@
           "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
         }
       }
+    },
+    "lightningStrikeKinetic": {
+      "type": "group",
+      "label": "Lightning Strike of Kinetic",
+      "settings": {
+        "bonusProjectiles": {
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Bonus Projectiles",
+          "description": "Extra projectiles added on top of Lightning Strike's base 3 projectiles. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "bonusZigZags": {
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Bonus Zig-Zags",
+          "description": "Extra Kinetic Bolt direction changes added on top of gem level (5 at lvl 1, 8 at lvl 20, 11 at lvl 40) and Fork conversions. Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "projectilesPer20Quality": {
+          "type": "integer",
+          "default": 1,
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Projectiles per 20% Quality",
+          "description": "Bonus projectiles granted per 20% gem quality (scales linearly with quality, rounded down). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        }
+      }
+    },
+    "leapSlamFreedom": {
+      "type": "group",
+      "label": "Leap Slam of Freedom",
+      "settings": {
+        "jumpRangeCells": {
+          "type": "integer",
+          "default": 60,
+          "min": 30,
+          "max": 60,
+          "step": 30,
+          "unit": " cells",
+          "label": "Jump Range",
+          "description": "Native Leap Slam targeting and jump range (60 cells standard Leap Slam, 30 cells short Groundbreaking range with no added base attack time skip). Values below 45 snap to 30; 45+ snap to 60. Updates live."
+        },
+        "baseRadius": {
+          "type": "integer",
+          "default": 15,
+          "min": 10,
+          "max": 35,
+          "step": 1,
+          "label": "Base Area Radius",
+          "description": "Base landing impact radius before AoE modifiers (15 matches standard Leap Slam, 25 matches Groundbreaking). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        },
+        "arcaneMightPct": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "label": "Arcane Might",
+          "description": "Percentage of increases and reductions to Spell Damage that also apply to Attack Damage from this skill (0% disables, 150% matches Kinetic Blast). Updates combat and character sheet live; gem item hover text shows client .dat defaults."
+        }
+      }
     }
   }
 }

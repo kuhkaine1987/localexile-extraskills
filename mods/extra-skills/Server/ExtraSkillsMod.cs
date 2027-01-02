@@ -63,6 +63,21 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
     }
 
+    public sealed class LightningStrikeKineticServerModel
+    {
+        public int BonusProjectiles { get; set; } = ExtraSkillsContract.LsKineticDefaultBonusProjectiles;
+        public int BonusZigZags { get; set; } = ExtraSkillsContract.LsKineticDefaultBonusZigZags;
+        public int ProjectilesPer20Quality { get; set; } = ExtraSkillsContract.LsKineticDefaultProjectilesPer20Quality;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
+    }
+
+    public sealed class LeapSlamFreedomServerModel
+    {
+        public int JumpRangeCells { get; set; } = ExtraSkillsContract.LeapSlamFreedomDefaultJumpRangeCells;
+        public int BaseRadius { get; set; } = ExtraSkillsContract.LeapSlamFreedomDefaultBaseRadius;
+        public int ArcaneMightPct { get; set; } = ExtraSkillsContract.DefaultArcaneMightPct;
+    }
+
     public sealed class ExtraSkillsServerSettingsModel
     {
         public SpectralShieldThrowRicochetServerModel SpectralShieldThrowRicochet { get; set; } = new();
@@ -70,6 +85,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         public FrostLashServerModel FrostLash { get; set; } = new();
         public SpectralThrowReboundingServerModel SpectralThrowRebounding { get; set; } = new();
         public KineticBladesServerModel KineticBlades { get; set; } = new();
+        public LightningStrikeKineticServerModel LightningStrikeKinetic { get; set; } = new();
+        public LeapSlamFreedomServerModel LeapSlamFreedom { get; set; } = new();
     }
 
     readonly IExtraSkill[] _skills =
@@ -79,6 +96,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         new FrostLashSkill(),
         new SpectralThrowReboundingSkill(),
         new KineticBladesSkill(),
+        new LightningStrikeKineticSkill(),
+        new LeapSlamFreedomSkill(),
     ];
     readonly Dictionary<string, IExtraSkill> _skillsByEffect;
     readonly ConcurrentDictionary<Player, long> _seenPlayerVersion = new();
@@ -185,6 +204,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
             var frost = model?.FrostLash ?? new();
             var rebounding = model?.SpectralThrowRebounding ?? new();
             var kinetic = model?.KineticBlades ?? new();
+            var lsKinetic = model?.LightningStrikeKinetic ?? new();
+            var leapFreedom = model?.LeapSlamFreedom ?? new();
             return new ExtraSkillsSettingsSnapshot(
                 new SpectralShieldThrowRicochetSettings(
                     sst.BaseChains,
@@ -211,7 +232,16 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 new KineticBladesSettings(
                     kinetic.BaseExplosions,
                     kinetic.ExplosionsPer20Quality,
-                    kinetic.ArcaneMightPct)).Clamp();
+                    kinetic.ArcaneMightPct),
+                new LightningStrikeKineticSettings(
+                    lsKinetic.BonusProjectiles,
+                    lsKinetic.BonusZigZags,
+                    lsKinetic.ProjectilesPer20Quality,
+                    lsKinetic.ArcaneMightPct),
+                new LeapSlamFreedomSettings(
+                    leapFreedom.JumpRangeCells,
+                    leapFreedom.BaseRadius,
+                    leapFreedom.ArcaneMightPct)).Clamp();
         }
         catch (Exception ex)
         {
@@ -229,6 +259,8 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
         var frost = snapshot.Frost;
         var rebounding = snapshot.Rebounding;
         var kinetic = snapshot.Kinetic;
+        var lsKinetic = snapshot.LsKinetic;
+        var leapFreedom = snapshot.LeapFreedom;
         return new ExtraSkillsServerSettingsModel
         {
             SpectralShieldThrowRicochet = new SpectralShieldThrowRicochetServerModel
@@ -266,6 +298,19 @@ public sealed class ExtraSkillsMod : IMod, IDisposable
                 BaseExplosions = kinetic.BaseExplosions,
                 ExplosionsPer20Quality = kinetic.ExplosionsPer20Quality,
                 ArcaneMightPct = kinetic.ArcaneMightPct,
+            },
+            LightningStrikeKinetic = new LightningStrikeKineticServerModel
+            {
+                BonusProjectiles = lsKinetic.BonusProjectiles,
+                BonusZigZags = lsKinetic.BonusZigZags,
+                ProjectilesPer20Quality = lsKinetic.ProjectilesPer20Quality,
+                ArcaneMightPct = lsKinetic.ArcaneMightPct,
+            },
+            LeapSlamFreedom = new LeapSlamFreedomServerModel
+            {
+                JumpRangeCells = leapFreedom.JumpRangeCells,
+                BaseRadius = leapFreedom.BaseRadius,
+                ArcaneMightPct = leapFreedom.ArcaneMightPct,
             },
         };
     }

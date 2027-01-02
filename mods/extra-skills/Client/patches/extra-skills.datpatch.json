@@ -172,6 +172,63 @@
             "TransfigureBase": null,
             "GrantedEffect": "KineticBlades"
           }
+        },
+        {
+          "key": "lightning_strike_kinetic",
+          "cloneFromId": "lightning_strike",
+          "fields": {
+            "Id": "lightning_strike_kinetic",
+            "DisplayedName": "Lightning Strike of Kinetic",
+            "Description": "Infuses your melee weapon with electrical and kinetic energies as you swing. In addition to converting some of your physical damage to lightning damage, the strike releases kinetic bolts that rapidly change direction as they fly, firing secondary projectiles each time they turn.",
+            "ActionType": 101,
+            "ActiveSkillTypes": [
+              0,
+              40,
+              2,
+              20,
+              23,
+              19,
+              30,
+              81
+            ],
+            "WeaponRestriction_ItemClassesKeys": [
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              32,
+              14,
+              15,
+              16,
+              17,
+              57,
+              56
+            ],
+            "TransfigureBase": 212
+          }
+        },
+        {
+          "key": "leap_slam_freedom",
+          "cloneFromId": "leap_slam",
+          "fields": {
+            "Id": "leap_slam_freedom",
+            "DisplayedName": "Leap Slam of Freedom",
+            "Description": "Jump through the air, damaging and knocking back enemies where you land. Enemies you would land on are pushed out of the way. Usable with any weapon or while unarmed.",
+            "ActionType": 13,
+            "ActiveSkillTypes": [
+              0,
+              7,
+              19,
+              33,
+              78,
+              91,
+              14
+            ],
+            "WeaponRestriction_ItemClassesKeys": [],
+            "TransfigureBase": 24
+          }
         }
       ]
     },
@@ -299,6 +356,55 @@
               3
             ]
           }
+        },
+        {
+          "key": "LightningStrikeKinetic",
+          "cloneFromId": "LightningStrike",
+          "fields": {
+            "Id": "LightningStrikeKinetic",
+            "ImplicitStats": [
+              790,
+              9756,
+              19602,
+              11928
+            ],
+            "ConstantStats": [
+              1107,
+              2569,
+              7218,
+              17510,
+              11813
+            ],
+            "ConstantStatsValues": [
+              50,
+              70,
+              30,
+              -50,
+              150
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom",
+          "cloneFromId": "LeapSlam",
+          "fields": {
+            "Id": "LeapSlamFreedom",
+            "ImplicitStats": [
+              620,
+              3640,
+              10007
+            ],
+            "ConstantStats": [
+              8710,
+              18548,
+              11813
+            ],
+            "ConstantStatsValues": [
+              550,
+              15,
+              150
+            ]
+          }
         }
       ]
     },
@@ -352,6 +458,27 @@
             "HASH32": 1221597169,
             "ActiveSkill": "$ref:ActiveSkills:kinetic_blades",
             "StatSet1": "$ref:GrantedEffectStatSets:KineticBlades"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic",
+          "cloneFromId": "LightningStrike",
+          "fields": {
+            "Id": "LightningStrikeKinetic",
+            "HASH32": 2496573584,
+            "ActiveSkill": "$ref:ActiveSkills:lightning_strike_kinetic",
+            "StatSet1": "$ref:GrantedEffectStatSets:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom",
+          "cloneFromId": "LeapSlam",
+          "fields": {
+            "Id": "LeapSlamFreedom",
+            "HASH32": 4220292347,
+            "ActiveSkill": "$ref:ActiveSkills:leap_slam_freedom",
+            "StatSet1": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "SkillID": 0
           }
         }
       ]
@@ -420,6 +547,32 @@
             ],
             "StatsValuesPermille": [
               50
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic",
+          "cloneFromRow": 155,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:LightningStrikeKinetic",
+            "StatsKeys": [
+              19273
+            ],
+            "StatsValuesPermille": [
+              50
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom",
+          "cloneFromRow": 8,
+          "fields": {
+            "GrantedEffectsKey": "$ref:GrantedEffects:LeapSlamFreedom",
+            "StatsKeys": [
+              3641
+            ],
+            "StatsValuesPermille": [
+              2000
             ]
           }
         }
@@ -1825,6 +1978,566 @@
           "cloneFromRow": 35096,
           "fields": {
             "GrantedEffect": "$ref:GrantedEffects:KineticBlades"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.1",
+          "cloneFromRow": 14757,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.2",
+          "cloneFromRow": 14758,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.3",
+          "cloneFromRow": 14759,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.4",
+          "cloneFromRow": 14760,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.5",
+          "cloneFromRow": 14761,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.6",
+          "cloneFromRow": 14762,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.7",
+          "cloneFromRow": 14763,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.8",
+          "cloneFromRow": 14764,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.9",
+          "cloneFromRow": 14765,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.10",
+          "cloneFromRow": 14766,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.11",
+          "cloneFromRow": 14767,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.12",
+          "cloneFromRow": 14768,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.13",
+          "cloneFromRow": 14769,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.14",
+          "cloneFromRow": 14770,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.15",
+          "cloneFromRow": 14771,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.16",
+          "cloneFromRow": 14772,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.17",
+          "cloneFromRow": 14773,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.18",
+          "cloneFromRow": 14774,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.19",
+          "cloneFromRow": 14775,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.20",
+          "cloneFromRow": 14776,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.21",
+          "cloneFromRow": 14777,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.22",
+          "cloneFromRow": 14778,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.23",
+          "cloneFromRow": 14779,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.24",
+          "cloneFromRow": 14780,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.25",
+          "cloneFromRow": 14781,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.26",
+          "cloneFromRow": 14782,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.27",
+          "cloneFromRow": 14783,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.28",
+          "cloneFromRow": 14784,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.29",
+          "cloneFromRow": 14785,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.30",
+          "cloneFromRow": 14786,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.31",
+          "cloneFromRow": 14787,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.32",
+          "cloneFromRow": 14788,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.33",
+          "cloneFromRow": 14789,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.34",
+          "cloneFromRow": 14790,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.35",
+          "cloneFromRow": 14791,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.36",
+          "cloneFromRow": 14792,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.37",
+          "cloneFromRow": 14793,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.38",
+          "cloneFromRow": 14794,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.39",
+          "cloneFromRow": 14795,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.40",
+          "cloneFromRow": 14796,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.1",
+          "cloneFromRow": 1571,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.2",
+          "cloneFromRow": 1572,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.3",
+          "cloneFromRow": 1573,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.4",
+          "cloneFromRow": 1574,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.5",
+          "cloneFromRow": 1575,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.6",
+          "cloneFromRow": 1576,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.7",
+          "cloneFromRow": 1577,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.8",
+          "cloneFromRow": 1578,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.9",
+          "cloneFromRow": 1579,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.10",
+          "cloneFromRow": 1580,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.11",
+          "cloneFromRow": 1581,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.12",
+          "cloneFromRow": 1582,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.13",
+          "cloneFromRow": 1583,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.14",
+          "cloneFromRow": 1584,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.15",
+          "cloneFromRow": 1585,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.16",
+          "cloneFromRow": 1586,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.17",
+          "cloneFromRow": 1587,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.18",
+          "cloneFromRow": 1588,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.19",
+          "cloneFromRow": 1589,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.20",
+          "cloneFromRow": 1590,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.21",
+          "cloneFromRow": 1591,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.22",
+          "cloneFromRow": 1592,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.23",
+          "cloneFromRow": 1593,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.24",
+          "cloneFromRow": 1594,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.25",
+          "cloneFromRow": 1595,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.26",
+          "cloneFromRow": 1596,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.27",
+          "cloneFromRow": 1597,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.28",
+          "cloneFromRow": 1598,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.29",
+          "cloneFromRow": 1599,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.30",
+          "cloneFromRow": 1600,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.31",
+          "cloneFromRow": 1601,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.32",
+          "cloneFromRow": 1602,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.33",
+          "cloneFromRow": 1603,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.34",
+          "cloneFromRow": 1604,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.35",
+          "cloneFromRow": 1605,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.36",
+          "cloneFromRow": 1606,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.37",
+          "cloneFromRow": 1607,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.38",
+          "cloneFromRow": 1608,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.39",
+          "cloneFromRow": 1609,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.40",
+          "cloneFromRow": 1610,
+          "fields": {
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom"
           }
         }
       ]
@@ -3990,6 +4703,1286 @@
               "$ref:GrantedEffects:KineticBlades"
             ]
           }
+        },
+        {
+          "key": "LightningStrikeKinetic.1",
+          "cloneFromRow": 14630,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.2",
+          "cloneFromRow": 14631,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.3",
+          "cloneFromRow": 14632,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.4",
+          "cloneFromRow": 14633,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.5",
+          "cloneFromRow": 14634,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.6",
+          "cloneFromRow": 14635,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.7",
+          "cloneFromRow": 14636,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.8",
+          "cloneFromRow": 14637,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.9",
+          "cloneFromRow": 14638,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.10",
+          "cloneFromRow": 14639,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.11",
+          "cloneFromRow": 14640,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.12",
+          "cloneFromRow": 14641,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.13",
+          "cloneFromRow": 14642,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.14",
+          "cloneFromRow": 14643,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.15",
+          "cloneFromRow": 14644,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.16",
+          "cloneFromRow": 14645,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.17",
+          "cloneFromRow": 14646,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.18",
+          "cloneFromRow": 14647,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.19",
+          "cloneFromRow": 14648,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.20",
+          "cloneFromRow": 14649,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.21",
+          "cloneFromRow": 14650,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.22",
+          "cloneFromRow": 14651,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.23",
+          "cloneFromRow": 14652,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.24",
+          "cloneFromRow": 14653,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.25",
+          "cloneFromRow": 14654,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.26",
+          "cloneFromRow": 14655,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.27",
+          "cloneFromRow": 14656,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.28",
+          "cloneFromRow": 14657,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.29",
+          "cloneFromRow": 14658,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.30",
+          "cloneFromRow": 14659,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.31",
+          "cloneFromRow": 14660,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.32",
+          "cloneFromRow": 14661,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.33",
+          "cloneFromRow": 14662,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.34",
+          "cloneFromRow": 14663,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.35",
+          "cloneFromRow": 14664,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.36",
+          "cloneFromRow": 14665,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.37",
+          "cloneFromRow": 14666,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.38",
+          "cloneFromRow": 14667,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.39",
+          "cloneFromRow": 14668,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "key": "LightningStrikeKinetic.40",
+          "cloneFromRow": 14669,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LightningStrikeKinetic",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LightningStrikeKinetic"
+            ],
+            "StatInterpolations": [
+              1,
+              1
+            ],
+            "AdditionalStats": [
+              19273,
+              11022
+            ],
+            "AdditionalStatsValues": [
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.1",
+          "cloneFromRow": 1558,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.2",
+          "cloneFromRow": 1559,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.3",
+          "cloneFromRow": 1560,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.4",
+          "cloneFromRow": 1561,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.5",
+          "cloneFromRow": 1562,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.6",
+          "cloneFromRow": 1563,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.7",
+          "cloneFromRow": 1564,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.8",
+          "cloneFromRow": 1565,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.9",
+          "cloneFromRow": 1566,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.10",
+          "cloneFromRow": 1567,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.11",
+          "cloneFromRow": 1568,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.12",
+          "cloneFromRow": 1569,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.13",
+          "cloneFromRow": 1570,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.14",
+          "cloneFromRow": 1571,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.15",
+          "cloneFromRow": 1572,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.16",
+          "cloneFromRow": 1573,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.17",
+          "cloneFromRow": 1574,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.18",
+          "cloneFromRow": 1575,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.19",
+          "cloneFromRow": 1576,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.20",
+          "cloneFromRow": 1577,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.21",
+          "cloneFromRow": 1578,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.22",
+          "cloneFromRow": 1579,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.23",
+          "cloneFromRow": 1580,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.24",
+          "cloneFromRow": 1581,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.25",
+          "cloneFromRow": 1582,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.26",
+          "cloneFromRow": 1583,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.27",
+          "cloneFromRow": 1584,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.28",
+          "cloneFromRow": 1585,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.29",
+          "cloneFromRow": 1586,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.30",
+          "cloneFromRow": 1587,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.31",
+          "cloneFromRow": 1588,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.32",
+          "cloneFromRow": 1589,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.33",
+          "cloneFromRow": 1590,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.34",
+          "cloneFromRow": 1591,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.35",
+          "cloneFromRow": 1592,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.36",
+          "cloneFromRow": 1593,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.37",
+          "cloneFromRow": 1594,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.38",
+          "cloneFromRow": 1595,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.39",
+          "cloneFromRow": 1596,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
+        },
+        {
+          "key": "LeapSlamFreedom.40",
+          "cloneFromRow": 1597,
+          "fields": {
+            "StatSet": "$ref:GrantedEffectStatSets:LeapSlamFreedom",
+            "GrantedEffects": [
+              "$ref:GrantedEffects:LeapSlamFreedom"
+            ]
+          }
         }
       ]
     },
@@ -4079,6 +6072,45 @@
             ],
             "ItemColor": 5
           }
+        },
+        {
+          "key": "LightningStrikeKinetic",
+          "cloneFromId": "LightningStrike",
+          "fields": {
+            "Id": "LightningStrikeKinetic",
+            "Name": "Lightning Strike of Kinetic",
+            "GrantedEffect": "$ref:GrantedEffects:LightningStrikeKinetic",
+            "GemTags": [
+              10,
+              25,
+              13,
+              5,
+              7,
+              36,
+              2
+            ],
+            "ItemColor": 5
+          }
+        },
+        {
+          "key": "LeapSlamFreedom",
+          "cloneFromId": "LeapSlam",
+          "fields": {
+            "Id": "LeapSlamFreedom",
+            "Name": "Leap Slam of Freedom",
+            "GrantedEffect": "$ref:GrantedEffects:LeapSlamFreedom",
+            "GemTags": [
+              9,
+              25,
+              13,
+              14,
+              7,
+              22,
+              35,
+              40
+            ],
+            "ItemColor": 5
+          }
         }
       ]
     },
@@ -4111,6 +6143,26 @@
             "GemVariants": {
               "appendItems": [
                 "$ref:GemEffects:SpectralThrowRebounding"
+              ]
+            }
+          }
+        },
+        {
+          "rowIndex": 117,
+          "arrayOps": {
+            "GemVariants": {
+              "appendItems": [
+                "$ref:GemEffects:LightningStrikeKinetic"
+              ]
+            }
+          }
+        },
+        {
+          "rowIndex": 5,
+          "arrayOps": {
+            "GemVariants": {
+              "appendItems": [
+                "$ref:GemEffects:LeapSlamFreedom"
               ]
             }
           }
@@ -4198,6 +6250,29 @@
             "MiscAnimated": null,
             "ProjectileSpeed": 3260,
             "CollisionRadius": 2
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/LightningStrikeKinetic",
+          "cloneFromRow": 861,
+          "fields": {
+            "Id": "Metadata/Projectiles/LightningStrikeKinetic"
+          }
+        },
+        {
+          "key": "Metadata/Projectiles/LightningStrikeKineticClientDummy",
+          "cloneFromRow": 30,
+          "fields": {
+            "Id": "Metadata/Projectiles/LightningStrikeKineticClientDummy",
+            "AOFiles": [
+              "Metadata/Effects/InvisibleEffect.ao"
+            ],
+            "LoopAnimationIds": [],
+            "ImpactAnimationIds": [],
+            "__col10": 5,
+            "MiscAnimated": null,
+            "ProjectileSpeed": 2000,
+            "CollisionRadius": 1
           }
         }
       ]
@@ -4463,6 +6538,162 @@
             "__col3": 3,
             "Stat": null
           }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.0",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 0,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.1",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 1,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.2",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 2,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.3",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 3,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.4",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 4,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile.5",
+          "cloneFromRow": 85,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile",
+            "Variant": 5,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.0",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 0,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.1",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 1,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.2",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 2,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.3",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 3,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.4",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 4,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
+        },
+        {
+          "key": "lightning_strike_kinetic_projectile_lite.5",
+          "cloneFromRow": 86,
+          "fields": {
+            "Id": "lightning_strike_kinetic_projectile_lite",
+            "Variant": 5,
+            "Projectiles": [
+              "$ref:Projectiles:Metadata/Projectiles/LightningStrikeKineticClientDummy"
+            ],
+            "__col3": 3,
+            "Stat": null
+          }
         }
       ]
     },
@@ -4673,6 +6904,40 @@
               "$ref:ActiveSkills:kinetic_blades"
             ]
           }
+        },
+        {
+          "key": "lightning_strike_kinetic",
+          "cloneFromRow": 58,
+          "fields": {
+            "Id": "lightning_strike_kinetic",
+            "ProjectileArt": [
+              "$ref:ProjectilesArtVariations:lightning_strike_kinetic_projectile.0",
+              "$ref:ProjectilesArtVariations:lightning_strike_kinetic_projectile_lite.0"
+            ],
+            "ActiveSkill": [
+              "$ref:ActiveSkills:lightning_strike_kinetic"
+            ]
+          }
+        },
+        {
+          "key": "leap_slam_freedom",
+          "cloneFromRow": 81,
+          "fields": {
+            "Id": "leap_slam_freedom",
+            "ActiveSkill": [
+              "$ref:ActiveSkills:leap_slam_freedom"
+            ]
+          }
+        },
+        {
+          "key": "leap_slam_freedom_ancestral",
+          "cloneFromRow": 82,
+          "fields": {
+            "Id": "leap_slam_freedom_ancestral",
+            "ActiveSkill": [
+              "$ref:ActiveSkills:leap_slam_freedom"
+            ]
+          }
         }
       ]
     },
@@ -4845,6 +7110,35 @@
         "$supports_area",
         "attack_speed_incr",
         "active_skill_proj_speed_final"
+      ]
+    },
+    {
+      "skillId": "lightning_strike_kinetic",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_melee",
+        "$supports_projectile",
+        "attack_speed_incr",
+        "active_skill_proj_speed_final"
+      ]
+    },
+    {
+      "skillId": "leap_slam_freedom",
+      "parent": "Metadata/StatDescriptions/skill_stat_descriptions.txt",
+      "descriptions": [],
+      "filters": [
+        "$weapon_damage",
+        "$supports_all",
+        "$supports_attack",
+        "$supports_damage",
+        "$supports_melee",
+        "$supports_area",
+        "attack_speed_incr"
       ]
     }
   ]

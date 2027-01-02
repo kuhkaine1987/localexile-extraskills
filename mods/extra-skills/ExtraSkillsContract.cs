@@ -9,6 +9,8 @@ public static class ExtraSkillsContract
     public const string FrostLashGroupKey = "frostLash";
     public const string ReboundingGroupKey = "spectralThrowRebounding";
     public const string KineticBladesGroupKey = "kineticBlades";
+    public const string LightningStrikeKineticGroupKey = "lightningStrikeKinetic";
+    public const string LeapSlamFreedomGroupKey = "leapSlamFreedom";
 
     public const string SstBaseChainsKey = "spectralShieldThrowRicochet.baseChains";
     public const string SstBaseTerrainBouncesKey = "spectralShieldThrowRicochet.baseTerrainBounces";
@@ -35,6 +37,15 @@ public static class ExtraSkillsContract
     public const string KineticBladesBaseExplosionsKey = "kineticBlades.baseExplosions";
     public const string KineticBladesExplosionsPer20QualityKey = "kineticBlades.explosionsPer20Quality";
     public const string KineticBladesArcaneMightPctKey = "kineticBlades.arcaneMightPct";
+
+    public const string LsKineticBonusProjectilesKey = "lightningStrikeKinetic.bonusProjectiles";
+    public const string LsKineticBonusZigZagsKey = "lightningStrikeKinetic.bonusZigZags";
+    public const string LsKineticProjectilesPer20QualityKey = "lightningStrikeKinetic.projectilesPer20Quality";
+    public const string LsKineticArcaneMightPctKey = "lightningStrikeKinetic.arcaneMightPct";
+
+    public const string LeapSlamFreedomJumpRangeCellsKey = "leapSlamFreedom.jumpRangeCells";
+    public const string LeapSlamFreedomBaseRadiusKey = "leapSlamFreedom.baseRadius";
+    public const string LeapSlamFreedomArcaneMightPctKey = "leapSlamFreedom.arcaneMightPct";
 
     public const int SstMinValue = 0;
     public const int SstMaxValue = 20;
@@ -71,6 +82,17 @@ public static class ExtraSkillsContract
     public const int KineticBladesDefaultBaseExplosions = 3;
     public const int KineticBladesDefaultExplosionsPer20Quality = 1;
 
+    public const int LsKineticMinProjectilesPer20Quality = 0;
+    public const int LsKineticMaxProjectilesPer20Quality = 10;
+    public const int LsKineticDefaultBonusProjectiles = 0;
+    public const int LsKineticDefaultBonusZigZags = 0;
+    public const int LsKineticDefaultProjectilesPer20Quality = 1;
+
+    public const int LeapSlamFreedomDefaultJumpRangeCells = 60;
+    public const int LeapSlamFreedomMinBaseRadius = 10;
+    public const int LeapSlamFreedomMaxBaseRadius = 35;
+    public const int LeapSlamFreedomDefaultBaseRadius = 15;
+
     public static int ClampSstSetting(int value) => Math.Clamp(value, SstMinValue, SstMaxValue);
     public static int ClampFreezePct(int value) => Math.Clamp(value, FrostLashMinFreezePct, FrostLashMaxFreezePct);
     public static int ClampArcaneMightPct(int value) =>
@@ -79,6 +101,11 @@ public static class ExtraSkillsContract
         Math.Clamp(value, KineticBladesMinBaseExplosions, KineticBladesMaxBaseExplosions);
     public static int ClampKineticBladesExplosionsPer20Quality(int value) =>
         Math.Clamp(value, KineticBladesMinExplosionsPer20Quality, KineticBladesMaxExplosionsPer20Quality);
+    public static int ClampLsKineticProjectilesPer20Quality(int value) =>
+        Math.Clamp(value, LsKineticMinProjectilesPer20Quality, LsKineticMaxProjectilesPer20Quality);
+    public static int ClampLeapSlamRangeCells(int value) => value < 45 ? 30 : 60;
+    public static int ClampLeapSlamBaseRadius(int value) =>
+        Math.Clamp(value, LeapSlamFreedomMinBaseRadius, LeapSlamFreedomMaxBaseRadius);
 }
 
 /// <summary>Per-skill settings for Spectral Shield Throw of Ricochet.</summary>
@@ -163,20 +190,54 @@ public sealed record KineticBladesSettings(
         ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
 }
 
+/// <summary>Per-skill settings for Lightning Strike of Kinetic.</summary>
+public sealed record LightningStrikeKineticSettings(
+    int BonusProjectiles = ExtraSkillsContract.LsKineticDefaultBonusProjectiles,
+    int BonusZigZags = ExtraSkillsContract.LsKineticDefaultBonusZigZags,
+    int ProjectilesPer20Quality = ExtraSkillsContract.LsKineticDefaultProjectilesPer20Quality,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
+{
+    public static LightningStrikeKineticSettings Default { get; } = new();
+
+    public LightningStrikeKineticSettings Clamp() => new(
+        ExtraSkillsContract.ClampSstSetting(BonusProjectiles),
+        ExtraSkillsContract.ClampSstSetting(BonusZigZags),
+        ExtraSkillsContract.ClampLsKineticProjectilesPer20Quality(ProjectilesPer20Quality),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
+}
+
+/// <summary>Per-skill settings for Leap Slam of Freedom.</summary>
+public sealed record LeapSlamFreedomSettings(
+    int JumpRangeCells = ExtraSkillsContract.LeapSlamFreedomDefaultJumpRangeCells,
+    int BaseRadius = ExtraSkillsContract.LeapSlamFreedomDefaultBaseRadius,
+    int ArcaneMightPct = ExtraSkillsContract.DefaultArcaneMightPct)
+{
+    public static LeapSlamFreedomSettings Default { get; } = new();
+
+    public LeapSlamFreedomSettings Clamp() => new(
+        ExtraSkillsContract.ClampLeapSlamRangeCells(JumpRangeCells),
+        ExtraSkillsContract.ClampLeapSlamBaseRadius(BaseRadius),
+        ExtraSkillsContract.ClampArcaneMightPct(ArcaneMightPct));
+}
+
 /// <summary>Snapshot of all Extra Skills settings shared between server and client.</summary>
 public sealed record ExtraSkillsSettingsSnapshot(
     SpectralShieldThrowRicochetSettings? SpectralShieldThrowRicochet = null,
     SpectralShieldThrowVolleySettings? SpectralShieldThrowVolley = null,
     FrostLashSettings? FrostLash = null,
     SpectralThrowReboundingSettings? SpectralThrowRebounding = null,
-    KineticBladesSettings? KineticBlades = null)
+    KineticBladesSettings? KineticBlades = null,
+    LightningStrikeKineticSettings? LightningStrikeKinetic = null,
+    LeapSlamFreedomSettings? LeapSlamFreedom = null)
 {
     public static ExtraSkillsSettingsSnapshot Default { get; } = new(
         SpectralShieldThrowRicochetSettings.Default,
         SpectralShieldThrowVolleySettings.Default,
         FrostLashSettings.Default,
         SpectralThrowReboundingSettings.Default,
-        KineticBladesSettings.Default);
+        KineticBladesSettings.Default,
+        LightningStrikeKineticSettings.Default,
+        LeapSlamFreedomSettings.Default);
 
     public SpectralShieldThrowRicochetSettings Sst =>
         (SpectralShieldThrowRicochet ?? SpectralShieldThrowRicochetSettings.Default).Clamp();
@@ -193,7 +254,13 @@ public sealed record ExtraSkillsSettingsSnapshot(
     public KineticBladesSettings Kinetic =>
         (KineticBlades ?? KineticBladesSettings.Default).Clamp();
 
-    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost, Rebounding, Kinetic);
+    public LightningStrikeKineticSettings LsKinetic =>
+        (LightningStrikeKinetic ?? LightningStrikeKineticSettings.Default).Clamp();
+
+    public LeapSlamFreedomSettings LeapFreedom =>
+        (LeapSlamFreedom ?? LeapSlamFreedomSettings.Default).Clamp();
+
+    public ExtraSkillsSettingsSnapshot Clamp() => new(Sst, Volley, Frost, Rebounding, Kinetic, LsKinetic, LeapFreedom);
 }
 
 /// <summary>Server → Client authoritative sync of current Extra Skills settings.</summary>

@@ -89,6 +89,13 @@ public sealed class ExtraSkillsClientMod : IClientMod
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesBaseExplosionsKey, incoming.Kinetic.BaseExplosions)
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey, incoming.Kinetic.ExplosionsPer20Quality)
             || !HasExactInt(rawValues, ExtraSkillsContract.KineticBladesArcaneMightPctKey, incoming.Kinetic.ArcaneMightPct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LsKineticBonusProjectilesKey, incoming.LsKinetic.BonusProjectiles)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LsKineticBonusZigZagsKey, incoming.LsKinetic.BonusZigZags)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LsKineticProjectilesPer20QualityKey, incoming.LsKinetic.ProjectilesPer20Quality)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LsKineticArcaneMightPctKey, incoming.LsKinetic.ArcaneMightPct)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LeapSlamFreedomJumpRangeCellsKey, incoming.LeapFreedom.JumpRangeCells)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LeapSlamFreedomBaseRadiusKey, incoming.LeapFreedom.BaseRadius)
+            || !HasExactInt(rawValues, ExtraSkillsContract.LeapSlamFreedomArcaneMightPctKey, incoming.LeapFreedom.ArcaneMightPct)
             || current != incoming;
 
         if (!needsWrite)
@@ -104,6 +111,8 @@ public sealed class ExtraSkillsClientMod : IClientMod
                 || string.Equals(kv.Key, ExtraSkillsContract.FrostLashGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.ReboundingGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, ExtraSkillsContract.KineticBladesGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.LightningStrikeKineticGroupKey, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kv.Key, ExtraSkillsContract.LeapSlamFreedomGroupKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kv.Key, "spectralThrowRebounding.rangePerLegCells", StringComparison.OrdinalIgnoreCase))
                 continue;
             updated[kv.Key] = kv.Value;
@@ -134,6 +143,15 @@ public sealed class ExtraSkillsClientMod : IClientMod
         updated[ExtraSkillsContract.KineticBladesBaseExplosionsKey] = incoming.Kinetic.BaseExplosions;
         updated[ExtraSkillsContract.KineticBladesExplosionsPer20QualityKey] = incoming.Kinetic.ExplosionsPer20Quality;
         updated[ExtraSkillsContract.KineticBladesArcaneMightPctKey] = incoming.Kinetic.ArcaneMightPct;
+
+        updated[ExtraSkillsContract.LsKineticBonusProjectilesKey] = incoming.LsKinetic.BonusProjectiles;
+        updated[ExtraSkillsContract.LsKineticBonusZigZagsKey] = incoming.LsKinetic.BonusZigZags;
+        updated[ExtraSkillsContract.LsKineticProjectilesPer20QualityKey] = incoming.LsKinetic.ProjectilesPer20Quality;
+        updated[ExtraSkillsContract.LsKineticArcaneMightPctKey] = incoming.LsKinetic.ArcaneMightPct;
+
+        updated[ExtraSkillsContract.LeapSlamFreedomJumpRangeCellsKey] = incoming.LeapFreedom.JumpRangeCells;
+        updated[ExtraSkillsContract.LeapSlamFreedomBaseRadiusKey] = incoming.LeapFreedom.BaseRadius;
+        updated[ExtraSkillsContract.LeapSlamFreedomArcaneMightPctKey] = incoming.LeapFreedom.ArcaneMightPct;
 
         _suppressSettingsChanged = true;
         try
@@ -303,6 +321,52 @@ public sealed class ExtraSkillsClientMod : IClientMod
             "arcaneMightPct",
             fbk.ArcaneMightPct);
 
+        var fbl = fallback.LsKinetic;
+        int lsBonusProjectiles = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LsKineticBonusProjectilesKey,
+            ExtraSkillsContract.LightningStrikeKineticGroupKey,
+            "bonusProjectiles",
+            fbl.BonusProjectiles);
+        int lsBonusZigZags = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LsKineticBonusZigZagsKey,
+            ExtraSkillsContract.LightningStrikeKineticGroupKey,
+            "bonusZigZags",
+            fbl.BonusZigZags);
+        int lsProjectilesPer20Quality = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LsKineticProjectilesPer20QualityKey,
+            ExtraSkillsContract.LightningStrikeKineticGroupKey,
+            "projectilesPer20Quality",
+            fbl.ProjectilesPer20Quality);
+        int lsArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LsKineticArcaneMightPctKey,
+            ExtraSkillsContract.LightningStrikeKineticGroupKey,
+            "arcaneMightPct",
+            fbl.ArcaneMightPct);
+
+        var fblf = fallback.LeapFreedom;
+        int leapJumpRange = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LeapSlamFreedomJumpRangeCellsKey,
+            ExtraSkillsContract.LeapSlamFreedomGroupKey,
+            "jumpRangeCells",
+            fblf.JumpRangeCells);
+        int leapBaseRadius = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LeapSlamFreedomBaseRadiusKey,
+            ExtraSkillsContract.LeapSlamFreedomGroupKey,
+            "baseRadius",
+            fblf.BaseRadius);
+        int leapArcaneMightPct = ReadGroupInt(
+            rawValues,
+            ExtraSkillsContract.LeapSlamFreedomArcaneMightPctKey,
+            ExtraSkillsContract.LeapSlamFreedomGroupKey,
+            "arcaneMightPct",
+            fblf.ArcaneMightPct);
+
         return new ExtraSkillsSettingsSnapshot(
             new SpectralShieldThrowRicochetSettings(baseChains, baseBounces, bouncesPer20Quality, sstArcaneMightPct),
             new SpectralShieldThrowVolleySettings(
@@ -312,7 +376,11 @@ public sealed class ExtraSkillsClientMod : IClientMod
             new SpectralThrowReboundingSettings(
                 reboundingAddProj, reboundingChains, reboundingBounces, reboundingBouncesPer20Quality, reboundingArcaneMightPct),
             new KineticBladesSettings(
-                kineticBaseExplosions, kineticExplosionsPer20Quality, kineticArcaneMightPct)).Clamp();
+                kineticBaseExplosions, kineticExplosionsPer20Quality, kineticArcaneMightPct),
+            new LightningStrikeKineticSettings(
+                lsBonusProjectiles, lsBonusZigZags, lsProjectilesPer20Quality, lsArcaneMightPct),
+            new LeapSlamFreedomSettings(
+                leapJumpRange, leapBaseRadius, leapArcaneMightPct)).Clamp();
     }
 
     private static bool HasExactInt(IReadOnlyDictionary<string, object?> rawValues, string dottedKey, int expected) =>

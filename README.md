@@ -58,6 +58,24 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
   - **Explosions per 20% Quality** (`0`–`10`, default `1`; scales linearly with gem quality, rounded down)
   - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
 
+### Lightning Strike of Kinetic (`/lskinetic [level] [quality]`)
+- Transfigured **Lightning Strike** variant (100% Lightning Strike damage and level scaling, levels 1–40, **50% Physical → Lightning**, `-50%` final projectile hit/ailment damage, usable with **any Melee Weapon**).
+- Retains Lightning Strike's **melee strike**, sky lightning visuals, **Multistrike** & **Additional Strike Targets** support, and stock Lightning Strike MTX (`0`–`5`), while its projectiles behave and look visually like **Kinetic Bolt** (`ZigZagWandProjectile` + `ZigZagSecondaryWandProjectile`, zig-zag turns `5` at lvl 1 / `8` at lvl 20 / `11` at lvl 40, Fork modifiers convert to zig-zags).
+- Configurable settings (under **Lightning Strike of Kinetic**):
+  - **Bonus Projectiles** (`0`–`20`, default `0`; added on top of base `3` projectiles)
+  - **Bonus Zig-Zags** (`0`–`20`, default `0`; added on top of gem level's `5/8/11` turns and Fork conversions)
+  - **Projectiles per 20% Quality** (`0`–`10`, default `1`; scales linearly with gem quality, rounded down)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
+
+### Leap Slam of Freedom (`/leapslamfreedom [level] [quality]`)
+- Transfigured **Leap Slam** variant (100% Leap Slam damage and level scaling, levels 1–40, stun on full life, knockback, displacement, stock MTX).
+- Usable with **any weapon or while unarmed** (no weapon class restrictions).
+- Preserves the exact native Leap Slam jump arc (`ActionType 13`) with live toggleable range between native `60` cells (standard) and `30` cells (short Groundbreaking range).
+- Configurable settings (under **Leap Slam of Freedom**):
+  - **Jump Range** (`30` or `60` cells, step `30`, default `60`)
+  - **Base Area Radius** (`10`–`35`, default `15`)
+  - **Arcane Might** (`0%`–`300%`, step `10`, default `150%`; matches Kinetic Blast)
+
 Both Spectral Shield Throw skills and Spectral Throw of Rebounding automatically detect native `RefreshRangeOnTerrainBounce` / `ResetHitsOnTerrainBounce` support on `ProjectileProfile` (merged in PR #2818), and fall back cleanly on older stock builds.
 
 > **Note:** Adjusting settings updates **combat behavior** and the **character sheet / skill bar** live and syncs between Waypoint (`data/mods/extra-skills.json`) and the in-game **Pause Menu → Mods** screen. The **gem item hover tooltip** displays static client `.datc64` default values.
@@ -75,6 +93,8 @@ Both mods define the `SpectralShieldThrowRicochet` skill rows. **Uninstall `spec
 - `/frostlash [level 1-40] [quality 0-23]` — Grant a Frost Lash gem.
 - `/strebounding [level 1-40] [quality 0-23]` — Grant a Spectral Throw of Rebounding gem.
 - `/kineticblades [level 1-40] [quality 0-23]` — Grant a Kinetic Blades gem.
+- `/lskinetic [level 1-40] [quality 0-23]` — Grant a Lightning Strike of Kinetic gem.
+- `/leapslamfreedom [level 1-40] [quality 0-23]` — Grant a Leap Slam of Freedom gem.
 
 ## Adding New Skills
 
