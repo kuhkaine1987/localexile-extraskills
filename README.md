@@ -40,8 +40,8 @@ A modular dual-side [LocalExile](https://github.com/LocalExile/LocalExile) + [Lo
 
 ### Spectral Throw of Rebounding (`/strebounding [level] [quality]`)
 - Server-driven **Spectral Throw** variant (100% Spectral Throw damage and level scaling, levels 1–40, usable with **any Melee Weapon**).
-- Uses a server-driven throw action (`ActionType 51`) so thrown weapons **bounce off walls and obstacles**, **pierce all enemies**, travel much further per leg (`150` cells default vs stock `~42`), and **return** to the thrower.
-- Supports stock Spectral Throw MTX variants (`0` Default, `1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
+- Uses a server-driven throw action (`ActionType 51`) so thrown weapons **bounce off walls and obstacles**, **pierce all enemies**, travel much further per leg (`150` cells default vs stock `~42`), and **return** through terrain to the thrower (`IgnoreTerrainOnReturn = true`).
+- Uses **Seraph Spectral Throw** as its default (no-MTX) projectile visual and supports stock Spectral Throw MTX variants (`1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
 - Configurable settings (under **Spectral Throw of Rebounding**):
   - **Base Terrain Bounces** (`0`–`20`, default `4`)
   - **Terrain Bounces per 20% Quality** (`0`–`20`, default `2`; scales linearly with gem quality, rounded down)

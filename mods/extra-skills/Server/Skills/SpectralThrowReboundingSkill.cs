@@ -9,16 +9,17 @@ namespace ExtraSkills.Server.Skills;
 /// <summary>
 /// Spectral Throw of Rebounding: server-driven Spectral Throw variant using ActionType 51 (CobraLash)
 /// so projectiles bounce off walls and obstacles, pierce all enemies, travel much further per leg,
-/// and return cleanly to the thrower. Uses 100% Spectral Throw damage/level scaling (levels 1–40)
-/// and supports stock Spectral Throw MTX variants 0, 1, 2, 3, 9, 12, and 15.
-/// Auto-detects native PR #2818 terrain-bounce range refresh &amp; hit reset properties at runtime.
+/// and return cleanly through terrain to the thrower (<see cref="ProjectileProfile.IgnoreTerrainOnReturn"/>).
+/// Uses Seraph Spectral Throw (<c>SpectralThrowBoomerang</c>) as its default projectile visual,
+/// 100% Spectral Throw damage/level scaling (levels 1–40), and supports stock Spectral Throw MTX variants
+/// 1, 2, 3, 9, 12, and 15. Auto-detects native PR #2818 terrain-bounce range refresh &amp; hit reset properties.
 /// </summary>
 public sealed class SpectralThrowReboundingSkill : IExtraSkill
 {
     public const string SkillEffectId = "SpectralThrowRebounding";
     public const string ActiveSkillName = "Spectral Throw of Rebounding";
     public const string GemBaseId = "Metadata/Items/Gems/SkillGemThrownWeapon";
-    public const string PrimaryProjectileId = "Metadata/Projectiles/ThrownWeapon";
+    public const string PrimaryProjectileId = "Metadata/Projectiles/SpectralThrowBoomerang";
 
     // Must match the defaults baked into extra-skills.datpatch.json.
     public const int DatBaseTerrainBounces = 4;
@@ -93,6 +94,7 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
         int bounces = Math.Clamp(rawBounces, 0, ProjectileLimits.Count);
         int repeatMs = get(Stat.SpectralThrowForgetHitListTimeOverride) is > 0 and var ms ? ms : DefaultForgetHitListMs;
         double range = rebounding.RangePerLegCells;
+        double lifetimeSeconds = Math.Clamp((bounces + 2) * (range / Math.Max(20.0, profile.Speed)) + 2.0, 4.0, 15.0);
 
         string projectileId = get(Stat.SkillArtVariation) switch
         {
@@ -113,11 +115,12 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
                 Pierce = -1,
                 Returns = true,
                 ReturnOnDistance = true,
+                IgnoreTerrainOnReturn = true,
                 PierceAllOnReturn = true,
                 ReturnOvershoot = 0,
                 TerrainBounces = bounces,
                 Range = range,
-                Lifetime = ProjectileRuntime.Time(20),
+                Lifetime = ProjectileRuntime.Time(lifetimeSeconds),
                 HitRule = new(ProjectileHitScope.Emission, ProjectileRepeat.Window,
                     ProjectileRuntime.Time(repeatMs / 1000d)),
                 ReturnHitRule = null,
@@ -133,11 +136,12 @@ public sealed class SpectralThrowReboundingSkill : IExtraSkill
             Pierce = -1,
             Returns = true,
             ReturnOnDistance = true,
+            IgnoreTerrainOnReturn = true,
             PierceAllOnReturn = true,
             ReturnOvershoot = 0,
             TerrainBounces = bounces,
             Range = Math.Max(range, Math.Min(1000, range * Math.Max(1, 1 + bounces))),
-            Lifetime = ProjectileRuntime.Time(20),
+            Lifetime = ProjectileRuntime.Time(lifetimeSeconds),
             HitRule = new(ProjectileHitScope.Emission, ProjectileRepeat.Window,
                 ProjectileRuntime.Time(repeatMs / 1000d)),
             ReturnHitRule = null,

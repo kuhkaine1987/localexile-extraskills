@@ -898,11 +898,10 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
     assert sg == (1829, "[369,370,371]"), f"SkillGems 209 unexpected: {sg}"
 
     stat_check = dict(
-        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 1132, 4624, 11813, 18725)").fetchall()
+        conn.execute("SELECT _row, Id FROM Stats WHERE _row IN (501, 4624, 11813, 18725)").fetchall()
     )
     assert stat_check == {
         501: "base_is_projectile",
-        1132: "projectiles_return",
         4624: "always_pierce",
         11813: "active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value",
         18725: "spectral_throw_forget_hit_list_time_override",
@@ -923,8 +922,6 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
         433: "Metadata/Projectiles/KitavaThrownWeaponMtx",
     }, f"Unexpected Projectiles rows: {proj_check}"
 
-    sav_check = conn.execute("SELECT _row, Id FROM SkillArtVariations WHERE _row=176").fetchone()
-    assert sav_check == (176, "cobra_lash"), f"Unexpected SkillArtVariations[176]: {sav_check}"
     pav_check = conn.execute("SELECT _row, Id FROM ProjectilesArtVariations WHERE _row=231").fetchone()
     assert pav_check == (231, "cobra_lash_projectile_default"), f"Unexpected ProjectilesArtVariations[231]: {pav_check}"
 
@@ -939,6 +936,14 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
                         {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
                     ]
+                },
+            },
+            {
+                "key": "rebounding_projectiles_return",
+                "semantics": 4,
+                "isScalable": False,
+                "description": {
+                    "template": "Projectiles Return to you"
                 },
             },
         ],
@@ -972,9 +977,14 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         "cloneFromId": "SpectralThrow",
                         "fields": {
                             "Id": "SpectralThrowRebounding",
-                            "ImplicitStats": [501, 4624, 1132],
-                            "ConstantStats": [18725, "$ref:Stats:terrain_bounces", 11813],
-                            "ConstantStatsValues": [225, 4, 150],
+                            "ImplicitStats": [501, 4624],
+                            "ConstantStats": [
+                                18725,
+                                "$ref:Stats:terrain_bounces",
+                                "$ref:Stats:rebounding_projectiles_return",
+                                11813,
+                            ],
+                            "ConstantStatsValues": [225, 4, 1, 150],
                         },
                     }
                 ]
@@ -1062,7 +1072,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                 "append": [
                     {
                         "key": "Metadata/Projectiles/SpectralThrowRebounding",
-                        "cloneFromRow": 94,
+                        "cloneFromRow": 102,
                         "fields": {
                             "Id": "Metadata/Projectiles/SpectralThrowRebounding",
                         },
@@ -1083,7 +1093,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         },
                     }
                     for variant, proj_row in [
-                        (0, 94),
+                        (0, 102),
                         (1, 100),
                         (2, 101),
                         (3, 102),
@@ -1091,42 +1101,6 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                         (12, 382),
                         (15, 433),
                     ]
-                ]
-            },
-            "SkillArtVariations": {
-                "append": [
-                    {
-                        "key": "spectral_throw_rebounding",
-                        "cloneFromRow": 176,
-                        "fields": {
-                            "Id": "spectral_throw_rebounding",
-                            "EffectPacksArt": [],
-                            "Variants": [
-                                "Default",
-                                "Golden",
-                                "EbonyOld",
-                                "Seraph",
-                                "V4",
-                                "V5",
-                                "V6",
-                                "V7",
-                                "V8",
-                                "Reaper",
-                                "V10",
-                                "V11",
-                                "TripleBlade",
-                                "V13",
-                                "V14",
-                                "Demonic",
-                            ],
-                            "ProjectileArt": [
-                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
-                                "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
-                            ],
-                            "Stat": 348,
-                            "ActiveSkill": ["$ref:ActiveSkills:spectral_throw_rebounding"],
-                        },
-                    }
                 ]
             },
         },
@@ -1143,6 +1117,13 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                                 {"condition": "1", "text": "Projectiles Bounce off Terrain 1 time"},
                                 {"condition": "2|#", "text": "Projectiles Bounce off Terrain {0} times"},
                             ]
+                        },
+                    },
+                    {
+                        "identifier": "rebounding_projectiles_return",
+                        "stats": ["$ref:Stats:rebounding_projectiles_return"],
+                        "description": {
+                            "template": "Projectiles Return to you"
                         },
                     },
                 ],

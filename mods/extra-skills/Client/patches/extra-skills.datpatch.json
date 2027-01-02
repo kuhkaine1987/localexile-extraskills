@@ -26,6 +26,14 @@
       "description": {
         "template": "Modifiers to Number of Projectiles instead apply to Chains and Terrain Bounces"
       }
+    },
+    {
+      "key": "rebounding_projectiles_return",
+      "semantics": 4,
+      "isScalable": false,
+      "description": {
+        "template": "Projectiles Return to you"
+      }
     }
   ],
   "tables": {
@@ -227,17 +235,18 @@
             "Id": "SpectralThrowRebounding",
             "ImplicitStats": [
               501,
-              4624,
-              1132
+              4624
             ],
             "ConstantStats": [
               18725,
               "$ref:Stats:terrain_bounces",
+              "$ref:Stats:rebounding_projectiles_return",
               11813
             ],
             "ConstantStatsValues": [
               225,
               4,
+              1,
               150
             ]
           }
@@ -3363,7 +3372,7 @@
         },
         {
           "key": "Metadata/Projectiles/SpectralThrowRebounding",
-          "cloneFromRow": 94,
+          "cloneFromRow": 102,
           "fields": {
             "Id": "Metadata/Projectiles/SpectralThrowRebounding"
           }
@@ -3535,7 +3544,7 @@
             "Id": "spectral_throw_rebounding_projectile",
             "Variant": 0,
             "Projectiles": [
-              94
+              102
             ],
             "__col3": 3,
             "Stat": null
@@ -3640,40 +3649,6 @@
             "Stat": 348,
             "ActiveSkill": [
               "$ref:ActiveSkills:frost_lash"
-            ]
-          }
-        },
-        {
-          "key": "spectral_throw_rebounding",
-          "cloneFromRow": 176,
-          "fields": {
-            "Id": "spectral_throw_rebounding",
-            "EffectPacksArt": [],
-            "Variants": [
-              "Default",
-              "Golden",
-              "EbonyOld",
-              "Seraph",
-              "V4",
-              "V5",
-              "V6",
-              "V7",
-              "V8",
-              "Reaper",
-              "V10",
-              "V11",
-              "TripleBlade",
-              "V13",
-              "V14",
-              "Demonic"
-            ],
-            "ProjectileArt": [
-              "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0",
-              "$ref:ProjectilesArtVariations:spectral_throw_rebounding_projectile.0"
-            ],
-            "Stat": 348,
-            "ActiveSkill": [
-              "$ref:ActiveSkills:spectral_throw_rebounding"
             ]
           }
         }
@@ -3793,6 +3768,15 @@
                 "text": "Projectiles Bounce off Terrain {0} times"
               }
             ]
+          }
+        },
+        {
+          "identifier": "rebounding_projectiles_return",
+          "stats": [
+            "$ref:Stats:rebounding_projectiles_return"
+          ],
+          "description": {
+            "template": "Projectiles Return to you"
           }
         }
       ],

@@ -48,8 +48,8 @@ Adds custom transfigured skill gems to LocalExile with per-skill adjustable sett
 
 ### Spectral Throw of Rebounding
 - Server-driven Spectral Throw variant (100% Spectral Throw damage/level scaling, levels 1–40, usable with any Melee Weapon).
-- Pierces all enemies, bounces off walls and obstacles, travels much further per leg, and returns to the thrower.
-- Supports stock Spectral Throw MTX variants (`0` Default, `1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
+- Pierces all enemies, bounces off walls and obstacles, travels much further per leg, and returns through terrain to the thrower (`IgnoreTerrainOnReturn = true`).
+- Uses Seraph Spectral Throw as its default (no-MTX) projectile visual and supports stock Spectral Throw MTX variants (`1` Golden, `2` Ebony Old, `3` Seraph, `9` Reaper, `12` Triple Blade, `15` Demonic).
 
 #### Settings
 | Setting | Default | Range | Description |
