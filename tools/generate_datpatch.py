@@ -1124,6 +1124,7 @@ def build_spectral_throw_rebounding(conn: sqlite3.Connection) -> dict[str, Any]:
                             "AOFiles": ["Metadata/Effects/InvisibleEffect.ao"],
                             "LoopAnimationIds": [],
                             "ImpactAnimationIds": [],
+                            "__col10": 5,
                             "MiscAnimated": None,
                             "ProjectileSpeed": 1000,
                             "CollisionRadius": 2,

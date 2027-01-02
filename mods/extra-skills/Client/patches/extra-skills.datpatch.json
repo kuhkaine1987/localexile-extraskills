@@ -3387,6 +3387,7 @@
             ],
             "LoopAnimationIds": [],
             "ImpactAnimationIds": [],
+            "__col10": 5,
             "MiscAnimated": null,
             "ProjectileSpeed": 1000,
             "CollisionRadius": 2
